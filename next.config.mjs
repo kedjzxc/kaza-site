@@ -1,18 +1,13 @@
 /** @type {import('next').NextConfig} */
+const githubPages = process.env.GITHUB_PAGES === 'true';
+
 const config = {
   poweredByHeader: false,
   devIndicators: false,
   trailingSlash: true,
+  output: 'export',
+  basePath: githubPages ? '/kaza-site' : '',
+  assetPrefix: githubPages ? '/kaza-site' : '',
   images: { unoptimized: true },
-  async headers() {
-    return [{
-      source: '/:path*',
-      headers: [
-        {key: 'X-Content-Type-Options', value: 'nosniff'},
-        {key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin'},
-        {key: 'X-Frame-Options', value: 'SAMEORIGIN'},
-      ],
-    }];
-  },
 };
 export default config;
