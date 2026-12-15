@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { asText, limits, readLead } from "@/lib/lead";
 import { instagram } from "@/content/site";
 import { Arrow, Heart } from "./marks";
+import { assetPath } from "@/lib/paths";
 
 export function Brief({project = ''}:{project?:string}) {
   const [online,setOnline]=useState(false);
@@ -86,7 +87,7 @@ export function Brief({project = ''}:{project?:string}) {
             {problem && <p className="form-problem" role="alert" id="brief-error">{problem}</p>}
             <div className="form-action">
               <button type="submit" className="button white">{mode==='busy'?'Отправляем…':online?'Отправить заявку':'Проверить заявку'} <Arrow size={20}/></button>
-              <p>{online?'Мы свяжемся с вами по указанному контакту.':'Предпросмотр без отправки письма.'} <a href="/privacy/">Обработка данных</a></p>
+              <p>{online?'Мы свяжемся с вами по указанному контакту.':'Предпросмотр без отправки письма.'} <a href={assetPath('/privacy/')}>Обработка данных</a></p>
             </div>
           </fieldset>
         </form>

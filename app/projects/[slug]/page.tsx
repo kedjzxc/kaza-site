@@ -44,7 +44,7 @@ export default async function Project({ params }: Props) {
             <div className="case-question"><h2>{item.takeaway}</h2><a className="button primary" href="#brief">Обсудить свою свадьбу <Arrow/></a></div>
           </div>
         </article>
-        <a className="next-case" href={'/projects/'+next.slug+'/'}>
+        <a className="next-case" href={assetPath('/projects/'+next.slug+'/')}>
           <div className="thumb"><Image alt="" fill src={assetPath(next.image)} sizes="110px"/></div>
           <div><small>Следующая история</small><h2>{next.names}</h2></div>
           <Arrow direction="right" size={44}/>
