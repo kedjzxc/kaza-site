@@ -9,10 +9,7 @@ const dir='.next/server/app';
 const home=read(dir+'/index.html');
 const cssFiles=Array.from(home.matchAll(/<link rel="stylesheet" href="\/_next\/([^"]+\.css)"/g),m=>'.next/'+m[1]);
 if(!cssFiles.length) throw Error('Run npm run build first.');
-const css=cssFiles.map(read).join('\n')
-  .replace(/@font-face\s*{[^}]*}/g,block=>/-(?:latin|cyrillic)-wght/.test(block)?block:'')
-  .replace(/url\((["']?)\/_next\/([^)"']+\.woff2)\1\)/g,(_,q,s)=>'url('+uri('.next/'+s,'font/woff2')+')');
-const license=['playfair-display'].map(n=>read('node_modules/@fontsource-variable/'+n+'/LICENSE')).join('\n');
+const css=cssFiles.map(read).join('\n');
 const routes=['/','/projects/','/about/','/offer/','/privacy/',...fs.readdirSync(dir+'/projects').filter(f=>f.endsWith('.html')).map(f=>'/projects/'+f.slice(0,-5)+'/')];
 const pages={};
 const photos={};
@@ -125,7 +122,7 @@ function offline(){
   show();
 }
 const pack=x=>JSON.stringify(x).replaceAll('<','\\u003c');
-const output='<!doctype html><html lang="ru" data-preview><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; font-src data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; form-action \'none\'"><link rel="icon" href="'+uri('public/mark.svg','image/svg+xml')+'"><title>KAZA</title><style>'+css+'</style></head><body id="top"><div id="offline"></div><noscript>Для просмотра включите JavaScript.</noscript><script>'+logic+'\nconst pages='+pack(pages)+', photos='+pack(photos)+';\n('+offline.toString()+')();</script><!--\n'+license.replaceAll('--','- -')+'\n--></body></html>';
+const output='<!doctype html><html lang="ru" data-preview><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; form-action \'none\'"><link rel="icon" href="'+uri('public/mark.svg','image/svg+xml')+'"><title>KAZA</title><style>'+css+'</style></head><body id="top"><div id="offline"></div><noscript>Для просмотра включите JavaScript.</noscript><script>'+logic+'\nconst pages='+pack(pages)+', photos='+pack(photos)+';\n('+offline.toString()+')();</script></body></html>';
 const out=path.resolve('out/KAZA.html');
 fs.mkdirSync(path.dirname(out),{recursive:true});
 fs.writeFileSync(out,output);

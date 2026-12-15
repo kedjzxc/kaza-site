@@ -1,6 +1,4 @@
 import type { Metadata } from 'next';
-import '@fontsource-variable/playfair-display/wght.css';
-import '@fontsource-variable/playfair-display/wght-italic.css';
 import './globals.css';
 import { Footer } from '@/components/shared';
 import { indexing, siteUrl } from '@/lib/meta';
