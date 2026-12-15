@@ -1,0 +1,109 @@
+'use client';
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { asText, limits, readLead } from "@/lib/lead";
+import { instagram } from "@/content/site";
+import { Arrow, Heart } from "./marks";
+
+export function Brief({project = ''}:{project?:string}) {
+  const [online,setOnline]=useState(false);
+  const [mode,setMode]=useState<'edit'|'demo'|'busy'|'sent'>('edit');
+  const [problem,setProblem]=useState('');
+  const [invalid,setInvalid]=useState(false);
+  const [draft,setDraft]=useState('');
+  const [copied,setCopied]=useState(false);
+  const id=useRef('');
+  const lock=useRef(false);
+  const result=useRef<HTMLHeadingElement>(null);
+
+  useEffect(()=>{
+    if (window.location.protocol === 'file:' || document.documentElement.hasAttribute('data-preview')) return;
+    const controller=new AbortController();
+    fetch('/api/brief/',{signal:controller.signal,cache:'no-store'}).then(r=>r.ok?r.json():null)
+      .then(x=>setOnline(x?.ready === true)).catch(()=>{});
+    return ()=>controller.abort();
+  },[]);
+  useEffect(()=>{ if (mode==='demo' || mode==='sent') result.current?.focus(); },[mode]);
+
+  async function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    if (lock.current) return;
+    const form=e.currentTarget;
+    const raw=Object.fromEntries(new FormData(form));
+    const data=readLead({...raw,project});
+    if (!data) {
+      setInvalid(true);
+      setProblem('Укажите телефон с кодом, email или имя в Telegram с @.');
+      form.querySelector('input[name="contact"]')?.scrollIntoView({block:'center'});
+      form.querySelector<HTMLInputElement>('input[name="contact"]')?.focus({preventScroll:true});
+      return;
+    }
+    setInvalid(false);setProblem('');setCopied(false);
+    if (!online) {
+      setDraft(asText(data));setMode('demo');return;
+    }
+    lock.current=true;
+    setMode('busy');
+    try {
+      if (!id.current) id.current=crypto.randomUUID();
+      const response=await fetch('/api/brief/',{
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({...data,id:id.current}), signal:AbortSignal.timeout(16000),
+      });
+      if (response.status===429) {
+        setProblem('Слишком много попыток. Подождите минуту и попробуйте ещё раз.');
+        setMode('edit');return;
+      }
+      if (!response.ok || !(await response.json()).sent) throw new Error();
+      form.reset(); id.current='';setMode('sent');
+    } catch {
+      setMode('edit');
+      setProblem('Не удалось подтвердить отправку. Попробуйте ещё раз или напишите нам в Instagram.');
+    } finally {lock.current=false;}
+  }
+
+  return <section className="brief" id="brief">
+    <div className="frame duo">
+      <div className="brief-intro">
+        <h2>Поговорим<br/><em>о свадьбе?</em><Heart/></h2>
+        <p>Если пока знаете только, что хотите пожениться, этого уже достаточно.</p>
+        <a className="more" target="_blank" rel="noreferrer" href={instagram}>Написать в Instagram <Arrow size={19}/></a>
+      </div>
+      <div>
+        <form hidden={mode==='sent'||mode==='demo'} onSubmit={submit} method="post" action="/api/brief/"
+          onInput={()=>{id.current='';setInvalid(false);setProblem('');}}>
+          <fieldset disabled={mode==='busy'}>
+            {project && <p className="project-ref">Вас заинтересовала история «{project}»</p>}
+            <label>Как вас зовут?<input autoComplete="name" name="name" placeholder="Ваше имя" maxLength={limits.name}/></label>
+            <label>Как с вами связаться? *
+              <input autoComplete="off" autoCapitalize="none" spellCheck={false} name="contact" required aria-invalid={invalid} aria-describedby={invalid?'brief-error':undefined} placeholder="Телефон, email или @telegram" maxLength={limits.contact}/>
+            </label>
+            <div className="pair-fields">
+              <label>Когда свадьба?<input name="date" placeholder="Дата или сезон" maxLength={limits.date}/></label>
+              <label>Сколько гостей?<input name="guests" placeholder="Примерно" maxLength={limits.guests}/></label>
+            </div>
+            <label>Пожелания<textarea name="message" rows={2} placeholder="Расскажите, что уже придумали" maxLength={limits.message}/></label>
+            <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="trap"/>
+            {problem && <p className="form-problem" role="alert" id="brief-error">{problem}</p>}
+            <div className="form-action">
+              <button type="submit" className="button white">{mode==='busy'?'Отправляем…':online?'Отправить заявку':'Проверить заявку'} <Arrow size={20}/></button>
+              <p>{online?'Мы свяжемся с вами по указанному контакту.':'Предпросмотр без отправки письма.'} <a href="/privacy/">Обработка данных</a></p>
+            </div>
+          </fieldset>
+        </form>
+        {(mode==='sent'||mode==='demo') && <div className="result" role="status">
+          <h3 ref={result} tabIndex={-1}>{mode==='sent'?'Спасибо за заявку!':'Заявка подготовлена'}</h3>
+          {mode==='sent'?<p>Письмо отправлено. Свяжемся с вами по указанному контакту, чтобы обсудить дату.</p>:<>
+            <p>Это предпросмотр. Письмо не отправлено. Можно скопировать текст и написать нам в Instagram.</p>
+            <pre>{draft}</pre>
+            <button type="button" className="button white" onClick={async()=>{
+              try {await navigator.clipboard.writeText(draft);setCopied(true);}
+              catch {setProblem('Выделите текст заявки выше и скопируйте вручную.');}
+            }}>{copied?'Скопировано':'Скопировать текст'}</button>
+            {problem && <p role="alert">{problem}</p>}
+          </>}
+          <button type="button" className="edit-back" onClick={()=>{setProblem('');setMode('edit');}}>{mode==='sent'?'Новая заявка':'Изменить заявку'}</button>
+        </div>}
+      </div>
+    </div>
+  </section>;
+}

@@ -1,0 +1,49 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "KAZA — Разработка на порту 3478",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "scripts/run.mjs",
+        "dev"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "KAZA — Тест формы без отправки писем",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "scripts/run.mjs",
+        "test"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "KAZA — Сборка сайта",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "scripts/run.mjs",
+        "build"
+      ],
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "KAZA — Просмотр сборки на порту 3477",
+      "type": "process",
+      "command": "node",
+      "args": [
+        "scripts/run.mjs",
+        "preview"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+// Portable, offline demo generated from the Next production HTML. No server, React runtime or mail credentials.
+import fs from 'node:fs';
+import path from 'node:path';
+import ts from 'typescript';
+
+const read = file=>fs.readFileSync(file,'utf8');
+const uri = (file,mime)=>'data:'+mime+';base64,'+fs.readFileSync(file).toString('base64');
+const dir='.next/server/app';
+const home=read(dir+'/index.html');
+const cssFiles=Array.from(home.matchAll(/<link rel="stylesheet" href="\/_next\/([^"]+\.css)"/g),m=>'.next/'+m[1]);
+if(!cssFiles.length) throw Error('Run npm run build first.');
+const css=cssFiles.map(read).join('\n')
+  .replace(/@font-face\s*{[^}]*}/g,block=>/-(?:latin|cyrillic)-wght/.test(block)?block:'')
+  .replace(/url\((["']?)\/_next\/([^)"']+\.woff2)\1\)/g,(_,q,s)=>'url('+uri('.next/'+s,'font/woff2')+')');
+const license=['inter-tight','playfair-display'].map(n=>read('node_modules/@fontsource-variable/'+n+'/LICENSE')).join('\n');
+const routes=['/','/projects/','/about/','/privacy/',...fs.readdirSync(dir+'/projects').filter(f=>f.endsWith('.html')).map(f=>'/projects/'+f.slice(0,-5)+'/')];
+const pages={};
+const photos={};
+for(const route of routes) {
+  const html=route==='/'?home:read(dir+route.slice(0,-1)+'.html');
+  const body=html.match(/<body[^>]*>([\s\S]+?<\/footer>)/)[1]
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')
+    .replace(/<!--[\s\S]*?-->/g,'')
+    .replace(/<form [^>]+>/g,'<form method="dialog">')
+    .replace(/src="(\/photos\/[^"]+)"/g,(_,p)=>{
+      photos[p]??=uri('public'+p,'image/webp');
+      return 'data-photo="'+p+'"';
+    })
+    .replace(/href="(\/[^"]*|#[^"]+)"/g,(_,ref)=>{
+      const [address,anchor]=ref.split('#');
+      const target=address||route;
+      if(!routes.includes(target))throw Error('Missing local link '+ref);
+      return 'href="#'+target+(anchor?'!'+anchor:'')+'"';
+    });
+  if(body.includes('/_next/') || body.includes('/api/')) throw Error('Unexpected nonportable URL in '+route);
+  pages[route]={title:html.match(/<title>(.*?)<\/title>/)[1],body};
+}
+const logic=ts.transpileModule(read('lib/lead.ts').replace(/^export /gm,''),{
+  compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}
+}).outputText;
+function offline(){
+  const root=document.getElementById('offline');
+  let active='';
+  function attach(){
+    const $=s=>root.querySelector(s);
+    for(const img of root.querySelectorAll('img[data-photo]'))img.src=photos[img.dataset.photo];
+    const burger=$('.burger'),mast=$('.mast');
+    function menu(show){
+      mast.classList.toggle('mast--open',show);
+      burger.setAttribute('aria-expanded',String(show));
+      burger.setAttribute('aria-label',show?'Закрыть меню':'Открыть меню');
+    }
+    burger.onclick=()=>menu(!mast.classList.contains('mast--open'));
+    root.onclick=e=>{if(!burger.contains(e.target))menu(false)};
+    document.onkeydown=e=>{if(e.key==='Escape')menu(false)};
+    const hero=$('.hero');
+    if(hero){
+      const images=[...hero.querySelectorAll('.hero-pic')];
+      const count=$('.counter');
+      let n=0, start;
+      function shift(step){
+        n=(n+step+images.length)%images.length;
+        images.forEach((v,i)=>{v.classList.toggle('active',i===n);v.setAttribute('aria-hidden',String(i!==n))});
+        count.childNodes[1].textContent=String(n+1).padStart(2,'0');
+        $('.meter i').style.transform='translateX('+(100*n)+'%)';
+      }
+      hero.querySelectorAll('button.round').forEach((el,i)=>el.onclick=()=>shift(i?1:-1));
+      hero.ontouchstart=e=>{start=e.touches[0]};
+      hero.ontouchend=e=>{
+        if(!start)return;
+        const dx=e.changedTouches[0].clientX-start.clientX;
+        if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY)*1.6)shift(dx<0?1:-1);
+      };
+    }
+    const form=$('form');
+    if(!form)return;
+    const contact=form.elements.contact;
+    contact.oninput=()=>contact.setCustomValidity('');
+    form.onsubmit=e=>{
+      e.preventDefault();
+      const raw=Object.fromEntries(new FormData(form));
+      raw.project=$('.project-ref')?.textContent.match(/«(.*?)»/)?.[1]||'';
+      const valid=readLead(raw);
+      if(!valid){contact.setCustomValidity('Укажите телефон с кодом, email или имя в Telegram с @.');contact.reportValidity();return;}
+      form.hidden=true;
+      const result=document.createElement('div');
+      result.className='result';
+      result.innerHTML='<h3 tabindex="-1">Заявка подготовлена</h3><p>Это предпросмотр. Письмо не отправлено. Можно скопировать текст и написать нам в Instagram.</p><pre></pre><button class="button white">Скопировать текст</button><button class="edit-back">Изменить заявку</button>';
+      form.after(result);
+      const text=asText(valid);
+      result.querySelector('pre').textContent=text;
+      result.querySelector('h3').focus();
+      const copy=result.querySelector('.button');
+      copy.onclick=async()=>{
+        try{await navigator.clipboard.writeText(text);copy.textContent='Скопировано'}
+        catch{copy.textContent='Выделите текст выше вручную'}
+      };
+      result.querySelector('.edit-back').onclick=()=>{result.remove();form.hidden=false;contact.focus()};
+    };
+  }
+  function show(){
+    const [page,section]=location.hash.slice(1).split('!');
+    const url=Object.hasOwn(pages,page)?page:'/';
+    const changed=url!==active;
+    if(changed){
+      active=url;
+      const data=pages[url];
+      document.title=data.title;root.innerHTML=data.body;attach();
+    }
+    const target=document.getElementById(section||'top')||document.body;
+    target.scrollIntoView({block:'start',behavior:changed?'instant':'smooth'});
+  }
+  window.addEventListener('hashchange',show);
+  root.addEventListener('click',e=>{
+    if(e.target.closest('a')?.getAttribute('href')===location.hash)show();
+  });
+  show();
+}
+const pack=x=>JSON.stringify(x).replaceAll('<','\\u003c');
+const output='<!doctype html><html lang="ru" data-preview><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; font-src data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; form-action \'none\'"><link rel="icon" href="'+uri('public/mark.svg','image/svg+xml')+'"><title>KAZA</title><style>'+css+'</style></head><body id="top"><div id="offline"></div><noscript>Для просмотра включите JavaScript.</noscript><script>'+logic+'\nconst pages='+pack(pages)+', photos='+pack(photos)+';\n('+offline.toString()+')();</script><!--\n'+license.replaceAll('--','—')+'\n--></body></html>';
+const out=path.resolve('out/KAZA.html');
+fs.mkdirSync(path.dirname(out),{recursive:true});
+fs.writeFileSync(out,output);
+console.log(out,routes.length,'pages',Object.keys(photos).length,'images');
