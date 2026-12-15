@@ -3,6 +3,7 @@
 import { useRef, useState } from 'react';
 import Image from 'next/image';
 import { slides } from '@/content/site';
+import { assetPath } from '@/lib/paths';
 import { Arrow, Heart, Underline } from './marks';
 
 export function Hero() {
@@ -20,7 +21,7 @@ export function Hero() {
         touch.current=null;
       }}>
       <div className="hero-images">
-        {slides.map(({image,alt},i) => <Image src={image} alt={alt} fill key={image} sizes="100vw"
+        {slides.map(({image,alt},i) => <Image src={assetPath(image)} alt={alt} fill key={image} sizes="100vw"
           className={'hero-pic pic-'+i+(current===i?' active':'')} aria-hidden={i!==current}
           loading={i===0?'eager':'lazy'} fetchPriority={i===0?'high':'low'}/>)}
       </div>

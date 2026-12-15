@@ -6,6 +6,7 @@ import { Arrow } from '@/components/marks';
 import { Brief } from '@/components/brief';
 import { stories } from '@/content/stories';
 import { pageMeta } from '@/lib/meta';
+import { assetPath } from '@/lib/paths';
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -31,7 +32,7 @@ export default async function Project({ params }: Props) {
         <Breadcrumbs current={item.names} parent/>
         <article className="case">
           <figure className="portrait">
-            <div className="case-pic"><Image src={item.image} alt={item.alt} loading="eager" fill sizes="(max-width: 700px) 92vw, 45vw"/></div>
+            <div className="case-pic"><Image src={assetPath(item.image)} alt={item.alt} loading="eager" fill sizes="(max-width: 700px) 92vw, 45vw"/></div>
             <figcaption className="note">Демонстрационное фото. <a href={item.source} target="_blank" rel="noreferrer">Публикация KAZA ↗</a></figcaption>
           </figure>
           <div className="case-copy">
@@ -44,7 +45,7 @@ export default async function Project({ params }: Props) {
           </div>
         </article>
         <a className="next-case" href={'/projects/'+next.slug+'/'}>
-          <div className="thumb"><Image alt="" fill src={next.image} sizes="110px"/></div>
+          <div className="thumb"><Image alt="" fill src={assetPath(next.image)} sizes="110px"/></div>
           <div><small>Следующая история</small><h2>{next.names}</h2></div>
           <Arrow direction="right" size={44}/>
         </a>

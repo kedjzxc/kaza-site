@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { Arrow, Logo } from './marks';
 import { stories } from '@/content/stories';
 import { instagram } from '@/content/site';
+import { assetPath } from '@/lib/paths';
 
 export function More({ href, children, external = false }: { href: string; children: ReactNode; external?: boolean }) {
   return <a className="more" href={href} {...(external ? {target:'_blank', rel:'noopener noreferrer'} : {})}>{children}<Arrow size={20}/></a>;
@@ -12,7 +13,7 @@ export function Stories() {
   return <div className="project-grid">
     {stories.map(s =>
       <a href={'/projects/'+s.slug+'/'} className="project" key={s.slug}>
-        <div className="project-photo"><Image src={s.image} fill alt={s.alt} sizes="(max-width: 700px) 90vw, 29vw" /></div>
+        <div className="project-photo"><Image src={assetPath(s.image)} fill alt={s.alt} sizes="(max-width: 700px) 90vw, 29vw" /></div>
         <div className="photo-caption"><div><h3>{s.names}</h3><p>{s.theme}</p></div><Arrow size={29}/></div>
       </a>
     )}

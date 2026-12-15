@@ -37,6 +37,7 @@ jobs:
         run: npm run build
         env:
           GITHUB_PAGES: 'true'
+          NEXT_PUBLIC_BASE_PATH: '/kaza-site'
           SITE_URL: 'https://kedjzxc.github.io/kaza-site'
           ALLOW_INDEXING: 'true'
 

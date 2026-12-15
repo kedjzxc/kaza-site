@@ -4,6 +4,7 @@ import { Hero } from "@/components/hero";
 import { Accordion, More, Stories } from "@/components/shared";
 import { Arrow, Rays } from "@/components/marks";
 import { Brief } from "@/components/brief";
+import { assetPath } from "@/lib/paths";
 import { questions, processSteps } from "@/content/site";
 import { pageMeta } from "@/lib/meta";
 
@@ -32,7 +33,7 @@ export default function Home() {
       </section>
 
       <section className="price" id="price">
-        <div className="price-photo"><Image src="/photos/table.webp" fill sizes="(max-width: 700px) 100vw, 50vw" alt="Солнечный свет на столе с розами и оранжевыми маками"/></div>
+        <div className="price-photo"><Image src={assetPath('/photos/table.webp')} fill sizes="(max-width: 700px) 100vw, 50vw" alt="Солнечный свет на столе с розами и оранжевыми маками"/></div>
         <div className="price-copy">
           <p className="eyebrow"><span className="orange-dot"/>Стоимость</p>
           <h2>Сколько стоит<br/><em>свадьба?</em></h2>
@@ -50,7 +51,7 @@ export default function Home() {
           <p className="explain">Утром поправим фату, перед церемонией найдём потерявшегося гостя, а вечером подскажем фотографу, когда папа собирается произнести тост.</p>
           <More href="/about/">Познакомиться с нами</More>
         </div>
-        <div className="team-photo"><Image src="/photos/studio.webp" alt="Последние штрихи перед церемонией" fill sizes="(max-width: 700px) 90vw, 48vw"/></div>
+        <div className="team-photo"><Image src={assetPath('/photos/studio.webp')} alt="Последние штрихи перед церемонией" fill sizes="(max-width: 700px) 90vw, 48vw"/></div>
       </section>
       <section className="frame section duo faq">
         <h2>Частые<br/><em>вопросы</em></h2>
