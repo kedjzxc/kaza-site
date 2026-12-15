@@ -2,10 +2,10 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { asText, limits, readLead } from "@/lib/lead";
 import { instagram } from "@/content/site";
-import { Arrow, Heart } from "./marks";
 import { assetPath } from "@/lib/paths";
 
 export function Brief({project = ''}:{project?:string}) {
+  const [mounted, setMounted] = useState(false);
   const [online,setOnline]=useState(false);
   const [mode,setMode]=useState<'edit'|'demo'|'busy'|'sent'>('edit');
   const [problem,setProblem]=useState('');
@@ -17,9 +17,11 @@ export function Brief({project = ''}:{project?:string}) {
   const result=useRef<HTMLHeadingElement>(null);
 
   useEffect(()=>{
+    setMounted(true);
+    if (process.env.NEXT_PUBLIC_BRIEF_ENABLED !== 'true') return;
     if (window.location.protocol === 'file:' || document.documentElement.hasAttribute('data-preview')) return;
     const controller=new AbortController();
-    fetch('/api/brief/',{signal:controller.signal,cache:'no-store'}).then(r=>r.ok?r.json():null)
+    fetch(assetPath('/api/brief/'),{signal:controller.signal,cache:'no-store'}).then(r=>r.ok?r.json():null)
       .then(x=>setOnline(x?.ready === true)).catch(()=>{});
     return ()=>controller.abort();
   },[]);
@@ -46,7 +48,7 @@ export function Brief({project = ''}:{project?:string}) {
     setMode('busy');
     try {
       if (!id.current) id.current=crypto.randomUUID();
-      const response=await fetch('/api/brief/',{
+      const response=await fetch(assetPath('/api/brief/'),{
         method:'POST', headers:{'Content-Type':'application/json'},
         body:JSON.stringify({...data,id:id.current}), signal:AbortSignal.timeout(16000),
       });
@@ -65,14 +67,14 @@ export function Brief({project = ''}:{project?:string}) {
   return <section className="brief" id="brief">
     <div className="frame duo">
       <div className="brief-intro">
-        <h2>Поговорим<br/><em>о свадьбе?</em><Heart/></h2>
+        <h2>Поговорим<br/><em>о свадьбе?</em></h2>
         <p>Если пока знаете только, что хотите пожениться, этого уже достаточно.</p>
-        <a className="more" target="_blank" rel="noreferrer" href={instagram}>Написать в Instagram <Arrow size={19}/></a>
+        <a className="more" target="_blank" rel="noreferrer" href={instagram}>Написать в Instagram</a>
       </div>
       <div>
-        <form hidden={mode==='sent'||mode==='demo'} onSubmit={submit} method="post" action="/api/brief/"
+        <form hidden={mode==='sent'||mode==='demo'} onSubmit={submit} method="post" action={assetPath("/api/brief/")}
           onInput={()=>{id.current='';setInvalid(false);setProblem('');}}>
-          <fieldset disabled={mode==='busy'}>
+          <fieldset disabled={!mounted || mode==='busy'}>
             {project && <p className="project-ref">Вас заинтересовала история «{project}»</p>}
             <label>Как вас зовут?<input autoComplete="name" name="name" placeholder="Ваше имя" maxLength={limits.name}/></label>
             <label>Как с вами связаться? *
@@ -86,8 +88,8 @@ export function Brief({project = ''}:{project?:string}) {
             <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="trap"/>
             {problem && <p className="form-problem" role="alert" id="brief-error">{problem}</p>}
             <div className="form-action">
-              <button type="submit" className="button white">{mode==='busy'?'Отправляем…':online?'Отправить заявку':'Проверить заявку'} <Arrow size={20}/></button>
-              <p>{online?'Мы свяжемся с вами по указанному контакту.':'Предпросмотр без отправки письма.'} <a href={assetPath('/privacy/')}>Обработка данных</a></p>
+              <button type="submit" className="button paper">{mode==='busy'?'Отправляем…':online?'Отправить заявку':'Проверить заявку'}</button>
+              <p>{online?'Мы свяжемся с вами по указанному контакту.':'Текст останется на экране. Вы сами решаете, отправлять ли его.'} <a href={assetPath('/privacy/')}>Политика обработки данных</a></p>
             </div>
           </fieldset>
         </form>
@@ -95,8 +97,8 @@ export function Brief({project = ''}:{project?:string}) {
           <h3 ref={result} tabIndex={-1}>{mode==='sent'?'Спасибо за заявку!':'Заявка подготовлена'}</h3>
           {mode==='sent'?<p>Письмо отправлено. Свяжемся с вами по указанному контакту, чтобы обсудить дату.</p>:<>
             <p>Это предпросмотр. Письмо не отправлено. Можно скопировать текст и написать нам в Instagram.</p>
-            <pre>{draft}</pre>
-            <button type="button" className="button white" onClick={async()=>{
+            <p className="draft">{draft}</p>
+            <button type="button" className="button paper" onClick={async()=>{
               try {await navigator.clipboard.writeText(draft);setCopied(true);}
               catch {setProblem('Выделите текст заявки выше и скопируйте вручную.');}
             }}>{copied?'Скопировано':'Скопировать текст'}</button>

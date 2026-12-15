@@ -14,7 +14,7 @@ test('Обязателен один контакт', () => {
   }
   assert.equal(lead.contact,'demo@example.test');
   assert.match(data.text,/Лера и Саша/);
-  assert.match(data.text,/Гостей — 20/);
+  assert.match(data.text,/Количество гостей: 20/);
   assert.doesNotMatch(data.text,/Дата/);
 });
 test('Невалидные, слишком длинные и автоматические заявки отклоняются', ()=>{
@@ -23,7 +23,7 @@ test('Невалидные, слишком длинные и автоматич�
     assert.equal(readLead(entry),null);
   }
 });
-test('Нет конфигурации — нет обращения к Resend', async ()=>{
+test('Без настроек не обращаемся к Resend', async ()=>{
   let touched=false;
   for (const field of ['key','to','from']) {
     const status=await deliver(data,{...options,[field]:''},async()=>{ touched=true; });

@@ -11,11 +11,10 @@
     "build": "next build --webpack",
     "start": "next start",
     "check": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/brief.test.mjs",
+    "test": "node --experimental-strip-types --test tests/brief.test.mjs tests/schedule.test.mjs",
     "preview:html": "node scripts/preview.mjs"
   },
   "dependencies": {
-    "@fontsource-variable/inter-tight": "^5.2.0",
     "@fontsource-variable/playfair-display": "^5.2.0",
     "next": "16.5.1",
     "react": "^19.2.0",

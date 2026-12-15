@@ -1,10 +1,10 @@
 'use client';
 
 import { useRef, useState } from 'react';
-import Image from 'next/image';
+import { Photo } from './photo';
 import { slides } from '@/content/site';
 import { assetPath } from '@/lib/paths';
-import { Arrow, Heart, Underline } from './marks';
+import { Underline } from './marks';
 
 export function Hero() {
   const [current, setCurrent] = useState(0);
@@ -21,25 +21,27 @@ export function Hero() {
         touch.current=null;
       }}>
       <div className="hero-images">
-        {slides.map(({image,alt},i) => <Image src={assetPath(image)} alt={alt} fill key={image} sizes="100vw"
-          className={'hero-pic pic-'+i+(current===i?' active':'')} aria-hidden={i!==current}
-          loading={i===0?'eager':'lazy'} fetchPriority={i===0?'high':'low'}/>)}
+        {slides.map(({image,alt},i) => <div key={image}
+          className={'hero-pic pic-'+i+(current===i?' active':'')} aria-hidden={i!==current}>
+          <Photo src={assetPath(image)} alt={alt} fill sizes="100vw"
+            loading={i===0?'eager':'lazy'} fetchPriority={i===0?'high':'low'}/>
+        </div>)}
       </div>
       <div className="frame hero-inner">
         <div className="hero-copy">
-          <h1 className="eyebrow hero-label"><span aria-hidden="true" className="orange-dot"/>Свадебное агентство в Минске</h1>
+          <h1 className="eyebrow hero-label">Свадебное агентство в Минске</h1>
           <p className="hero-title"><span>Важное не</span>{' '}<span>обязано быть</span>{' '}
-            <span className="accent-word"><em>серьёзным</em><Underline/><Heart/></span>
+            <span className="accent-word"><em>серьёзным</em><Underline/></span>
           </p>
-          <a href="#stories" className="button primary">Смотреть свадьбы <Arrow direction="down" size={21}/></a>
+          <a href="#stories" className="button primary">Смотреть свадьбы</a>
         </div>
         <div className="carousel" role="group" aria-label="Фотографии на обложке">
-          <span className="counter" aria-live="polite">
-            <span className="sr-only">Фото </span>0{current+1}<span className="meter"><i style={{transform:'translateX('+(100*current)+'%)'}}/></span>
-            <span className="sr-only"> из </span><span className="total">0{slides.length}</span>
+          <button type="button" className="previous" aria-label="Предыдущее фото" onClick={()=>offset(-1)}>Назад</button>
+          <span className="counter" aria-live="polite" aria-atomic="true">
+            <span className="sr-only">Фото </span><b>{String(current+1).padStart(2,'0')}</b>
+            <span aria-hidden="true"> / </span><span className="sr-only"> из </span>{String(slides.length).padStart(2,'0')}
           </span>
-          <button type="button" className="round" aria-label="Предыдущее фото" onClick={()=>offset(-1)}><Arrow direction="left"/></button>
-          <button type="button" className="round" aria-label="Следующее фото" onClick={()=>offset(1)}><Arrow direction="right"/></button>
+          <button type="button" className="next" aria-label="Следующее фото" onClick={()=>offset(1)}>Далее</button>
         </div>
       </div>
     </section>

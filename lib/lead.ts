@@ -29,11 +29,12 @@ export function readLead(input: unknown): Lead | null {
 
 export function asText(lead: Lead) {
   return [
-    lead.project && 'История — ' + lead.project,
-    lead.name && 'Имя — ' + lead.name,
-    'Связаться — ' + lead.contact,
-    lead.date && 'Дата — ' + lead.date,
-    lead.guests && 'Гостей — ' + lead.guests,
-    lead.message && 'Пожелания — ' + lead.message,
+    'Здравствуйте! Хотим обсудить организацию свадьбы.',
+    lead.project && 'Нам понравилась история «' + lead.project + '».',
+    lead.name && 'Меня зовут ' + lead.name + '.',
+    lead.date && 'Планируем свадьбу на ' + lead.date + '.',
+    lead.guests && 'Количество гостей: ' + lead.guests + '.',
+    lead.message,
+    'Для связи: ' + lead.contact,
   ].filter(Boolean).join('\n');
 }

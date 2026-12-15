@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { nav } from '@/content/site';
-import { Logo, Arrow } from './marks';
+import { Logo } from './marks';
 import { assetPath } from '@/lib/paths';
 
 export function Header({ overlay = false, homeForm = false }: { overlay?: boolean; homeForm?: boolean }) {
@@ -38,7 +38,7 @@ export function Header({ overlay = false, homeForm = false }: { overlay?: boolea
         {nav.map(([title,url]) => <a key={url} onClick={()=>setOpen(false)}
           aria-current={path === url ? 'page' : undefined} href={url === '#brief' ? briefHref : path === '/' && url.startsWith('/#') ? url.slice(1) : assetPath(url)}>{title}</a>)}
       </nav>
-      <a href={briefHref} className="button header-cta" onClick={()=>setOpen(false)}>Обсудить свадьбу <Arrow size={19}/></a>
+      <a href={briefHref} className="button header-cta" onClick={()=>setOpen(false)}>Обсудить свадьбу</a>
     </div>
     {open && <button className="curtain" aria-label="Свернуть меню" onClick={()=>setOpen(false)} tabIndex={-1}/>}
   </header>;

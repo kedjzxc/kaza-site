@@ -1,8 +1,7 @@
-import Image from 'next/image';
+import { Photo } from '@/components/photo';
 import { Header } from '@/components/header';
 import { Breadcrumbs, More } from '@/components/shared';
 import { Brief } from '@/components/brief';
-import { Heart } from '@/components/marks';
 import { creator } from '@/content/site';
 import { pageMeta } from '@/lib/meta';
 import { assetPath } from '@/lib/paths';
@@ -16,10 +15,10 @@ export default function About() {
       <section className="frame subpage about">
         <Breadcrumbs current="О нас"/>
         <div className="page-intro">
-          <h1>Мы — <em>KAZA</em><Heart/></h1>
+          <h1>Команда <em>KAZA</em></h1>
           <p>Свадебное агентство в Минске.<br/>За KAZA стоят <a href={creator} target="_blank" rel="noreferrer">@katrin_zhukovaa</a> и команда организаторов.</p>
         </div>
-        <div className="about-photo"><Image src={assetPath('/photos/studio.webp')} alt="Подготовка невесты к церемонии" fill loading="eager" sizes="90vw"/></div>
+        <div className="about-photo"><Photo src={assetPath('/photos/studio.webp')} alt="Подготовка невесты к церемонии" fill loading="eager" sizes="90vw"/></div>
         <div className="duo about-text">
           <h2>По вашим<br/><em>правилам</em></h2>
           <div>

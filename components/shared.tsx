@@ -1,21 +1,28 @@
-import Image from 'next/image';
+import { Photo } from './photo';
 import type { ReactNode } from 'react';
-import { Arrow, Logo } from './marks';
+import { Logo } from './marks';
 import { stories } from '@/content/stories';
 import { instagram } from '@/content/site';
 import { assetPath } from '@/lib/paths';
 
 export function More({ href, children, external = false }: { href: string; children: ReactNode; external?: boolean }) {
-  return <a className="more" href={external ? href : assetPath(href)} {...(external ? {target:'_blank', rel:'noopener noreferrer'} : {})}>{children}<Arrow size={20}/></a>;
+  return <a className="more" href={external ? href : assetPath(href)} {...(external ? {target:'_blank', rel:'noopener noreferrer'} : {})}>{children}</a>;
 }
 
 export function Stories() {
-  return <div className="project-grid">
-    {stories.map(s =>
-      <a href={assetPath('/projects/'+s.slug+'/')} className="project" key={s.slug}>
-        <div className="project-photo"><Image src={assetPath(s.image)} fill alt={s.alt} sizes="(max-width: 700px) 90vw, 29vw" /></div>
-        <div className="photo-caption"><div><h3>{s.names}</h3><p>{s.theme}</p></div><Arrow size={29}/></div>
-      </a>
+  return <div className="album">
+    {stories.map((s, i) =>
+      <article className="project" key={s.slug}>
+        <a className="project-photo" href={assetPath('/projects/'+s.slug+'/')} aria-label={'Свадьба: '+s.names}>
+          <Photo src={assetPath(s.image)} fill alt={s.alt} sizes="(max-width: 700px) 90vw, 45vw" />
+        </a>
+        <div className="photo-caption">
+          <p className="eyebrow">{String(i+1).padStart(2,'0')} / {s.theme}</p>
+          <h3>{s.names}</h3>
+          <p className="project-intro">{s.intro}</p>
+          <More href={'/projects/'+s.slug+'/'}>Читать историю</More>
+        </div>
+      </article>
     )}
   </div>;
 }
@@ -43,13 +50,14 @@ export function Footer(){
       <div className="footer-main">
         <a href={assetPath('/')} aria-label="KAZA, на главную"><Logo/></a>
         <div>Свадебное агентство<br/>Минск, Беларусь</div>
-        <a href={instagram} rel="noreferrer" target="_blank">Instagram <Arrow size={17}/></a>
-        <a href="#top" className="round" aria-label="К началу страницы"><Arrow direction="up"/></a>
+        <a href={instagram} rel="noreferrer" target="_blank">Instagram</a>
+        <a href="#top" className="back-top" aria-label="К началу страницы">Наверх</a>
       </div>
       <div className="footer-sub">
         <span>© KAZA Event Agency</span>
         <span>В прототипе использованы демонстрационные фотографии</span>
-        <a href={assetPath('/privacy/')}>Обработка данных</a>
+        <a href={assetPath('/offer/')}>Оферта</a>
+        <a href={assetPath('/privacy/')}>Политика обработки данных</a>
       </div>
     </div>
   </footer>;

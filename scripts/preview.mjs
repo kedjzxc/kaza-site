@@ -12,8 +12,8 @@ if(!cssFiles.length) throw Error('Run npm run build first.');
 const css=cssFiles.map(read).join('\n')
   .replace(/@font-face\s*{[^}]*}/g,block=>/-(?:latin|cyrillic)-wght/.test(block)?block:'')
   .replace(/url\((["']?)\/_next\/([^)"']+\.woff2)\1\)/g,(_,q,s)=>'url('+uri('.next/'+s,'font/woff2')+')');
-const license=['inter-tight','playfair-display'].map(n=>read('node_modules/@fontsource-variable/'+n+'/LICENSE')).join('\n');
-const routes=['/','/projects/','/about/','/privacy/',...fs.readdirSync(dir+'/projects').filter(f=>f.endsWith('.html')).map(f=>'/projects/'+f.slice(0,-5)+'/')];
+const license=['playfair-display'].map(n=>read('node_modules/@fontsource-variable/'+n+'/LICENSE')).join('\n');
+const routes=['/','/projects/','/about/','/offer/','/privacy/',...fs.readdirSync(dir+'/projects').filter(f=>f.endsWith('.html')).map(f=>'/projects/'+f.slice(0,-5)+'/')];
 const pages={};
 const photos={};
 for(const route of routes) {
@@ -35,7 +35,7 @@ for(const route of routes) {
   if(body.includes('/_next/') || body.includes('/api/')) throw Error('Unexpected nonportable URL in '+route);
   pages[route]={title:html.match(/<title>(.*?)<\/title>/)[1],body};
 }
-const logic=ts.transpileModule(read('lib/lead.ts').replace(/^export /gm,''),{
+const logic=ts.transpileModule(['lib/lead.ts','lib/schedule.ts'].map(file=>read(file).replace(/^export /gm,'')).join('\n'),{
   compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}
 }).outputText;
 function offline(){
@@ -43,7 +43,15 @@ function offline(){
   let active='';
   function attach(){
     const $=s=>root.querySelector(s);
-    for(const img of root.querySelectorAll('img[data-photo]'))img.src=photos[img.dataset.photo];
+    for(const img of root.querySelectorAll('img[data-photo]')){
+      img.onload=()=>img.parentElement.querySelector('.skeleton')?.remove();
+      img.src=photos[img.dataset.photo];
+    }
+    const startTime=$('.time-field select');
+    if(startTime)startTime.onchange=()=>{
+      const plan=dayPlan(Number(startTime.value));
+      root.querySelectorAll('.plan time').forEach((el,i)=>el.textContent=plan[i].time);
+    };
     const burger=$('.burger'),mast=$('.mast');
     function menu(show){
       mast.classList.toggle('mast--open',show);
@@ -56,15 +64,14 @@ function offline(){
     const hero=$('.hero');
     if(hero){
       const images=[...hero.querySelectorAll('.hero-pic')];
-      const count=$('.counter');
+      const count=$('.counter b');
       let n=0, start;
       function shift(step){
         n=(n+step+images.length)%images.length;
         images.forEach((v,i)=>{v.classList.toggle('active',i===n);v.setAttribute('aria-hidden',String(i!==n))});
-        count.childNodes[1].textContent=String(n+1).padStart(2,'0');
-        $('.meter i').style.transform='translateX('+(100*n)+'%)';
+        count.textContent=String(n+1).padStart(2,'0');
       }
-      hero.querySelectorAll('button.round').forEach((el,i)=>el.onclick=()=>shift(i?1:-1));
+      hero.querySelectorAll('.carousel button').forEach((el,i)=>el.onclick=()=>shift(i?1:-1));
       hero.ontouchstart=e=>{start=e.touches[0]};
       hero.ontouchend=e=>{
         if(!start)return;
@@ -74,6 +81,7 @@ function offline(){
     }
     const form=$('form');
     if(!form)return;
+    form.querySelector('fieldset').disabled=false;
     const contact=form.elements.contact;
     contact.oninput=()=>contact.setCustomValidity('');
     form.onsubmit=e=>{
@@ -85,10 +93,10 @@ function offline(){
       form.hidden=true;
       const result=document.createElement('div');
       result.className='result';
-      result.innerHTML='<h3 tabindex="-1">Заявка подготовлена</h3><p>Это предпросмотр. Письмо не отправлено. Можно скопировать текст и написать нам в Instagram.</p><pre></pre><button class="button white">Скопировать текст</button><button class="edit-back">Изменить заявку</button>';
+      result.innerHTML='<h3 tabindex="-1">Заявка подготовлена</h3><p>Это предпросмотр. Письмо не отправлено. Можно скопировать текст и написать нам в Instagram.</p><p class="draft"></p><button class="button paper">Скопировать текст</button><button class="edit-back">Изменить заявку</button>';
       form.after(result);
       const text=asText(valid);
-      result.querySelector('pre').textContent=text;
+      result.querySelector('.draft').textContent=text;
       result.querySelector('h3').focus();
       const copy=result.querySelector('.button');
       copy.onclick=async()=>{
@@ -117,7 +125,7 @@ function offline(){
   show();
 }
 const pack=x=>JSON.stringify(x).replaceAll('<','\\u003c');
-const output='<!doctype html><html lang="ru" data-preview><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; font-src data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; form-action \'none\'"><link rel="icon" href="'+uri('public/mark.svg','image/svg+xml')+'"><title>KAZA</title><style>'+css+'</style></head><body id="top"><div id="offline"></div><noscript>Для просмотра включите JavaScript.</noscript><script>'+logic+'\nconst pages='+pack(pages)+', photos='+pack(photos)+';\n('+offline.toString()+')();</script><!--\n'+license.replaceAll('--','—')+'\n--></body></html>';
+const output='<!doctype html><html lang="ru" data-preview><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; font-src data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; form-action \'none\'"><link rel="icon" href="'+uri('public/mark.svg','image/svg+xml')+'"><title>KAZA</title><style>'+css+'</style></head><body id="top"><div id="offline"></div><noscript>Для просмотра включите JavaScript.</noscript><script>'+logic+'\nconst pages='+pack(pages)+', photos='+pack(photos)+';\n('+offline.toString()+')();</script><!--\n'+license.replaceAll('--','- -')+'\n--></body></html>';
 const out=path.resolve('out/KAZA.html');
 fs.mkdirSync(path.dirname(out),{recursive:true});
 fs.writeFileSync(out,output);
