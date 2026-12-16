@@ -145,6 +145,8 @@ function offline(){
       document.title=data.title;root.innerHTML=data.body;attach();
     }
     const target=document.getElementById(section||'top')||document.body;
+    const details=target.matches('.service') && target.querySelector('details');
+    if(details)details.open=true;
     target.scrollIntoView({block:'start',behavior:changed||matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   }
   window.addEventListener('hashchange',show);

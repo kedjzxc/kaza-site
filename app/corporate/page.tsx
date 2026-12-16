@@ -28,7 +28,11 @@ export default function Corporate() {
           <div className="offering-photo"><Photo src={assetPath('/photos/ts22.webp')} fill loading="eager" alt="Участник турслета проходит командную эстафету" sizes="(max-width:700px) 90vw, 42vw"/></div>
           <div>
             <Accordion list={business} firstOpen/>
-            <div className="service-links"><More href="#turslet">Как прошел турслет</More><More href="#brief">Обсудить событие</More></div>
+            <div className="service-links">
+              <More href="/services/#corporate">Что входит в организацию</More>
+              <More href="#turslet">Как прошел турслет</More>
+              <More href="#brief">Обсудить событие</More>
+            </div>
           </div>
         </div>
       </section>

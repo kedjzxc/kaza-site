@@ -74,7 +74,6 @@ em {font-style:normal;color:var(--fire)}
 .nav-in nav,.nav-actions {display:flex;align-items:center}
 .nav-in nav {gap:clamp(24px,2.85vw,60px);margin-left:3vw}
 .nav-in nav a,.header-cta {font-size:clamp(14px,1.07vw,19px);white-space:nowrap}
-.nav-in nav:has(a:nth-child(6)) {gap:1.6vw;margin-left:0}
 .nav-in nav a[aria-current] {text-decoration:underline;text-decoration-color:var(--fire);text-underline-offset:6px}
 .nav-actions {gap:clamp(17px,2.2vw,44px)}
 .header-cta {min-height:46px;padding:12px 19px;border:1px solid var(--ink);gap:18px}
@@ -124,10 +123,6 @@ em {font-style:normal;color:var(--fire)}
 .reviews blockquote {margin:0 0 1em;font-size:clamp(21px,1.75vw,32px);line-height:1.4;letter-spacing:-.025em}
 .reviews figcaption {color:#565550;font-size:.95em}
 
-.formats .more {margin-top:20px}
-.formats .about-photo {margin-bottom:clamp(36px,4vw,82px)}
-.format {padding:30px 0;border-bottom:1px solid var(--line)}
-.format h2 {font-size:clamp(34px,3.8vw,60px)}
 .contacts-page {padding-top:32px}
 .contacts-page .crumbs {margin-bottom:36px}
 .contacts-page h1 {font-size:clamp(56px,6.1vw,110px)}
@@ -204,7 +199,6 @@ em {font-style:normal;color:var(--fire)}
 
 .price .explain {margin-bottom:34px}
 .price-line {border-top:1px solid var(--line);padding:22px 0}
-.price .more {margin-top:10px}
 .faq h2 {align-self:start}
 
 /* Связь и реквизиты */
@@ -291,13 +285,12 @@ em {font-style:normal;color:var(--fire)}
 }
 @media(min-width:861px) and (max-width:1030px) {
   .nav-in .compact {display:none}
-  .nav-in nav:has(a:nth-child(6)) {gap:1.36vw}
 }
 @media(max-width:860px) {
   .nav-in {display:grid;grid-template-columns:1fr auto auto;gap:20px;min-height:77px}
   .logo {width:66px}
   .nav-in nav {display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:10px var(--edge) 32px}
-  .mast--open nav,.mast--open nav:has(a:nth-child(6)) {display:grid;gap:0}
+  .mast--open nav {display:grid;gap:0}
   .mast--open nav a {border-bottom:1px solid var(--line);font-size:22px;padding:12px 0;letter-spacing:-.02em}
   .curtain {display:block;position:fixed;inset:0;background:#0006;z-index:-1}
   .mast--open .nav-in {background:var(--paper);padding-inline:var(--edge);margin:0}
@@ -347,8 +340,6 @@ em {font-style:normal;color:var(--fire)}
   .offering-photo img {object-position:50% 38%}
   .direction-page .page-intro p {width:auto}
   .service-links {margin-top:24px}
-  .format.duo {gap:14px;padding-block:22px}
-  .format h2 {font-size:min(9vw,44px)}
   .contacts-page h1 {font-size:13vw}
   .folds summary {padding:19px 0;gap:12px}
   .folds p {font-size:16px;padding:0 6px 21px 0}
@@ -474,6 +465,47 @@ html:has(.review-shot dialog[open]) {overflow:hidden}
   .review-series .track {width:clamp(22px,8vw,44px)}
   .review-series .carousel button {width:38px}
 }
+
+.services-page .crumbs {margin-bottom:clamp(28px,2.7vw,50px)}
+.services-page .page-intro {margin-bottom:clamp(28px,2.8vw,52px)}
+.services-page h1 {font-size:clamp(60px,6.6vw,120px)}
+.services-page .page-intro nav {display:flex;gap:clamp(20px,3vw,56px);margin-bottom:10px}
+.services-page .page-intro .more {gap:10px}
+.services-page .page-intro .arrow {width:20px;transform:rotate(-45deg);color:var(--fire)}
+.service-catalog {display:grid;grid-template-columns:34% 1fr;gap:6%}
+.service-index {align-self:start;border-top:1px solid var(--line)}
+.service-index > a {display:flex;align-items:center;gap:clamp(10px,1.3vw,26px);font-size:clamp(16px,1.3vw,24px);line-height:1.26;padding-block:clamp(17px,1.48vw,30px);border-bottom:1px solid var(--line)}
+.service-index .arrow {width:17px;margin-left:auto}
+.service-index .service-links {flex-direction:column;align-items:start;gap:19px}
+.service-photo {position:relative;overflow:hidden;aspect-ratio:2.55;background:#d9d4c9}
+.service + .service {margin-top:var(--space)}
+.service h2 {margin:clamp(22px,2vw,40px) 0 15px;font-size:clamp(38px,3.54vw,64px);text-wrap:balance}
+.service h2 em {margin-right:.14em}
+.service > p {max-width:65ch;color:#42423e}
+.service .folds {margin-top:24px}
+.service .folds summary {padding-block:18px;font-size:clamp(17px,1.3vw,23px)}
+.service .folds ul {padding:0 12px 0 1.15em;margin:4px 0 24px;max-width:66ch}
+.service .folds li {padding-left:.24em}
+.service .folds li + li {margin-top:13px}
+.service .folds li::marker {color:var(--fire)}
+.service .folds .more {margin:0 0 24px}
+.offerings details .more {display:flex;color:var(--ink);margin-top:14px}
+@media(min-width:701px) and (min-height:650px) {
+  .service-index {position:sticky;top:24px}
+}
+@media(max-width:700px) {
+  .services-page h1 {font-size:clamp(44px,13vw,68px)}
+  .services-page .page-intro nav {margin:22px 0 0}
+  .service-catalog {grid-template-columns:100%;gap:35px}
+  .service-index > a {padding-block:12px;gap:14px}
+  .service-index .arrow {transform:rotate(90deg)}
+  .service-index .service-links {flex-direction:row;gap:16px 21px;margin-top:22px}
+  .service-index .more {font-size:14px}
+  .service-photo {aspect-ratio:2}
+  .service h2 {font-size:clamp(33px,8.5vw,46px)}
+  .service .folds ul {padding-right:0}
+}
+
 @media(prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto }
   *,*::before,*::after {transition:none!important;animation:none!important}

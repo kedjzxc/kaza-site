@@ -53,11 +53,11 @@ export function Breadcrumbs({current, parent=false}: {current:string;parent?:boo
   </nav>;
 }
 
-export function Accordion({list,firstOpen=false}:{list: ReadonlyArray<readonly [string,string]>;firstOpen?:boolean}) {
-  return <div className="folds">{list.map(([title,text],i) =>
+export function Accordion({list,firstOpen=false}:{list: ReadonlyArray<readonly [string,string,string?]>;firstOpen?:boolean}) {
+  return <div className="folds">{list.map(([title,text,href],i) =>
     <details key={title} open={firstOpen && i===0 ? true : undefined}>
       <summary>{firstOpen && <span className="step">0{i+1}</span>}<span>{title}</span><i aria-hidden="true"/></summary>
-      <p>{text}</p>
+      <p>{text}{href && <More href={href}>Что входит в услугу<span className="sr-only"> «{title}»</span></More>}</p>
     </details>
   )}</div>;
 }
@@ -84,7 +84,9 @@ export function Footer() {
       </div>
       <div className="footer-sub">
         <span>© KAZA Event Agency</span>
-        <a href={assetPath('/services/')}>Услуги и стоимость</a>
+        <a href={assetPath('/weddings/')}>Свадьбы</a>
+        <a href={assetPath('/corporate/')}>Для бизнеса</a>
+        <a href={assetPath('/services/#price')}>Стоимость</a>
         <a href={assetPath('/offer/')}>Оферта</a>
         <a href={assetPath('/privacy/')}>Политика обработки данных</a>
         <a href="#top" className="back-top" aria-label="К началу страницы">Наверх</a>
