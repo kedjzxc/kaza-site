@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readLead, asText, isEmail } from '../lib/lead.ts';
 import { deliver } from '../lib/mail.ts';
 
-const sample = { contact:'  demo@example.test  ', name:'Тест', project:'Лера и Саша', guests:'20' };
+const sample = { contact:'  demo@example.test  ', name:'Тест' };
 const options = { key:'mock-only', from:'KAZA <from@example.test>', to:'to@example.test' };
 const lead = readLead(sample);
 const data = {contact:lead.contact, id:'a5ec91d4-0b0c-40ea-bd96-ffb4f1d14b10', text:asText(lead), canReply:isEmail(lead.contact)};
@@ -13,20 +13,19 @@ test('Обязателен один контакт', () => {
     assert.equal(readLead({contact}).contact,contact);
   }
   assert.equal(lead.contact,'demo@example.test');
-  assert.match(data.text,/Лера и Саша/);
-  assert.match(data.text,/Количество гостей: 20/);
-  assert.doesNotMatch(data.text,/Дата/);
+  assert.match(data.text,/Меня зовут Тест/);
+  assert.deepEqual(Object.keys(lead).sort(), ['contact','name']);
 });
-test('Заявка с главной подходит и для несвадебных событий', () => {
-  const text = asText(readLead({ contact:'@demo_name', date:'июль', message:'Юбилей компании' }));
-  assert.match(text, /Юбилей компании/);
-  assert.match(text, /июль/);
-  assert.doesNotMatch(text, /свадьб/);
+test('В заявку попадают только имя и контакт', () => {
+  const clean=readLead({...sample,date:'июль',guests:'120',message:'Скрытый текст',project:'Название проекта'});
+  assert.deepEqual(clean,lead);
+  assert.equal(asText(clean),'Здравствуйте! Хотим обсудить организацию события.\nМеня зовут Тест.\nДля связи: demo@example.test');
+  assert.equal(asText(readLead({contact:'@demo_name'})), 'Здравствуйте! Хотим обсудить организацию события.\nДля связи: @demo_name');
 });
 
 test('Невалидные, слишком длинные и автоматические заявки отклоняются', ()=>{
   for(const entry of [null,{},[],{contact:'a@'},{contact:2},{contact:'12345'},
-    {...sample,website:'bot'},{...sample,message:'X'.repeat(1501)},{...sample,contact:'a@b.c\ncc@example.test'}]){
+    {...sample,website:'bot'},{...sample,name:'X'.repeat(81)},{...sample,contact:'a@b.c\ncc@example.test'}]){
     assert.equal(readLead(entry),null);
   }
 });
@@ -52,7 +51,7 @@ test('Письмо уходит только на настроенный адр�
   assert.deepEqual(captured.body.to,[options.to]);
   assert.equal(captured.body.from,options.from);
   assert.equal(captured.body.reply_to,lead.contact);
-  assert.match(captured.body.text,/Лера и Саша/);
+  assert.match(captured.body.text,/Меня зовут Тест/);
 });
 test('Телефон и Telegram не используются в заголовке Reply-To',async()=>{
   let body;

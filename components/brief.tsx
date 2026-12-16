@@ -5,7 +5,7 @@ import { phone } from "@/content/site";
 import { SocialLinks } from "./marks";
 import { assetPath } from "@/lib/paths";
 
-export function Brief({project = '', contactsPage = false}:{project?:string; contactsPage?:boolean}) {
+export function Brief({contactsPage = false}:{contactsPage?:boolean}) {
   const [mounted, setMounted] = useState(false);
   const [online,setOnline]=useState(false);
   const [mode,setMode]=useState<'edit'|'demo'|'busy'|'sent'>('edit');
@@ -33,7 +33,7 @@ export function Brief({project = '', contactsPage = false}:{project?:string; con
     if (lock.current) return;
     const form=e.currentTarget;
     const raw=Object.fromEntries(new FormData(form));
-    const data=readLead({...raw,project});
+    const data=readLead(raw);
     if (!data) {
       setInvalid(true);
       setProblem('Укажите телефон с кодом, email или имя в Telegram с @.');
@@ -69,7 +69,7 @@ export function Brief({project = '', contactsPage = false}:{project?:string; con
     <div className="frame duo">
       <div className="brief-intro">
         {contactsPage ? <h1>Контакты <em>KAZA</em></h1> : <h2>События, которые хочется <em>проживать</em></h2>}
-        <p>Расскажите о вашем событии. Можно начать с повода, примерной даты и количества гостей.</p>
+        <p>Оставьте имя и удобный контакт или напишите нам напрямую.</p>
         {contactsPage && <p>Первая консультация бесплатная. К встрече подготовим предварительную смету.</p>}
         <a className="brief-phone" href={'tel:'+phone}>{phone}</a>
         <SocialLinks/>
@@ -78,21 +78,14 @@ export function Brief({project = '', contactsPage = false}:{project?:string; con
         <form hidden={mode==='sent'||mode==='demo'} onSubmit={submit} method="post" action={assetPath("/api/brief/")}
           onInput={()=>{id.current='';setInvalid(false);setProblem('');}}>
           <fieldset disabled={!mounted || mode==='busy'}>
-            {project && <p className="project-ref">Вас заинтересовала история «{project}»</p>}
             <label>Как вас зовут?<input autoComplete="name" name="name" placeholder="Ваше имя" maxLength={limits.name}/></label>
-            <label>Как с вами связаться? *
+            <label>Как с вами связаться?
               <input autoComplete="off" autoCapitalize="none" spellCheck={false} name="contact" required aria-invalid={invalid} aria-describedby={invalid?'brief-error':undefined} placeholder="Телефон, email или @telegram" maxLength={limits.contact}/>
             </label>
-            <div className="pair-fields">
-              <label>Когда событие?<input name="date" placeholder="Дата или сезон" maxLength={limits.date}/></label>
-              <label>Сколько гостей?<input name="guests" placeholder="Примерно" maxLength={limits.guests}/></label>
-            </div>
-            <label>Что планируете?<textarea name="message" rows={2} placeholder="Повод, идеи и пожелания" maxLength={limits.message}/></label>
-            <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="trap"/>
             {problem && <p className="form-problem" role="alert" id="brief-error">{problem}</p>}
             <div className="form-action">
               <button type="submit" className="button paper">{mode==='busy'?'Отправляем…':online?'Отправить заявку':'Проверить заявку'}</button>
-              <p>{online?'Мы свяжемся с вами по указанному контакту.':'Текст останется на экране. Вы сами решаете, отправлять ли его.'} <a href={assetPath('/privacy/')}>Политика обработки данных</a></p>
+              <p>{online?'Мы свяжемся с вами по указанному контакту.':'Скопируйте готовый текст и отправьте его в мессенджере.'} <a href={assetPath('/privacy/')}>Политика обработки данных</a></p>
             </div>
           </fieldset>
         </form>

@@ -16,7 +16,7 @@ const css=cssFiles.map(read).join('\n').replace(
 if(!css.includes('data:font/')) throw Error('Fonts missing in offline preview.');
 const license=read('public/fonts-OFL.txt');
 const logo=uri('public/kaza.svg','image/svg+xml');
-const routes=['/','/projects/','/about/','/services/','/contacts/','/offer/','/privacy/',...fs.readdirSync(dir+'/projects').filter(f=>f.endsWith('.html')).map(f=>'/projects/'+f.slice(0,-5)+'/')];
+const routes=['/','/weddings/','/corporate/','/projects/','/about/','/services/','/contacts/','/offer/','/privacy/',...fs.readdirSync(dir+'/projects').filter(f=>f.endsWith('.html')).map(f=>'/projects/'+f.slice(0,-5)+'/')];
 const pages={};
 const photos={};
 for(const route of routes) {
@@ -68,23 +68,30 @@ function offline(){
       if(e.key==='Escape' && mast.classList.contains('mast--open')){menu(false);burger.focus()}
     };
     window.onresize=()=>{if(innerWidth>860)menu(false)};
-    const hero=$('.hero');
-    if(hero){
-      const images=[...hero.querySelectorAll('.hero-pic')];
-      const count=$('.counter b');
+    for(const slider of root.querySelectorAll('.slider')){
+      const slides=[...slider.querySelectorAll('.slide')];
+      const count=slider.querySelector('.counter b');
+      if(!count)continue;
       let n=0, start;
       function shift(step){
-        n=(n+step+images.length)%images.length;
-        images.forEach((v,i)=>{v.classList.toggle('active',i===n);v.setAttribute('aria-hidden',String(i!==n))});
+        n=(n+step+slides.length)%slides.length;
+        slides.forEach((v,i)=>{v.hidden=i!==n});
         count.textContent=String(n+1).padStart(2,'0');
-        $('.track i').style.width=((n+1)*100/images.length)+'%';
+        slider.querySelector('.track i').style.width=((n+1)*100/slides.length)+'%';
       }
-      hero.querySelectorAll('.carousel button').forEach((el,i)=>el.onclick=()=>shift(i?1:-1));
-      hero.ontouchstart=e=>{start=e.touches[0]};
-      hero.ontouchend=e=>{
+      slider.querySelector('.previous').onclick=()=>shift(-1);
+      slider.querySelector('.next').onclick=()=>shift(1);
+      slider.onkeydown=e=>{
+        if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
+          e.preventDefault();shift(e.key==='ArrowLeft'?-1:1);
+        }
+      };
+      slider.ontouchstart=e=>{start=e.touches[0]};
+      slider.ontouchend=e=>{
         if(!start)return;
         const dx=e.changedTouches[0].clientX-start.clientX;
-        if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY)*1.6)shift(dx<0?1:-1);
+        if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(e.changedTouches[0].clientY-start.clientY)*1.6)shift(dx<0?1:-1);
+        start=null;
       };
     }
     const form=$('form');
@@ -95,7 +102,6 @@ function offline(){
     form.onsubmit=e=>{
       e.preventDefault();
       const raw=Object.fromEntries(new FormData(form));
-      raw.project=$('.project-ref')?.textContent.match(/«(.*?)»/)?.[1]||'';
       const valid=readLead(raw);
       if(!valid){contact.setCustomValidity('Укажите телефон с кодом, email или имя в Telegram с @.');contact.reportValidity();return;}
       form.hidden=true;

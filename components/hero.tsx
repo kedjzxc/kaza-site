@@ -1,47 +1,33 @@
-'use client';
-
-import { useRef, useState } from 'react';
 import { Photo } from './photo';
-import { slides } from '@/content/site';
-import { assetPath } from '@/lib/paths';
 import { Arrow, Underline } from './marks';
+import { assetPath } from '@/lib/paths';
+
+const directions = [
+  { href: '/weddings/', image: 'cover', alt: 'Ваня целует Соню в щёку', title: 'Про любовь.', text: 'Свадьбы, в которых вы остаётесь собой.', link: 'Свадьбы' },
+  { href: '/corporate/', image: 'ts09', alt: 'Команда болеет за коллег на турслёте', title: 'Про команду.', text: 'Объединяем людей не только рабочими чатами.', link: 'События для бизнеса' },
+];
 
 export function Hero() {
-  const [current, setCurrent] = useState(0);
-  const touch = useRef<{ x: number; y: number } | null>(null);
-  const offset = (step:number) => setCurrent(i => (i + step + slides.length) % slides.length);
-  return (
-    <section className="hero" aria-label="События KAZA"
-      onTouchStart={e => { const p=e.touches[0]; touch.current={x:p.clientX,y:p.clientY}; }}
-      onTouchEnd={e => {
-        if (!touch.current) return;
-        const p=e.changedTouches[0];
-        const dx = p.clientX - touch.current.x;
-        if (Math.abs(dx) > 65 && Math.abs(dx)>Math.abs(p.clientY-touch.current.y)*1.6) offset(dx<0?1:-1);
-        touch.current=null;
-      }}>
-      <div className="hero-images">
-        {slides.map(({image,alt},i) => <div key={image}
-          className={'hero-pic pic-'+i+(current===i?' active':'')} aria-hidden={i!==current}>
-          <Photo src={assetPath(image)} alt={alt} fill sizes="100vw"
-            loading={i===0?'eager':'lazy'} fetchPriority={i===0?'high':'low'}/>
-        </div>)}
-      </div>
-      <div className="frame hero-inner">
-        <div className="hero-copy">
-          <p className="hero-label">Ивент-агентство в Минске</p>
-          <h1>Выразительные<br/>{' '}свадьбы и <span>события<Underline/></span></h1>
-          <a href="#stories" className="button primary">Смотреть портфолио <Arrow/></a>
-        </div>
-        <div className="carousel" role="group" aria-label="Фотографии на обложке">
-          <button type="button" className="previous" aria-label="Предыдущее фото" onClick={()=>offset(-1)}><Arrow/></button>
-          <span className="counter" aria-live="polite" aria-atomic="true">
-            <span className="sr-only">Фото </span><b>{String(current+1).padStart(2,'0')}</b>
-            <span className="track" aria-hidden="true"><i style={{width:((current+1)*100/slides.length)+'%'}}/></span><span className="sr-only"> из </span>{String(slides.length).padStart(2,'0')}
-          </span>
-          <button type="button" className="next" aria-label="Следующее фото" onClick={()=>offset(1)}><Arrow/></button>
-        </div>
-      </div>
-    </section>
-  );
+  return <section className="frame hero" id="services">
+    <div className="hero-heading">
+      <h1>Выразительные свадьбы и <span>события<Underline/></span></h1>
+      <p>Создаём события, где важное не обязано быть серьёзным.</p>
+    </div>
+    <div className="directions">
+      {directions.map(({href,image,alt,title,text,link}) =>
+        <a key={href} className="direction" href={assetPath(href)} aria-label={link}>
+          <div className="direction-photo">
+            <Photo src={assetPath('/photos/'+image+'.webp')} fill alt={alt} loading="eager" fetchPriority="high" sizes="44vw"/>
+          </div>
+          <div className="direction-copy">
+            <h2>{title}</h2>
+            <p>{text}</p>
+            <span>{href === '/corporate/' ? <>
+              <span className="long-label">{link}</span><span className="short-label">Для бизнеса</span>
+            </> : link} <Arrow/></span>
+          </div>
+        </a>
+      )}
+    </div>
+  </section>;
 }

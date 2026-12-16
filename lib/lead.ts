@@ -1,12 +1,8 @@
 export type Lead = {
   name: string;
   contact: string;
-  date: string;
-  guests: string;
-  message: string;
-  project: string;
 };
-export const limits = {name: 80, contact: 180, date: 60, guests: 40, message: 1500, project: 120};
+export const limits = {name: 80, contact: 180};
 export const isEmail = (s:string) => /^[^\s<>(),;:@]+@[^\s<>(),;:@]+\.[^\s<>(),;:@]+$/u.test(s);
 
 export function readLead(input: unknown): Lead | null {
@@ -17,7 +13,7 @@ export function readLead(input: unknown): Lead | null {
   for (const k of Object.keys(limits) as Array<keyof Lead>) {
     const value = raw[k] ?? '';
     if (typeof value !== 'string' || value.length > limits[k]) return null;
-    if (k !== 'message' && /[\r\n]/.test(value)) return null;
+    if (/[\r\n]/.test(value)) return null;
     data[k] = value.trim();
   }
   const contact = data.contact;
@@ -29,12 +25,8 @@ export function readLead(input: unknown): Lead | null {
 
 export function asText(lead: Lead) {
   return [
-    lead.project ? 'Здравствуйте! Хотим обсудить организацию свадьбы.' : 'Здравствуйте! Хотим обсудить организацию события.',
-    lead.project && 'Нам понравилась история «' + lead.project + '».',
+    'Здравствуйте! Хотим обсудить организацию события.',
     lead.name && 'Меня зовут ' + lead.name + '.',
-    lead.date && 'Планируем на ' + lead.date + '.',
-    lead.guests && 'Количество гостей: ' + lead.guests + '.',
-    lead.message,
     'Для связи: ' + lead.contact,
   ].filter(Boolean).join('\n');
 }

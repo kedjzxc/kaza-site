@@ -1,7 +1,8 @@
 import { Photo } from './photo';
 import type { ReactNode } from 'react';
-import { Logo, SocialLinks } from './marks';
-import { stories } from '@/content/stories';
+import { Arrow, Logo, SocialLinks } from './marks';
+import { photoUrl, stories, tour } from '@/content/stories';
+import { Slider } from './slider';
 import { details, phone } from '@/content/site';
 import { assetPath } from '@/lib/paths';
 
@@ -9,23 +10,36 @@ export function More({ href, children, external = false }: { href: string; child
   return <a className="more" href={external ? href : assetPath(href)} {...(external ? {target:'_blank', rel:'noopener noreferrer'} : {})}>{children}</a>;
 }
 
-export function Stories({ featured = false }: { featured?: boolean }) {
-  const projects = featured ? stories.slice(0, 2) : stories;
-  return <div className={featured ? "album featured" : "album"}>
-    {projects.map((s, i) =>
-      <article className="project" key={s.slug}>
-        <a className="project-photo" href={assetPath('/projects/'+s.slug+'/')} aria-label={'Свадьба: '+s.names}>
-          <Photo src={assetPath(s.image)} fill alt={s.alt} sizes="(max-width: 700px) 90vw, 45vw" />
-        </a>
-        <div className="photo-caption">
-          <p className="eyebrow">{String(i+1).padStart(2,'0')} / {s.theme}</p>
-          <h3>{s.names}</h3>
-          <p className="project-intro">{s.intro}</p>
-          <More href={'/projects/'+s.slug+'/'}>Читать историю</More>
-        </div>
-      </article>
-    )}
-  </div>;
+const projects = [
+  ...stories.map(s=>({ ...s, title:s.names, href:'/projects/'+s.slug+'/' })),
+  { ...tour, focus:'40%' },
+];
+export function Stories({ featured=false, weddingsOnly=false }: {featured?:boolean; weddingsOnly?:boolean}) {
+  const links = projects.slice(0, weddingsOnly ? stories.length : projects.length).map(s =>
+    <a key={s.href} className="project" href={assetPath(s.href)}>
+      <div className="project-photo">
+        <Photo src={assetPath(photoUrl(s.cover[0]))} fill alt={s.cover[1]} style={{objectPosition:'50% '+s.focus}} sizes="(max-width: 700px) 90vw, 45vw"/>
+      </div>
+      <div className="photo-caption">
+        <p className="eyebrow">{s.theme}</p>
+        <h3>{s.title} <Arrow/></h3>
+        {featured && <p className="project-intro">{s.intro}</p>}
+      </div>
+    </a>
+  );
+  return featured ? <Slider label="Проекты KAZA">{links}</Slider> : <div className="album">{links}</div>;
+}
+
+export function Reviews({ items }: { items: {author:string; text:string}[] }) {
+  return <section id="reviews" className="frame section duo reviews">
+    <h2>Отзывы</h2>
+    <Slider label="Отзывы о работе KAZA">
+      {items.map(({ text, author }) => <figure key={text}>
+        <blockquote>«{text}»</blockquote>
+        <figcaption>{author}</figcaption>
+      </figure>)}
+    </Slider>
+  </section>;
 }
 
 export function Breadcrumbs({current, parent=false}: {current:string;parent?:boolean}) {
@@ -67,7 +81,7 @@ export function Footer() {
       </div>
       <div className="footer-sub">
         <span>© KAZA Event Agency</span>
-        <span>В прототипе использованы демонстрационные фотографии</span>
+        <a href={assetPath('/services/')}>Услуги и стоимость</a>
         <a href={assetPath('/offer/')}>Оферта</a>
         <a href={assetPath('/privacy/')}>Политика обработки данных</a>
         <a href="#top" className="back-top" aria-label="К началу страницы">Наверх</a>

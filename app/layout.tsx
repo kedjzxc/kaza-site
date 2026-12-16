@@ -7,7 +7,7 @@ import { assetPath } from '@/lib/paths';
 export const metadata: Metadata = {
   metadataBase: siteUrl ? new URL(siteUrl) : null,
   title: 'KAZA | Выразительные свадьбы и события в Минске',
-  description: 'Организация свадеб, семейных праздников и корпоративных событий в Минске. Познакомьтесь с командой KAZA и обсудите вашу дату.',
+  description: 'Организация свадеб и корпоративных событий в Минске. Познакомьтесь с командой KAZA и обсудите вашу дату.',
   icons: {icon: assetPath('/kaza.svg')},
   robots: { index: indexing, follow: indexing },
 };

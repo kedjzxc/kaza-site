@@ -6,7 +6,7 @@ import { creator } from '@/content/site';
 import { pageMeta } from '@/lib/meta';
 import { assetPath } from '@/lib/paths';
 
-export const metadata=pageMeta('/about/', 'Об ивент-агентстве KAZA в Минске', 'Команда KAZA и её подход к организации свадеб, семейных праздников и корпоративных событий в Минске.', '/photos/studio.webp');
+export const metadata=pageMeta('/about/', 'Об ивент-агентстве KAZA в Минске', 'Команда KAZA и её подход к организации свадеб и корпоративных событий в Минске.', '/photos/studio.webp');
 
 export default function About() {
   return <>
@@ -18,7 +18,7 @@ export default function About() {
           <h1>Команда <em>KAZA</em></h1>
           <p>Ивент-агентство в Минске.<br/>За KAZA стоят <a href={creator} target="_blank" rel="noreferrer">@katrin_zhukovaa</a> и команда организаторов.</p>
         </div>
-        <div className="about-photo"><Photo src={assetPath('/photos/studio.webp')} alt="Подготовка невесты к церемонии" fill loading="eager" sizes="90vw"/></div>
+        <div className="about-photo"><Photo src={assetPath('/photos/studio.webp')} alt="Команда и невеста перед церемонией" fill loading="eager" sizes="90vw"/></div>
         <div className="duo about-text">
           <h2>Замечайте<br/> <em>главное</em></h2>
           <div>
