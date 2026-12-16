@@ -123,8 +123,7 @@ em {font-style:normal;color:var(--fire)}
 .reviews {border-top:1px solid var(--line)}
 .reviews blockquote {margin:0 0 1em;font-size:clamp(21px,1.75vw,32px);line-height:1.4;letter-spacing:-.025em}
 .reviews figcaption {color:#565550;font-size:.95em}
-.reviews figure {min-height:clamp(216px,15vw,325px)}
-.reviews .carousel {margin-top:16px}
+
 .formats .more {margin-top:20px}
 .formats .about-photo {margin-bottom:clamp(36px,4vw,82px)}
 .format {padding:30px 0;border-bottom:1px solid var(--line)}
@@ -148,6 +147,7 @@ em {font-style:normal;color:var(--fire)}
 .folds .step {align-self:start}
 .offerings {align-items:center}
 .offering-photo {aspect-ratio:4/5}
+.corporate-page .offering-photo img {object-position:50% 16%}
 .direction-page h1 {font-size:clamp(55px,6.1vw,112px)}
 .direction-page .page-intro p {width:33%}
 .offerings summary {font-size:clamp(19px,1.55vw,28px);padding:22px 0}
@@ -159,7 +159,7 @@ em {font-style:normal;color:var(--fire)}
 .team .more {margin-top:32px}
 .motto {position:absolute;right:4%;bottom:6%;font:700 clamp(28px,2.9vw,54px)/1 var(--heading);color:var(--ink);padding:.15em .26em .04em;background:var(--fire);transform:rotate(-6deg)}
 .stories,.process,.schedule,.price,.faq {border-top:1px solid var(--line)}
-.team-photo img {object-position:50% 34%}
+.team-photo img {object-position:50% 35%}
 .album {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(42px,4vw,86px) 2.4vw}
 .project {display:block}
 .album .project:last-child:nth-child(odd) {grid-column:1/-1}
@@ -214,12 +214,17 @@ em {font-style:normal;color:var(--fire)}
 .brief .social {margin-top:8px}
 .brief fieldset { display:flex;flex-direction:column;gap:26px }
 .brief label { display:block;min-width:0; font-size:15px;line-height:1.4;font-weight:400 }
-.brief input { display:block; background:transparent; border:0;border-bottom:1px solid #99968c; width:100%; padding:11px 0 12px; font-weight:400; font-size:clamp(18px,1.35vw,26px); line-height:1.35; outline:none }
-.brief input:focus { border-bottom:2px solid var(--ink);padding-bottom:11px }
-.brief input::placeholder { opacity:1; color:#65635e }
+.brief input:not([type=checkbox]) { display:block; background:transparent; border:0;border-bottom:1px solid #99968c; width:100%; padding:11px 0 12px; font-weight:400; font-size:clamp(18px,1.35vw,26px); line-height:1.35; outline:none }
+.brief input:not([type=checkbox]):focus { border-bottom:2px solid var(--ink);padding-bottom:11px }
+.brief input:not([type=checkbox])::placeholder { opacity:1; color:#65635e }
+.brief .consent label {display:flex;gap:12px;align-items:flex-start;cursor:pointer;width:fit-content}
+.consent label span {text-wrap:balance}
+.consent input {flex:none;width:20px;height:20px;margin:0;accent-color:var(--fire);cursor:pointer}
+.consent input:focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+.consent a {display:inline-block;margin:4px 0 0 32px;font-size:14px;line-height:1.55;color:#55534c}
 .form-action { display:flex; align-items:center;gap:22px }
 .form-action p { font-size:14px;max-width:28ch }
-.form-action a,.edit-back,.note a,.legal p a,.about .page-intro a { text-decoration:underline;text-underline-offset:3px }
+.consent a,.edit-back,.note a,.legal p a,.about .page-intro a { text-decoration:underline;text-underline-offset:3px }
 .form-problem { color:var(--paper);background:#641616;padding:10px 16px;font-size:16px }
 .result h3 { margin-bottom:20px;font-size:clamp(30px,2.6vw,52px) }
 .result .draft {border-block:1px solid currentColor;padding:20px 0;margin:24px 0;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text}
@@ -240,6 +245,7 @@ em {font-style:normal;color:var(--fire)}
 .note { font-size:14px; color:#68665f;margin-top:16px }
 .about-photo { aspect-ratio:2.1 }
 .about-photo img {object-position:50% 30%}
+.about .about-photo img {object-position:50% 33%}
 .about-text {margin-top:calc(var(--space)*.65)}
 .about-text>div,.case-copy { font-size:clamp(17px,1.25vw,24px); max-width:54ch }
 .about-text p+p,.case-copy p+p {margin-top:18px}
@@ -305,7 +311,6 @@ em {font-style:normal;color:var(--fire)}
   .direction-photo {height:29vw}
   .direction-copy {font-size:15px}
   .direction h2 {font-size:36px}
-  .reviews figure {min-height:285px}
   .duo h2 {font-size:6.7vw}
   .case {grid-template-columns:.86fr 1.14fr}
   .case-copy h1 {font-size:7vw}
@@ -362,7 +367,6 @@ em {font-style:normal;color:var(--fire)}
   .stories .photo-caption h3 {margin-bottom:12px}
   .stories .project-intro {font-size:16px;min-height:4.7em}
   .stories .slider .carousel {position:static}
-  .reviews figure {min-height:0}
   .tour-copy {gap:16px}
   .tour h2 {font-size:11.5vw}
   .case-gallery {gap:18px}
@@ -376,7 +380,7 @@ em {font-style:normal;color:var(--fire)}
   .brief-intro p {margin:21px 0}
   .brief fieldset {gap:24px}
   .brief label {font-size:14px}
-  .brief input {font-size:16px}
+  .brief input:not([type=checkbox]) {font-size:16px}
   .form-action {gap:18px}
   .footer-main {grid-template-columns:1fr;gap:20px;padding:32px 0}
   .footer-sub {font-size:13px;gap:14px 18px}
@@ -414,6 +418,61 @@ em {font-style:normal;color:var(--fire)}
   .directions {gap:7px}
   .direction-copy {padding-inline:1px}
   .direction-copy p {font-size:12.5px}
+}
+
+/* Скриншоты хранятся в исходных пропорциях */
+.reviews .more,.reviews-page nav .more {gap:11px}
+.reviews .more {margin-top:30px}
+.reviews .arrow,.reviews-page nav .arrow {width:20px;transform:rotate(-45deg)}
+.reviews-page .crumbs {margin-bottom:clamp(28px,2.7vw,50px)}
+.reviews-page .page-intro {margin-bottom:clamp(26px,2.3vw,48px)}
+.reviews-page h1 {font-size:clamp(60px,6.6vw,120px)}
+.reviews-page .page-intro nav {display:flex;align-items:center;gap:clamp(20px,3vw,56px);margin-bottom:10px}
+.reviews-page nav .arrow {transform:rotate(90deg)}
+.review-series {border-top:1px solid var(--line);padding-block:clamp(36px,3.8vw,72px)}
+.review-series:last-child {padding-bottom:0}
+.review-series .slider {position:relative;--col:42%;--gutter:5vw}
+.review-item {display:grid;grid-template-columns:var(--col) 1fr;gap:var(--gutter);align-items:center}
+.review-shot {width:min(100%,clamp(310px,38svh,475px));position:relative;justify-self:center}
+.open-shot {display:block;width:100%;position:relative;cursor:zoom-in}
+.open-shot img,.shot-full img {width:100%;height:auto;position:relative}
+.open-shot>span:last-child {display:flex;align-items:center;justify-content:center;gap:10px;font-size:14px;background:var(--ink);color:var(--paper);min-height:42px}
+.open-shot svg {color:var(--fire)}
+.review-excerpts {padding:8px 0 76px;align-self:stretch}
+.review-excerpts h2 {font-size:clamp(44px,4.4vw,85px);margin-bottom:clamp(22px,2.6vw,46px)}
+.review-excerpts figure {max-width:60ch}
+.review-excerpts figure+figure {padding-top:24px;margin-top:24px;border-top:1px solid var(--line)}
+.review-excerpts blockquote {margin:0 0 18px;font-size:clamp(21px,1.9vw,36px);line-height:1.4;letter-spacing:-.026em}
+.review-excerpts figcaption {color:#625f58;font-size:clamp(14px,1.05vw,19px)}
+.review-series .carousel {position:absolute;left:calc(var(--col) + var(--gutter));bottom:0;margin:0}
+@media(min-width:1040px) {
+  .review-series .carousel {inset:calc(clamp(22px,2.2vw,42.5px) - 14px) 0 auto auto}
+  .review-excerpts {padding-bottom:0}
+  .review-excerpts h2 {border-bottom:1px solid var(--line);padding-bottom:24px}
+}
+.review-shot dialog {padding:0;border:0;width:min(591px,96vw);max-width:100%;max-height:96svh;background:var(--ink);overscroll-behavior:contain}
+.review-shot dialog::backdrop {background:#121212db}
+html:has(.review-shot dialog[open]) {overflow:hidden}
+.shot-full {position:relative;overflow:auto;overscroll-behavior-x:contain}
+.shot-full button {display:block;width:100%;cursor:zoom-in}
+.shot-full button[aria-pressed=true] {width:max(591px,155%);cursor:zoom-out}
+.close-shot {position:sticky;z-index:1;top:0;width:100%;background:var(--ink);color:var(--paper);display:flex;align-items:center;justify-content:flex-end;gap:12px;padding:8px 18px;font-size:15px;min-height:46px}
+.close-shot span {font-size:28px;line-height:1}
+@media(max-width:700px) {
+  .reviews-page h1 {font-size:clamp(44px,13vw,68px)}
+  .reviews-page .page-intro nav {margin:22px 0 0}
+  .review-series {padding-block:28px}
+  .review-item {display:flex;flex-direction:column;align-items:stretch;gap:20px}
+  .review-shot {width:min(100%,305px);align-self:center}
+  .review-excerpts {display:contents}
+  .review-excerpts h2 {order:-1;font-size:clamp(28px,7.5vw,41px);margin:0;line-height:44px}
+  .review-excerpts figure+figure {padding-top:18px;margin:0}
+  .review-excerpts blockquote {font-size:19px;margin-bottom:12px}
+  .review-series .slider .carousel {bottom:auto;left:auto;top:0;right:-5px;margin:0;font-size:13px;gap:4px}
+  .review-series .carousel .arrow {width:24px}
+  .review-series .counter {gap:6px}
+  .review-series .track {width:clamp(22px,8vw,44px)}
+  .review-series .carousel button {width:38px}
 }
 @media(prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto }

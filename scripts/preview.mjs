@@ -16,7 +16,7 @@ const css=cssFiles.map(read).join('\n').replace(
 if(!css.includes('data:font/')) throw Error('Fonts missing in offline preview.');
 const license=read('public/fonts-OFL.txt');
 const logo=uri('public/kaza.svg','image/svg+xml');
-const routes=['/','/weddings/','/corporate/','/projects/','/about/','/services/','/contacts/','/offer/','/privacy/',...fs.readdirSync(dir+'/projects').filter(f=>f.endsWith('.html')).map(f=>'/projects/'+f.slice(0,-5)+'/')];
+const routes=['/','/weddings/','/corporate/','/reviews/','/projects/','/about/','/services/','/contacts/','/offer/','/privacy/',...fs.readdirSync(dir+'/projects').filter(f=>f.endsWith('.html')).map(f=>'/projects/'+f.slice(0,-5)+'/')];
 const pages={};
 const photos={};
 for(const route of routes) {
@@ -68,6 +68,16 @@ function offline(){
       if(e.key==='Escape' && mast.classList.contains('mast--open')){menu(false);burger.focus()}
     };
     window.onresize=()=>{if(innerWidth>860)menu(false)};
+    for(const shot of root.querySelectorAll('.review-shot')){
+      const dialog=shot.querySelector('dialog');
+      shot.querySelector('.open-shot').onclick=()=>dialog.showModal();
+      shot.querySelector('.close-shot').onclick=()=>dialog.close();
+      const zoom=dialog.querySelector('.shot-full button');
+      zoom.onclick=()=>zoom.setAttribute('aria-pressed',String(zoom.getAttribute('aria-pressed')!=='true'));
+      dialog.onclose=()=>zoom.setAttribute('aria-pressed','false');
+      dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+      for(const event of ['touchstart','touchend','keydown'])dialog.addEventListener(event,e=>e.stopPropagation());
+    }
     for(const slider of root.querySelectorAll('.slider')){
       const slides=[...slider.querySelectorAll('.slide')];
       const count=slider.querySelector('.counter b');
@@ -97,17 +107,21 @@ function offline(){
     const form=$('form');
     if(!form)return;
     form.querySelector('fieldset').disabled=false;
+    const consent=form.elements.consent;
+    consent.oninvalid=()=>consent.setCustomValidity(consentMessage);
+    consent.onchange=()=>consent.setCustomValidity('');
     const contact=form.elements.contact;
     contact.oninput=()=>contact.setCustomValidity('');
     form.onsubmit=e=>{
       e.preventDefault();
+      if(!form.reportValidity())return;
       const raw=Object.fromEntries(new FormData(form));
       const valid=readLead(raw);
-      if(!valid){contact.setCustomValidity('Укажите телефон с кодом, email или имя в Telegram с @.');contact.reportValidity();return;}
+      if(!valid){contact.setCustomValidity('Введите номер телефона, email или имя в Telegram с символом @');contact.reportValidity();return;}
       form.hidden=true;
       const result=document.createElement('div');
       result.className='result';
-      result.innerHTML='<h3 tabindex="-1">Заявка подготовлена</h3><p>Это предпросмотр. Письмо не отправлено. Можно скопировать текст и написать нам в Telegram или Instagram.</p><p class="draft"></p><button class="button paper">Скопировать текст</button><button class="edit-back">Изменить заявку</button>';
+      result.innerHTML='<h3 tabindex="-1">Заявка подготовлена</h3><p>Письмо не отправлено. Скопируйте текст и напишите нам в Telegram или Instagram</p><p class="draft"></p><button class="button paper">Скопировать текст</button><button class="edit-back">Изменить заявку</button>';
       form.after(result);
       const text=asText(valid);
       result.querySelector('.draft').textContent=text;

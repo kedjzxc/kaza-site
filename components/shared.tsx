@@ -2,6 +2,7 @@ import { Photo } from './photo';
 import type { ReactNode } from 'react';
 import { Arrow, Logo, SocialLinks } from './marks';
 import { photoUrl, stories, tour } from '@/content/stories';
+import type { Review } from '@/content/reviews';
 import { Slider } from './slider';
 import { details, phone } from '@/content/site';
 import { assetPath } from '@/lib/paths';
@@ -12,7 +13,7 @@ export function More({ href, children, external = false }: { href: string; child
 
 const projects = [
   ...stories.map(s=>({ ...s, title:s.names, href:'/projects/'+s.slug+'/' })),
-  { ...tour, focus:'40%' },
+  { ...tour, focus:'50%' },
 ];
 export function Stories({ featured=false, weddingsOnly=false }: {featured?:boolean; weddingsOnly?:boolean}) {
   const links = projects.slice(0, weddingsOnly ? stories.length : projects.length).map(s =>
@@ -30,15 +31,17 @@ export function Stories({ featured=false, weddingsOnly=false }: {featured?:boole
   return featured ? <Slider label="Проекты KAZA">{links}</Slider> : <div className="album">{links}</div>;
 }
 
-export function Reviews({ items }: { items: {author:string; text:string}[] }) {
+export function ReviewPreview({ quote, section = '' }: { quote: Review; section?: 'weddings' | 'corporate' | '' }) {
+  const title = section === 'weddings' ? 'Отзывы о свадьбах' : section === 'corporate' ? 'Отзывы о турслете' : 'Все отзывы';
   return <section id="reviews" className="frame section duo reviews">
     <h2>Отзывы</h2>
-    <Slider label="Отзывы о работе KAZA">
-      {items.map(({ text, author }) => <figure key={text}>
-        <blockquote>«{text}»</blockquote>
-        <figcaption>{author}</figcaption>
-      </figure>)}
-    </Slider>
+    <div>
+      <figure>
+        <blockquote>«{quote.text}»</blockquote>
+        <figcaption>{quote.author}</figcaption>
+      </figure>
+      <More href={'/reviews/' + (section ? '#' + section : '')}>{title} <Arrow/></More>
+    </div>
   </section>;
 }
 

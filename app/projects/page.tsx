@@ -3,7 +3,7 @@ import { Stories, Breadcrumbs } from '@/components/shared';
 import { Brief } from '@/components/brief';
 import { pageMeta } from '@/lib/meta';
 
-export const metadata = pageMeta('/projects/', 'Портфолио KAZA | Свадьбы и корпоративные события', 'Четыре истории пар и турслёт для 19 лизинговых компаний. Фотографии и детали проектов KAZA.');
+export const metadata = pageMeta('/projects/', 'Портфолио KAZA | Свадьбы и корпоративные события', 'Четыре истории пар и турслет для 19 лизинговых компаний. Фотографии и детали проектов KAZA');
 export default function Portfolio() {
   return <>
     <Header/>
@@ -12,7 +12,7 @@ export default function Portfolio() {
         <Breadcrumbs current="Портфолио"/>
         <div className="page-intro">
           <h1>Портфолио</h1>
-          <p>От прогулки вдвоём до выезда на 250 человек. Выберите историю, чтобы посмотреть фотографии.</p>
+          <p>Здесь четыре свадьбы и один выезд на 250 человек. Откройте проект, чтобы посмотреть фотографии</p>
         </div>
         <Stories/>
       </section>

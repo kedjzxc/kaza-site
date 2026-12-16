@@ -3,28 +3,34 @@ import assert from 'node:assert/strict';
 import { readLead, asText, isEmail } from '../lib/lead.ts';
 import { deliver } from '../lib/mail.ts';
 
-const sample = { contact:'  demo@example.test  ', name:'Тест' };
+const sample = { contact:'  demo@example.test  ', name:'Тест', consent:true };
 const options = { key:'mock-only', from:'KAZA <from@example.test>', to:'to@example.test' };
 const lead = readLead(sample);
 const data = {contact:lead.contact, id:'a5ec91d4-0b0c-40ea-bd96-ffb4f1d14b10', text:asText(lead), canReply:isEmail(lead.contact)};
 
+test('Согласие обязательно для проверки и отправки', () => {
+  for (const consent of [undefined, null, false, 'false', 0, '0', '', 'yes', ['true']]) {
+    assert.equal(readLead({contact:sample.contact,consent}), null);
+  }
+  assert.equal(readLead({contact:sample.contact,consent:'true'}).consent,true);
+  assert.equal(readLead({contact:sample.contact,consent:true}).consent,true);
+});
 test('Обязателен один контакт', () => {
   for (const contact of ['+375 (29) 000-00-00','demo@example.test','@demo_name','https://t.me/demo_name']) {
-    assert.equal(readLead({contact}).contact,contact);
+    assert.equal(readLead({contact,consent:true}).contact,contact);
   }
   assert.equal(lead.contact,'demo@example.test');
   assert.match(data.text,/Меня зовут Тест/);
-  assert.deepEqual(Object.keys(lead).sort(), ['contact','name']);
+  assert.deepEqual(Object.keys(lead).sort(), ['consent','contact','name']);
 });
-test('В заявку попадают только имя и контакт', () => {
+test('В текст обращения попадают только имя и контакт', () => {
   const clean=readLead({...sample,date:'июль',guests:'120',message:'Скрытый текст',project:'Название проекта'});
   assert.deepEqual(clean,lead);
-  assert.equal(asText(clean),'Здравствуйте! Хотим обсудить организацию события.\nМеня зовут Тест.\nДля связи: demo@example.test');
-  assert.equal(asText(readLead({contact:'@demo_name'})), 'Здравствуйте! Хотим обсудить организацию события.\nДля связи: @demo_name');
+  assert.equal(asText(clean),'Здравствуйте! Хотим обсудить дату\nМеня зовут Тест\nДля связи: demo@example.test');
+  assert.equal(asText(readLead({contact:'@demo_name',consent:'true'})), 'Здравствуйте! Хотим обсудить дату\nДля связи: @demo_name');
 });
-
 test('Невалидные, слишком длинные и автоматические заявки отклоняются', ()=>{
-  for(const entry of [null,{},[],{contact:'a@'},{contact:2},{contact:'12345'},
+  for(const entry of [null,{},[],{...sample,contact:'a@'},{...sample,contact:2},{...sample,contact:'12345'},
     {...sample,website:'bot'},{...sample,name:'X'.repeat(81)},{...sample,contact:'a@b.c\ncc@example.test'}]){
     assert.equal(readLead(entry),null);
   }

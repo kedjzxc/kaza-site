@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { asText, limits, readLead } from "@/lib/lead";
+import { asText, consentMessage, limits, readLead } from "@/lib/lead";
 import { phone } from "@/content/site";
 import { SocialLinks } from "./marks";
 import { assetPath } from "@/lib/paths";
@@ -32,11 +32,12 @@ export function Brief({contactsPage = false}:{contactsPage?:boolean}) {
     e.preventDefault();
     if (lock.current) return;
     const form=e.currentTarget;
+    if (!form.reportValidity()) return;
     const raw=Object.fromEntries(new FormData(form));
     const data=readLead(raw);
     if (!data) {
       setInvalid(true);
-      setProblem('Укажите телефон с кодом, email или имя в Telegram с @.');
+      setProblem('Введите номер телефона, email или имя в Telegram с символом @');
       form.querySelector('input[name="contact"]')?.scrollIntoView({block:'center'});
       form.querySelector<HTMLInputElement>('input[name="contact"]')?.focus({preventScroll:true});
       return;
@@ -54,14 +55,14 @@ export function Brief({contactsPage = false}:{contactsPage?:boolean}) {
         body:JSON.stringify({...data,id:id.current}), signal:AbortSignal.timeout(16000),
       });
       if (response.status===429) {
-        setProblem('Слишком много попыток. Подождите минуту и попробуйте ещё раз.');
+        setProblem('Слишком много попыток. Подождите минуту и попробуйте еще раз');
         setMode('edit');return;
       }
       if (!response.ok || !(await response.json()).sent) throw new Error();
       form.reset(); id.current='';setMode('sent');
     } catch {
       setMode('edit');
-      setProblem('Не удалось подтвердить отправку. Попробуйте ещё раз или напишите нам в Instagram.');
+      setProblem('Не удалось подтвердить отправку. Попробуйте еще раз или напишите нам в Instagram');
     } finally {lock.current=false;}
   }
 
@@ -69,8 +70,8 @@ export function Brief({contactsPage = false}:{contactsPage?:boolean}) {
     <div className="frame duo">
       <div className="brief-intro">
         {contactsPage ? <h1>Контакты <em>KAZA</em></h1> : <h2>События, которые хочется <em>проживать</em></h2>}
-        <p>Оставьте имя и удобный контакт или напишите нам напрямую.</p>
-        {contactsPage && <p>Первая консультация бесплатная. К встрече подготовим предварительную смету.</p>}
+        <p>Как вам удобнее обсудить дату? Оставьте контакт или напишите нам напрямую</p>
+        {contactsPage && <p>На первой встрече бесплатно разберем смету</p>}
         <a className="brief-phone" href={'tel:'+phone}>{phone}</a>
         <SocialLinks/>
       </div>
@@ -82,21 +83,33 @@ export function Brief({contactsPage = false}:{contactsPage?:boolean}) {
             <label>Как с вами связаться?
               <input autoComplete="off" autoCapitalize="none" spellCheck={false} name="contact" required aria-invalid={invalid} aria-describedby={invalid?'brief-error':undefined} placeholder="Телефон, email или @telegram" maxLength={limits.contact}/>
             </label>
+            <div className="consent">
+              <label>
+                <input type="checkbox" name="consent" value="true" required autoComplete="off"
+                  aria-describedby="consent-policy"
+                  onInvalid={event=>event.currentTarget.setCustomValidity(consentMessage)}
+                  onChange={event=>event.currentTarget.setCustomValidity('')}/>
+                <span>Даю согласие на обработку персональных данных</span>
+              </label>
+              <a id="consent-policy" href={assetPath('/privacy/')} target="_blank" rel="noopener noreferrer">
+                Политика обработки данных<span className="sr-only"> (откроется в новой вкладке)</span>
+              </a>
+            </div>
             {problem && <p className="form-problem" role="alert" id="brief-error">{problem}</p>}
             <div className="form-action">
               <button type="submit" className="button paper">{mode==='busy'?'Отправляем…':online?'Отправить заявку':'Проверить заявку'}</button>
-              <p>{online?'Мы свяжемся с вами по указанному контакту.':'Скопируйте готовый текст и отправьте его в мессенджере.'} <a href={assetPath('/privacy/')}>Политика обработки данных</a></p>
+              <p>{online?'Мы свяжемся с вами по указанному контакту':'Здесь можно подготовить текст для мессенджера'}</p>
             </div>
           </fieldset>
         </form>
         {(mode==='sent'||mode==='demo') && <div className="result" role="status">
           <h3 ref={result} tabIndex={-1}>{mode==='sent'?'Спасибо за заявку!':'Заявка подготовлена'}</h3>
-          {mode==='sent'?<p>Письмо отправлено. Свяжемся с вами по указанному контакту, чтобы обсудить дату.</p>:<>
-            <p>Это предпросмотр. Письмо не отправлено. Можно скопировать текст и написать нам в Telegram или Instagram.</p>
+          {mode==='sent'?<p>Письмо отправлено. Свяжемся с вами по указанному контакту, чтобы обсудить дату</p>:<>
+            <p>Письмо не отправлено. Скопируйте текст и напишите нам в Telegram или Instagram</p>
             <p className="draft">{draft}</p>
             <button type="button" className="button paper" onClick={async()=>{
               try {await navigator.clipboard.writeText(draft);setCopied(true);}
-              catch {setProblem('Выделите текст заявки выше и скопируйте вручную.');}
+              catch {setProblem('Выделите текст заявки выше и скопируйте вручную');}
             }}>{copied?'Скопировано':'Скопировать текст'}</button>
             <SocialLinks/>
             {problem && <p role="alert">{problem}</p>}

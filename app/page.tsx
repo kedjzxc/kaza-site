@@ -1,14 +1,14 @@
-import { weddingReviews, corporateReviews } from '@/content/reviews';
+import { weddingReviews } from '@/content/reviews';
 import { Photo } from '@/components/photo';
 import { Header } from '@/components/header';
 import { Hero } from '@/components/hero';
-import { Accordion, More, Stories, Reviews } from '@/components/shared';
+import { Accordion, More, Stories, ReviewPreview } from '@/components/shared';
 import { Brief } from '@/components/brief';
 import { assetPath } from '@/lib/paths';
 import { principles, questions, processSteps } from '@/content/site';
 import { pageMeta } from '@/lib/meta';
 
-export const metadata = pageMeta('/', 'KAZA | Организация свадеб и событий в Минске', 'Выразительные свадьбы и корпоративные события в Минске. Знакомство с KAZA, портфолио, бесплатная консультация и предварительная смета.');
+export const metadata = pageMeta('/', 'KAZA | Организация свадеб и событий в Минске', 'Организуем свадьбы и корпоративные события в Минске. К первой встрече подготовим предварительную смету');
 
 export default function Home() {
   return <>
@@ -20,11 +20,11 @@ export default function Home() {
           <div className="team-copy">
             <p className="eyebrow">О нас</p>
             <h2>Замечайте <em>главное</em></h2>
-            <p className="explain">В мире, где всё требует внимания, мы дарим его смыслу.</p>
+            <p className="explain">В мире, где все требует внимания, мы дарим его смыслу</p>
             <More href="/about/">Познакомиться с KAZA</More>
           </div>
           <div className="team-photo">
-            <Photo src={assetPath('/photos/studio.webp')} alt="Последние приготовления перед выходом невесты" fill sizes="(max-width: 700px) 100vw, 48vw"/>
+            <Photo src={assetPath('/photos/yi32.webp')} alt="Координатор с белым зонтом у места церемонии" fill sizes="(max-width: 700px) 100vw, 48vw"/>
             <span className="motto">#напозитиве</span>
           </div>
         </div>
@@ -58,7 +58,7 @@ export default function Home() {
         </ol>
       </section>
 
-      <Reviews items={[...weddingReviews, ...corporateReviews]}/>
+      <ReviewPreview quote={weddingReviews[0].quotes[0]}/>
       <section className="frame section duo faq">
         <h2>Частые<br/> <em>вопросы</em></h2>
         <Accordion list={questions}/>
