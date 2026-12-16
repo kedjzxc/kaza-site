@@ -11,13 +11,18 @@ export const details = {
   bic: 'ALFABY2X',
 };
 
+export const sections = {
+  services: ['Услуги', '/services/'],
+  projects: ['Портфолио', '/projects/'],
+} as const;
+
 export const nav = [
   ['О нас', '/about/'],
-  ['Услуги', '/services/'],
-  ['Портфолио', '/projects/'],
+  sections.services,
+  sections.projects,
   ['Отзывы', '/reviews/'],
   ['Контакты', '/contacts/'],
-];
+] as const;
 
 export const weddings = [
   ['Организация свадеб', 'Сначала обсудим, как вы представляете этот день и сколько готовы потратить. Подберем площадку и команду под ваш бюджет. Составим расписание для всех, кто будет работать на свадьбе', '/services/#private'],

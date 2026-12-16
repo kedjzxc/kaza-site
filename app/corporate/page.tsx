@@ -19,7 +19,7 @@ export default function Corporate() {
     <Header/>
     <main id="main">
       <section className="frame subpage direction-page corporate-page">
-        <Breadcrumbs current="Для бизнеса"/>
+        <Breadcrumbs current="Для бизнеса" parent="services"/>
         <div className="page-intro">
           <h1>Корпоративные <em>события</em></h1>
           <p>Что у вас в планах на этот год? Можно устроить праздник для коллег или собрать партнеров на выезде с ночевкой</p>

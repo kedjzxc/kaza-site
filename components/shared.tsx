@@ -4,7 +4,7 @@ import { Arrow, Logo, SocialLinks } from './marks';
 import { photoUrl, stories, tour } from '@/content/stories';
 import type { Review } from '@/content/reviews';
 import { Slider } from './slider';
-import { details, phone } from '@/content/site';
+import { details, phone, sections } from '@/content/site';
 import { assetPath } from '@/lib/paths';
 
 export function More({ href, children, external = false }: { href: string; children: ReactNode; external?: boolean }) {
@@ -45,10 +45,10 @@ export function ReviewPreview({ quote, section = '' }: { quote: Review; section?
   </section>;
 }
 
-export function Breadcrumbs({current, parent=false}: {current:string;parent?:boolean}) {
+export function Breadcrumbs({current, parent}: {current:string;parent?:keyof typeof sections}) {
   return <nav className="crumbs" aria-label="Навигационная цепочка">
     <a href={assetPath('/')}>Главная</a>
-    {parent && <><span>/</span><a href={assetPath('/projects/')}>Портфолио</a></>}
+    {parent && <><span>/</span><a href={assetPath(sections[parent][1])}>{sections[parent][0]}</a></>}
     <span>/</span><span aria-current="page">{current}</span>
   </nav>;
 }

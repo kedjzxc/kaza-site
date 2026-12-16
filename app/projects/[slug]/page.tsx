@@ -28,7 +28,7 @@ export default async function Project({ params }: Props) {
     <Header/>
     <main id="main">
       <div className="frame subpage case-page">
-        <Breadcrumbs current={item.names} parent/>
+        <Breadcrumbs current={item.names} parent="projects"/>
         <article className="case">
           <div className="case-pic">
             <Photo src={assetPath(photoUrl(item.cover[0]))} alt={item.cover[1]} loading="eager" fill

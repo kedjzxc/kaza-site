@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { nav } from '@/content/site';
+import { nav, sections } from '@/content/site';
 import { Logo, Arrow, SocialLinks } from './marks';
 import { assetPath } from '@/lib/paths';
 
@@ -10,7 +10,8 @@ export function Header({ homeForm = false }: { homeForm?: boolean }) {
   const briefHref = homeForm ? assetPath('/#brief') : '#brief';
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
-  const path = usePathname();
+  const path = usePathname().replace(/\/?$/, '/');
+  const parentUrl = path === '/weddings/' || path === '/corporate/' ? sections.services[1] : undefined;
   useEffect(() => {
     if (!open) return;
     function close(e: KeyboardEvent) {
@@ -36,7 +37,8 @@ export function Header({ homeForm = false }: { homeForm?: boolean }) {
         ref={trigger} onClick={()=>setOpen(!open)}><span/><span/></button>
       <nav id="main-nav" aria-label="Основное меню">
         {nav.map(([title,url]) => <a key={url} onClick={()=>setOpen(false)}
-          aria-current={path === url ? 'page' : undefined} href={path === '/' && url.startsWith('/#') ? url.slice(1) : assetPath(url)}>{title}</a>)}
+          aria-current={path === url ? 'page' : parentUrl === url ? 'location' : undefined}
+          href={assetPath(url)}>{title}</a>)}
       </nav>
       <div className="nav-actions">
         <SocialLinks compact/>

@@ -14,7 +14,7 @@ export default function Weddings() {
     <Header/>
     <main id="main">
       <section className="frame subpage direction-page">
-        <Breadcrumbs current="Свадьбы"/>
+        <Breadcrumbs current="Свадьбы" parent="services"/>
         <div className="page-intro">
           <h1>Свадьбы <em>в Минске</em></h1>
           <p>Только выбрали дату? Начнем с плана и сметы. Если вы уже все подготовили, поможем провести сам день свадьбы</p>
