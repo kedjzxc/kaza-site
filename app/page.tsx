@@ -1,61 +1,90 @@
-import { Schedule } from '@/components/schedule';
+import { reviews } from '@/content/reviews';
 import { Photo } from '@/components/photo';
-import { Header } from "@/components/header";
-import { Hero } from "@/components/hero";
-import { Accordion, More, Stories } from "@/components/shared";
-import { Brief } from "@/components/brief";
-import { assetPath } from "@/lib/paths";
-import { questions, processSteps } from "@/content/site";
-import { pageMeta } from "@/lib/meta";
+import { Header } from '@/components/header';
+import { Hero } from '@/components/hero';
+import { Accordion, More, Stories } from '@/components/shared';
+import { Brief } from '@/components/brief';
+import { assetPath } from '@/lib/paths';
+import { services, principles, questions, processSteps } from '@/content/site';
+import { pageMeta } from '@/lib/meta';
 
-export const metadata = pageMeta('/', 'Свадебное агентство KAZA | организация свадеб в Минске', 'Помогаем выбрать площадку и команду, согласовать смету и подготовить свадебный день. Посмотрите истории пар и обсудите вашу дату с KAZA.');
+export const metadata = pageMeta('/', 'KAZA | Организация свадеб и событий в Минске', 'Выразительные свадьбы, семейные праздники и корпоративные события в Минске. Знакомство с KAZA, портфолио, бесплатная консультация и предварительная смета.');
 
 export default function Home() {
   return <>
-    <Header overlay/>
+    <Header/>
     <main id="main">
       <Hero/>
+      <section id="services" className="frame section services">
+        <div className="section-heading">
+          <h2>Наши <em>услуги</em></h2>
+          <p>Создаём события, где важное не обязано быть серьёзным.</p>
+        </div>
+        <div className="duo">
+          <div className="service-photo">
+            <Photo src={assetPath('/photos/table.webp')} fill sizes="(max-width: 700px) 90vw, 43vw" alt="Ужин в саду с оранжевыми маками и свечами на столе"/>
+          </div>
+          <div className="service-list">
+            <Accordion list={services} firstOpen/>
+            <div className="service-links">
+              <More href="/services/">Услуги и стоимость</More>
+              <More href="/services/#schedule">Пример расписания свадьбы</More>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" className="team">
+        <div className="frame duo">
+          <div className="team-copy">
+            <p className="eyebrow">О нас</p>
+            <h2>Замечайте <em>главное</em></h2>
+            <p className="explain">В мире, где всё требует внимания, мы дарим его смыслу.</p>
+            <More href="/about/">Познакомиться с KAZA</More>
+          </div>
+          <div className="team-photo">
+            <Photo src={assetPath('/photos/studio.webp')} alt="Последние штрихи перед церемонией" fill sizes="(max-width: 700px) 100vw, 48vw"/>
+            <span className="motto">#напозитиве</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="principles" className="frame section duo principles">
+        <h2>У нас так<br/> <em>принято</em></h2>
+        <Accordion list={principles} firstOpen/>
+      </section>
+
       <section id="stories" className="frame section stories">
         <div className="section-heading">
-          <h2>Истории <em>пар</em></h2>
+          <h2>Портфолио</h2>
           <More href="/projects/">Все истории</More>
         </div>
-        <Stories/>
+        <Stories featured/>
       </section>
 
-      <section id="services" className="frame section duo services">
+      <section id="process" className="frame section duo process">
         <div>
-          <p className="eyebrow">Организация свадьбы</p>
-          <h2>Как идёт<br/><em>подготовка</em></h2>
-          <p className="explain">Находим площадки, считаем расходы и договариваемся с командой. Вы выбираете то, что вам по душе.</p>
+          <h2>Как мы<br/> <em>работаем</em></h2>
+          <a className="button primary" href="#brief">Обсудить событие</a>
         </div>
-        <Accordion firstOpen list={processSteps.map(x=>[x.heading,x.text] as const)}/>
+        <ol>
+          {processSteps.map(([title,text],i) =>
+            <li key={title}>
+              <span className="step" aria-hidden="true">0{i+1}</span>
+              <div><h3>{title}</h3>{text.split('\n\n').map(p=><p key={p}>{p}</p>)}</div>
+            </li>
+          )}
+        </ol>
       </section>
 
-      <Schedule/>
-      <section className="price" id="price">
-        <div className="price-photo"><Photo src={assetPath('/photos/table.webp')} fill sizes="(max-width: 700px) 100vw, 50vw" alt="Солнечный свет на столе с розами и оранжевыми маками"/></div>
-        <div className="price-copy">
-          <p className="eyebrow">Стоимость</p>
-          <h2>Сколько стоит<br/><em>свадьба?</em></h2>
-          <p>Начнём с даты, числа гостей и того, на чём вам точно не хочется экономить.</p>
-          <div className="price-line"><h3>Работа KAZA</h3><p>Обсудим, какая часть подготовки уже сделана. Отдельно покажем стоимость нашей работы и что в неё входит.</p></div>
-          <div className="price-line"><h3>Бюджет дня</h3><p>Соберём расходы на площадку, ужин, съёмку, оформление и программу. Вы увидите, как каждое решение меняет сумму.</p></div>
-          <a className="button primary" href="#brief">Обсудить бюджет</a>
-        </div>
-      </section>
-
-      <section className="frame section duo team">
-        <div className="team-copy">
-          <p className="eyebrow">Команда KAZA</p>
-          <h2>Мы будем<br/><em>рядом</em></h2>
-          <p className="explain">Утром поправим фату, перед церемонией найдём потерявшегося гостя, а вечером подскажем фотографу, когда папа собирается произнести тост.</p>
-          <More href="/about/">Познакомиться с нами</More>
-        </div>
-        <div className="team-photo"><Photo src={assetPath('/photos/studio.webp')} alt="Последние штрихи перед церемонией" fill sizes="(max-width: 700px) 90vw, 48vw"/></div>
-      </section>
+      {reviews.length > 0 && <section id="reviews" className="frame section duo reviews">
+        <h2>Отзывы</h2>
+        <div>{reviews.map(({ text, author }) => <figure key={author+text}>
+          <blockquote>{text}</blockquote><figcaption>{author}</figcaption>
+        </figure>)}</div>
+      </section>}
       <section className="frame section duo faq">
-        <h2>Частые<br/><em>вопросы</em></h2>
+        <h2>Частые<br/> <em>вопросы</em></h2>
         <Accordion list={questions}/>
       </section>
       <Brief/>

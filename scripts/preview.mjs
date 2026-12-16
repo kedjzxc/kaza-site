@@ -9,8 +9,14 @@ const dir='.next/server/app';
 const home=read(dir+'/index.html');
 const cssFiles=Array.from(home.matchAll(/<link rel="stylesheet" href="\/_next\/([^"]+\.css)"/g),m=>'.next/'+m[1]);
 if(!cssFiles.length) throw Error('Run npm run build first.');
-const css=cssFiles.map(read).join('\n');
-const routes=['/','/projects/','/about/','/offer/','/privacy/',...fs.readdirSync(dir+'/projects').filter(f=>f.endsWith('.html')).map(f=>'/projects/'+f.slice(0,-5)+'/')];
+const css=cssFiles.map(read).join('\n').replace(
+  /url\((["']?)(?:\/_next\/static\/|\.\.\/)media\/([^/"')]+\.(otf|ttf|woff2))\1\)/gi,
+  (_,quote,file,ext) => 'url('+uri('.next/static/media/'+file,'font/'+ext)+')'
+);
+if(!css.includes('data:font/')) throw Error('Fonts missing in offline preview.');
+const license=read('public/fonts-OFL.txt');
+const logo=uri('public/kaza.svg','image/svg+xml');
+const routes=['/','/projects/','/about/','/services/','/contacts/','/offer/','/privacy/',...fs.readdirSync(dir+'/projects').filter(f=>f.endsWith('.html')).map(f=>'/projects/'+f.slice(0,-5)+'/')];
 const pages={};
 const photos={};
 for(const route of routes) {
@@ -19,6 +25,7 @@ for(const route of routes) {
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')
     .replace(/<!--[\s\S]*?-->/g,'')
     .replace(/<form [^>]+>/g,'<form method="dialog">')
+    .replaceAll('src="/kaza.svg"','src="'+logo+'"')
     .replace(/src="(\/photos\/[^"]+)"/g,(_,p)=>{
       photos[p]??=uri('public'+p,'image/webp');
       return 'data-photo="'+p+'"';
@@ -57,7 +64,10 @@ function offline(){
     }
     burger.onclick=()=>menu(!mast.classList.contains('mast--open'));
     root.onclick=e=>{if(!burger.contains(e.target))menu(false)};
-    document.onkeydown=e=>{if(e.key==='Escape')menu(false)};
+    document.onkeydown=e=>{
+      if(e.key==='Escape' && mast.classList.contains('mast--open')){menu(false);burger.focus()}
+    };
+    window.onresize=()=>{if(innerWidth>860)menu(false)};
     const hero=$('.hero');
     if(hero){
       const images=[...hero.querySelectorAll('.hero-pic')];
@@ -67,6 +77,7 @@ function offline(){
         n=(n+step+images.length)%images.length;
         images.forEach((v,i)=>{v.classList.toggle('active',i===n);v.setAttribute('aria-hidden',String(i!==n))});
         count.textContent=String(n+1).padStart(2,'0');
+        $('.track i').style.width=((n+1)*100/images.length)+'%';
       }
       hero.querySelectorAll('.carousel button').forEach((el,i)=>el.onclick=()=>shift(i?1:-1));
       hero.ontouchstart=e=>{start=e.touches[0]};
@@ -90,11 +101,12 @@ function offline(){
       form.hidden=true;
       const result=document.createElement('div');
       result.className='result';
-      result.innerHTML='<h3 tabindex="-1">Заявка подготовлена</h3><p>Это предпросмотр. Письмо не отправлено. Можно скопировать текст и написать нам в Instagram.</p><p class="draft"></p><button class="button paper">Скопировать текст</button><button class="edit-back">Изменить заявку</button>';
+      result.innerHTML='<h3 tabindex="-1">Заявка подготовлена</h3><p>Это предпросмотр. Письмо не отправлено. Можно скопировать текст и написать нам в Telegram или Instagram.</p><p class="draft"></p><button class="button paper">Скопировать текст</button><button class="edit-back">Изменить заявку</button>';
       form.after(result);
       const text=asText(valid);
       result.querySelector('.draft').textContent=text;
       result.querySelector('h3').focus();
+      result.querySelector('.edit-back').before($('.brief-intro .social').cloneNode(true));
       const copy=result.querySelector('.button');
       copy.onclick=async()=>{
         try{await navigator.clipboard.writeText(text);copy.textContent='Скопировано'}
@@ -113,7 +125,7 @@ function offline(){
       document.title=data.title;root.innerHTML=data.body;attach();
     }
     const target=document.getElementById(section||'top')||document.body;
-    target.scrollIntoView({block:'start',behavior:changed?'instant':'smooth'});
+    target.scrollIntoView({block:'start',behavior:changed||matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
   }
   window.addEventListener('hashchange',show);
   root.addEventListener('click',e=>{
@@ -122,7 +134,7 @@ function offline(){
   show();
 }
 const pack=x=>JSON.stringify(x).replaceAll('<','\\u003c');
-const output='<!doctype html><html lang="ru" data-preview><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; form-action \'none\'"><link rel="icon" href="'+uri('public/mark.svg','image/svg+xml')+'"><title>KAZA</title><style>'+css+'</style></head><body id="top"><div id="offline"></div><noscript>Для просмотра включите JavaScript.</noscript><script>'+logic+'\nconst pages='+pack(pages)+', photos='+pack(photos)+';\n('+offline.toString()+')();</script></body></html>';
+const output='<!doctype html><html lang="ru" data-preview><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; font-src data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; form-action \'none\'"><link rel="icon" href="'+logo+'"><title>KAZA</title><style>/* '+license+' */\n'+css+'</style></head><body id="top"><div id="offline"></div><noscript>Для просмотра включите JavaScript.</noscript><script>'+logic+'\nconst pages='+pack(pages)+', photos='+pack(photos)+';\n('+offline.toString()+')();</script></body></html>';
 const out=path.resolve('out/KAZA.html');
 fs.mkdirSync(path.dirname(out),{recursive:true});
 fs.writeFileSync(out,output);

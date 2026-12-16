@@ -1,17 +1,18 @@
 import { Photo } from './photo';
 import type { ReactNode } from 'react';
-import { Logo } from './marks';
+import { Logo, SocialLinks } from './marks';
 import { stories } from '@/content/stories';
-import { instagram } from '@/content/site';
+import { details, phone } from '@/content/site';
 import { assetPath } from '@/lib/paths';
 
 export function More({ href, children, external = false }: { href: string; children: ReactNode; external?: boolean }) {
   return <a className="more" href={external ? href : assetPath(href)} {...(external ? {target:'_blank', rel:'noopener noreferrer'} : {})}>{children}</a>;
 }
 
-export function Stories() {
-  return <div className="album">
-    {stories.map((s, i) =>
+export function Stories({ featured = false }: { featured?: boolean }) {
+  const projects = featured ? stories.slice(0, 2) : stories;
+  return <div className={featured ? "album featured" : "album"}>
+    {projects.map((s, i) =>
       <article className="project" key={s.slug}>
         <a className="project-photo" href={assetPath('/projects/'+s.slug+'/')} aria-label={'Свадьба: '+s.names}>
           <Photo src={assetPath(s.image)} fill alt={s.alt} sizes="(max-width: 700px) 90vw, 45vw" />
@@ -30,7 +31,7 @@ export function Stories() {
 export function Breadcrumbs({current, parent=false}: {current:string;parent?:boolean}) {
   return <nav className="crumbs" aria-label="Навигационная цепочка">
     <a href={assetPath('/')}>Главная</a>
-    {parent && <><span>/</span><a href={assetPath('/projects/')}>Истории</a></>}
+    {parent && <><span>/</span><a href={assetPath('/projects/')}>Портфолио</a></>}
     <span>/</span><span aria-current="page">{current}</span>
   </nav>;
 }
@@ -44,20 +45,32 @@ export function Accordion({list,firstOpen=false}:{list: ReadonlyArray<readonly [
   )}</div>;
 }
 
-export function Footer(){
-  return <footer className="footer">
+export function Footer() {
+  return <footer className="footer" id="contacts">
     <div className="frame">
       <div className="footer-main">
-        <a href={assetPath('/')} aria-label="KAZA, на главную"><Logo/></a>
-        <div>Свадебное агентство<br/>Минск, Беларусь</div>
-        <a href={instagram} rel="noreferrer" target="_blank">Instagram</a>
-        <a href="#top" className="back-top" aria-label="К началу страницы">Наверх</a>
+        <a href={assetPath('/')} className="footer-logo" aria-label="KAZA, на главную"><Logo/></a>
+        <div className="footer-contact">
+          <a href={'tel:'+phone}>Тел. {phone}</a>
+          <SocialLinks/>
+        </div>
+        <address>
+          <p>{details.owner}</p>
+          <p>{details.address}</p>
+          <p>УНП {details.unp}</p>
+        </address>
+        <div className="bank">
+          <p>Р/с <span>{details.account}</span></p>
+          <p>в {details.bank}</p>
+          <p>БИК {details.bic}</p>
+        </div>
       </div>
       <div className="footer-sub">
         <span>© KAZA Event Agency</span>
         <span>В прототипе использованы демонстрационные фотографии</span>
         <a href={assetPath('/offer/')}>Оферта</a>
         <a href={assetPath('/privacy/')}>Политика обработки данных</a>
+        <a href="#top" className="back-top" aria-label="К началу страницы">Наверх</a>
       </div>
     </div>
   </footer>;

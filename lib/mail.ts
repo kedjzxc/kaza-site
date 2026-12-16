@@ -30,7 +30,7 @@ export async function deliver(
       },
       body: JSON.stringify({
         from:options.from, to:[options.to],
-        subject:'KAZA | Заявка на организацию свадьбы',
+        subject:'KAZA | Заявка на организацию события',
         text:data.text,
         ...(data.canReply ? {reply_to:data.contact} : {}),
       }),

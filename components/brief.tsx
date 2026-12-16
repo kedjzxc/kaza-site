@@ -1,10 +1,11 @@
 'use client';
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { asText, limits, readLead } from "@/lib/lead";
-import { instagram } from "@/content/site";
+import { phone } from "@/content/site";
+import { SocialLinks } from "./marks";
 import { assetPath } from "@/lib/paths";
 
-export function Brief({project = ''}:{project?:string}) {
+export function Brief({project = '', contactsPage = false}:{project?:string; contactsPage?:boolean}) {
   const [mounted, setMounted] = useState(false);
   const [online,setOnline]=useState(false);
   const [mode,setMode]=useState<'edit'|'demo'|'busy'|'sent'>('edit');
@@ -67,9 +68,11 @@ export function Brief({project = ''}:{project?:string}) {
   return <section className="brief" id="brief">
     <div className="frame duo">
       <div className="brief-intro">
-        <h2>Поговорим<br/><em>о свадьбе?</em></h2>
-        <p>Если пока знаете только, что хотите пожениться, этого уже достаточно.</p>
-        <a className="more" target="_blank" rel="noreferrer" href={instagram}>Написать в Instagram</a>
+        {contactsPage ? <h1>Контакты <em>KAZA</em></h1> : <h2>События, которые хочется <em>проживать</em></h2>}
+        <p>Расскажите о вашем событии. Можно начать с повода, примерной даты и количества гостей.</p>
+        {contactsPage && <p>Первая консультация бесплатная. К встрече подготовим предварительную смету.</p>}
+        <a className="brief-phone" href={'tel:'+phone}>{phone}</a>
+        <SocialLinks/>
       </div>
       <div>
         <form hidden={mode==='sent'||mode==='demo'} onSubmit={submit} method="post" action={assetPath("/api/brief/")}
@@ -81,10 +84,10 @@ export function Brief({project = ''}:{project?:string}) {
               <input autoComplete="off" autoCapitalize="none" spellCheck={false} name="contact" required aria-invalid={invalid} aria-describedby={invalid?'brief-error':undefined} placeholder="Телефон, email или @telegram" maxLength={limits.contact}/>
             </label>
             <div className="pair-fields">
-              <label>Когда свадьба?<input name="date" placeholder="Дата или сезон" maxLength={limits.date}/></label>
+              <label>Когда событие?<input name="date" placeholder="Дата или сезон" maxLength={limits.date}/></label>
               <label>Сколько гостей?<input name="guests" placeholder="Примерно" maxLength={limits.guests}/></label>
             </div>
-            <label>Пожелания<textarea name="message" rows={2} placeholder="Расскажите, что уже придумали" maxLength={limits.message}/></label>
+            <label>Что планируете?<textarea name="message" rows={2} placeholder="Повод, идеи и пожелания" maxLength={limits.message}/></label>
             <input name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="trap"/>
             {problem && <p className="form-problem" role="alert" id="brief-error">{problem}</p>}
             <div className="form-action">
@@ -96,12 +99,13 @@ export function Brief({project = ''}:{project?:string}) {
         {(mode==='sent'||mode==='demo') && <div className="result" role="status">
           <h3 ref={result} tabIndex={-1}>{mode==='sent'?'Спасибо за заявку!':'Заявка подготовлена'}</h3>
           {mode==='sent'?<p>Письмо отправлено. Свяжемся с вами по указанному контакту, чтобы обсудить дату.</p>:<>
-            <p>Это предпросмотр. Письмо не отправлено. Можно скопировать текст и написать нам в Instagram.</p>
+            <p>Это предпросмотр. Письмо не отправлено. Можно скопировать текст и написать нам в Telegram или Instagram.</p>
             <p className="draft">{draft}</p>
             <button type="button" className="button paper" onClick={async()=>{
               try {await navigator.clipboard.writeText(draft);setCopied(true);}
               catch {setProblem('Выделите текст заявки выше и скопируйте вручную.');}
             }}>{copied?'Скопировано':'Скопировать текст'}</button>
+            <SocialLinks/>
             {problem && <p role="alert">{problem}</p>}
           </>}
           <button type="button" className="edit-back" onClick={()=>{setProblem('');setMode('edit');}}>{mode==='sent'?'Новая заявка':'Изменить заявку'}</button>

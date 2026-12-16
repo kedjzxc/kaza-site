@@ -17,6 +17,13 @@ test('Обязателен один контакт', () => {
   assert.match(data.text,/Количество гостей: 20/);
   assert.doesNotMatch(data.text,/Дата/);
 });
+test('Заявка с главной подходит и для несвадебных событий', () => {
+  const text = asText(readLead({ contact:'@demo_name', date:'июль', message:'Юбилей компании' }));
+  assert.match(text, /Юбилей компании/);
+  assert.match(text, /июль/);
+  assert.doesNotMatch(text, /свадьб/);
+});
+
 test('Невалидные, слишком длинные и автоматические заявки отклоняются', ()=>{
   for(const entry of [null,{},[],{contact:'a@'},{contact:2},{contact:'12345'},
     {...sample,website:'bot'},{...sample,message:'X'.repeat(1501)},{...sample,contact:'a@b.c\ncc@example.test'}]){

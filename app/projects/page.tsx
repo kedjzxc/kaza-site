@@ -9,7 +9,7 @@ export default function Portfolio() {
     <Header/>
     <main id="main">
       <section className="frame subpage portfolio">
-        <Breadcrumbs current="Истории"/>
+        <Breadcrumbs current="Портфолио"/>
         <div className="page-intro">
           <h1>Истории <em>пар</em></h1>
           <p>У кого-то вся семья собирается вместе делать декор. Кто-то мечтает о вечеринке. С чего начнётся ваша история?</p>

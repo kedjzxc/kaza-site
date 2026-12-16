@@ -4,14 +4,14 @@ import { useRef, useState } from 'react';
 import { Photo } from './photo';
 import { slides } from '@/content/site';
 import { assetPath } from '@/lib/paths';
-import { Underline } from './marks';
+import { Arrow, Underline } from './marks';
 
 export function Hero() {
   const [current, setCurrent] = useState(0);
   const touch = useRef<{ x: number; y: number } | null>(null);
   const offset = (step:number) => setCurrent(i => (i + step + slides.length) % slides.length);
   return (
-    <section className="hero" aria-label="Свадебное агентство KAZA"
+    <section className="hero" aria-label="События KAZA"
       onTouchStart={e => { const p=e.touches[0]; touch.current={x:p.clientX,y:p.clientY}; }}
       onTouchEnd={e => {
         if (!touch.current) return;
@@ -29,19 +29,17 @@ export function Hero() {
       </div>
       <div className="frame hero-inner">
         <div className="hero-copy">
-          <h1 className="eyebrow hero-label">Свадебное агентство в Минске</h1>
-          <p className="hero-title"><span>Важное не</span>{' '}<span>обязано быть</span>{' '}
-            <span className="accent-word"><em>серьёзным</em><Underline/></span>
-          </p>
-          <a href="#stories" className="button primary">Смотреть свадьбы</a>
+          <p className="hero-label">Ивент-агентство в Минске</p>
+          <h1>Выразительные<br/>{' '}свадьбы и <span>события<Underline/></span></h1>
+          <a href="#stories" className="button primary">Смотреть портфолио <Arrow/></a>
         </div>
         <div className="carousel" role="group" aria-label="Фотографии на обложке">
-          <button type="button" className="previous" aria-label="Предыдущее фото" onClick={()=>offset(-1)}>Назад</button>
+          <button type="button" className="previous" aria-label="Предыдущее фото" onClick={()=>offset(-1)}><Arrow/></button>
           <span className="counter" aria-live="polite" aria-atomic="true">
             <span className="sr-only">Фото </span><b>{String(current+1).padStart(2,'0')}</b>
-            <span aria-hidden="true"> / </span><span className="sr-only"> из </span>{String(slides.length).padStart(2,'0')}
+            <span className="track" aria-hidden="true"><i style={{width:((current+1)*100/slides.length)+'%'}}/></span><span className="sr-only"> из </span>{String(slides.length).padStart(2,'0')}
           </span>
-          <button type="button" className="next" aria-label="Следующее фото" onClick={()=>offset(1)}>Далее</button>
+          <button type="button" className="next" aria-label="Следующее фото" onClick={()=>offset(1)}><Arrow/></button>
         </div>
       </div>
     </section>

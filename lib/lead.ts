@@ -29,10 +29,10 @@ export function readLead(input: unknown): Lead | null {
 
 export function asText(lead: Lead) {
   return [
-    'Здравствуйте! Хотим обсудить организацию свадьбы.',
+    lead.project ? 'Здравствуйте! Хотим обсудить организацию свадьбы.' : 'Здравствуйте! Хотим обсудить организацию события.',
     lead.project && 'Нам понравилась история «' + lead.project + '».',
     lead.name && 'Меня зовут ' + lead.name + '.',
-    lead.date && 'Планируем свадьбу на ' + lead.date + '.',
+    lead.date && 'Планируем на ' + lead.date + '.',
     lead.guests && 'Количество гостей: ' + lead.guests + '.',
     lead.message,
     'Для связи: ' + lead.contact,
