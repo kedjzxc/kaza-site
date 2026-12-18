@@ -1,3 +1,5 @@
+import { StructuredData } from '@/components/structured-data';
+import { pages } from '@/content/pages';
 import { Header } from '@/components/header';
 import { Accordion, Breadcrumbs, More, ReviewPreview, Stories } from '@/components/shared';
 import { Brief } from '@/components/brief';
@@ -7,10 +9,11 @@ import { weddingReviews } from '@/content/reviews';
 import { assetPath } from '@/lib/paths';
 import { pageMeta } from '@/lib/meta';
 
-export const metadata = pageMeta('/weddings/', 'Организация и координация свадеб в Минске | KAZA', 'Поможем подготовить свадьбу в Минске или возьмем на себя координацию в день торжества. Истории пар и их отзывы');
+export const metadata = pageMeta(pages.weddings);
 
 export default function Weddings() {
   return <>
+    <StructuredData info={pages.weddings}/>
     <Header/>
     <main id="main">
       <section className="frame subpage direction-page">

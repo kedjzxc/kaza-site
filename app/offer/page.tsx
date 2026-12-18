@@ -1,11 +1,15 @@
+import { StructuredData } from '@/components/structured-data';
+import { pages } from '@/content/pages';
+import { pageMeta } from '@/lib/meta';
 import { Header } from '@/components/header';
 import { More } from '@/components/shared';
 import { instagram } from '@/content/site';
 
-export const metadata = { title: 'Оферта на организацию события | KAZA', robots: { index: false, follow: false } };
+export const metadata = pageMeta(pages.offer);
 
 export default function Offer() {
-  return <><Header homeForm/><main id="main" className="frame subpage legal">
+  return <><StructuredData info={pages.offer}/>
+    <Header homeForm/><main id="main" className="frame subpage legal">
     <p className="eyebrow">Проект для согласования</p>
     <h1>Публичная оферта</h1>
     <p className="intro-text">Эта редакция пока не действует. На сайте нельзя заключить договор, оплатить услуги или забронировать дату</p>

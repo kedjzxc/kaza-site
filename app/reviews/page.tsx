@@ -1,3 +1,6 @@
+import { StructuredData } from '@/components/structured-data';
+import { pages } from '@/content/pages';
+import './reviews.css';
 import { Header } from '@/components/header';
 import { Brief } from '@/components/brief';
 import { Breadcrumbs } from '@/components/shared';
@@ -8,8 +11,7 @@ import { corporateReviews, weddingReviews } from '@/content/reviews';
 import { pageMeta } from '@/lib/meta';
 import { assetPath } from '@/lib/paths';
 
-export const metadata = pageMeta('/reviews/', 'Отзывы о KAZA | Свадьбы и корпоративные события в Минске',
-  'Сообщения пар после свадьбы и отзывы участников турслета лизинговых компаний');
+export const metadata = pageMeta(pages.reviews);
 
 const sections = [
   { id: 'weddings', title: 'Свадьбы', screens: weddingReviews },
@@ -18,6 +20,7 @@ const sections = [
 
 export default function ReviewsPage() {
   return <>
+    <StructuredData info={pages.reviews}/>
     <Header/>
     <main id="main">
       <div className="frame subpage reviews-page">

@@ -19,8 +19,18 @@ const tasks={
   test:['--experimental-strip-types','--test','tests/brief.test.mjs','tests/schedule.test.mjs'],
   preview:[next,'start','-H','127.0.0.1','-p','3477'],
 };
-const key=process.argv[2]||'dev';
+const domain = process.argv[2] === 'domain';
+const key = domain ? 'build' : process.argv[2] || 'dev';
+if (domain) Object.assign(process.env, {
+  SITE_URL: 'https://kazaagency.by', ALLOW_INDEXING: 'true',
+  GITHUB_PAGES: 'false', NEXT_PUBLIC_BASE_PATH: '',
+});
 if(!Object.hasOwn(tasks,key)) throw new Error('Выберите dev, build, preview или test.');
 const r=spawnSync(node,tasks[key],{cwd:root,env:{...process.env,PATH:dirname(node)+delimiter+process.env.PATH,NEXT_TELEMETRY_DISABLED:'1'},stdio:'inherit'});
 if(r.error) throw r.error;
 process.exitCode=r.status??1;
+if (key === 'build' && process.exitCode === 0) {
+  const hints = spawnSync(node, ['scripts/font-hints.mjs'], { cwd: root, stdio: 'inherit' });
+  if (hints.error) throw hints.error;
+  process.exitCode = hints.status ?? 1;
+}

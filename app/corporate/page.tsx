@@ -1,3 +1,6 @@
+import { StructuredData } from '@/components/structured-data';
+import { pages } from '@/content/pages';
+import './tour.css';
 import { Header } from '@/components/header';
 import { Accordion, Breadcrumbs, More, ReviewPreview } from '@/components/shared';
 import { Brief } from '@/components/brief';
@@ -8,7 +11,7 @@ import { photoUrl } from '@/content/stories';
 import { assetPath } from '@/lib/paths';
 import { pageMeta } from '@/lib/meta';
 
-export const metadata = pageMeta('/corporate/', 'Организация корпоративных мероприятий в Минске | KAZA', 'Организация корпоративов и деловых встреч. Как мы собрали 250 участников из 19 лизинговых компаний на турслете', '/photos/ts09.webp');
+export const metadata = pageMeta(pages.corporate);
 
 function Scene({file, alt}: {file:string; alt:string}) {
   return <div className="scene"><Photo src={assetPath(photoUrl(file))} fill alt={alt} sizes="(max-width: 700px) 90vw, 48vw"/></div>;
@@ -16,6 +19,7 @@ function Scene({file, alt}: {file:string; alt:string}) {
 
 export default function Corporate() {
   return <>
+    <StructuredData info={pages.corporate}/>
     <Header/>
     <main id="main">
       <section className="frame subpage direction-page corporate-page">

@@ -1,3 +1,6 @@
+import { StructuredData } from '@/components/structured-data';
+import { storyPage } from '@/content/pages';
+import './case.css';
 import { Photo } from '@/components/photo';
 import { notFound } from 'next/navigation';
 import { Header } from '@/components/header';
@@ -14,7 +17,7 @@ export async function generateMetadata({params}:Props) {
   const {slug} = await params;
   const item = stories.find(s=>s.slug===slug);
   if (!item) notFound();
-  return pageMeta('/projects/'+slug+'/', item.names+' | '+item.theme+' | KAZA', item.intro, photoUrl(item.cover[0]));
+  return pageMeta(storyPage(item));
 }
 
 export default async function Project({ params }: Props) {
@@ -25,6 +28,7 @@ export default async function Project({ params }: Props) {
   const next = stories[(index+1)%stories.length];
   const [first,second]=item.names.split(' и ');
   return <>
+    <StructuredData info={storyPage(item)}/>
     <Header/>
     <main id="main">
       <div className="frame subpage case-page">

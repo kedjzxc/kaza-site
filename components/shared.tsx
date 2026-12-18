@@ -19,7 +19,8 @@ export function Stories({ featured=false, weddingsOnly=false }: {featured?:boole
   const links = projects.slice(0, weddingsOnly ? stories.length : projects.length).map(s =>
     <a key={s.href} className="project" href={assetPath(s.href)}>
       <div className="project-photo">
-        <Photo src={assetPath(photoUrl(s.cover[0]))} fill alt={s.cover[1]} style={{objectPosition:'50% '+s.focus}} sizes="(max-width: 700px) 90vw, 45vw"/>
+        <Photo src={assetPath(photoUrl(s.cover[0]))} fill alt={s.cover[1]} style={{objectPosition:'50% '+s.focus}} sizes={s.href === tour.href && !featured ? '90vw' : '(max-width: 700px) 90vw, 45vw'}
+            loading={!featured && !weddingsOnly && s === projects[0] ? 'eager' : 'lazy'}/>
       </div>
       <div className="photo-caption">
         <p className="eyebrow">{s.theme}</p>
@@ -89,7 +90,7 @@ export function Footer() {
         <a href={assetPath('/services/#price')}>Стоимость</a>
         <a href={assetPath('/offer/')}>Оферта</a>
         <a href={assetPath('/privacy/')}>Политика обработки данных</a>
-        <a href="#top" className="back-top" aria-label="К началу страницы">Наверх</a>
+        <a href="#top" className="back-top">Наверх</a>
       </div>
     </div>
   </footer>;

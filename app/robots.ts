@@ -1,9 +1,12 @@
 import type { MetadataRoute } from 'next';
-import { indexing, siteUrl } from '@/lib/meta';
+import { absoluteUrl, indexing } from '@/lib/meta';
 
 export const dynamic = 'force-static';
 
 export default function robots(): MetadataRoute.Robots {
-  return indexing ? { rules:{userAgent:'*',allow:'/',disallow:'/api/'}, sitemap: siteUrl+'/sitemap.xml' }
-    : { rules:{userAgent:'*',disallow:'/'} };
+  // Даем роботам прочитать noindex на демонстрационных страницах
+  return {
+    rules: { userAgent: '*', allow: '/', disallow: '/api/' },
+    ...(indexing ? { sitemap: absoluteUrl('/sitemap.xml') } : {}),
+  };
 }

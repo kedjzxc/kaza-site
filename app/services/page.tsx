@@ -1,3 +1,6 @@
+import { StructuredData } from '@/components/structured-data';
+import { pages } from '@/content/pages';
+import './services.css';
 import { Header } from '@/components/header';
 import { Breadcrumbs, More } from '@/components/shared';
 import { Arrow } from '@/components/marks';
@@ -10,12 +13,11 @@ import { photoUrl } from '@/content/stories';
 import { assetPath } from '@/lib/paths';
 import { pageMeta } from '@/lib/meta';
 
-export const metadata = pageMeta('/services/', 'Услуги KAZA | Организация мероприятий в Минске',
-  'Организация свадеб, семейных праздников и корпоративов в Минске. Координация в день события, консультация для невест и помощь с предложением руки и сердца',
-  photoUrl(services[0].photo[0]));
+export const metadata = pageMeta(pages.services);
 
 export default function Services() {
   return <>
+    <StructuredData info={pages.services}/>
     <Header/>
     <main id="main">
       <div className="frame subpage services-page">

@@ -8,7 +8,8 @@
   },
   "scripts": {
     "dev": "next dev --webpack",
-    "build": "next build --webpack",
+    "build": "node scripts/run.mjs build",
+    "build:domain": "node scripts/run.mjs domain && node scripts/check-export.mjs domain",
     "start": "next start",
     "check": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/brief.test.mjs tests/schedule.test.mjs",
@@ -23,6 +24,7 @@
     "@types/node": "^24.0.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
+    "sharp": "0.35.6",
     "typescript": "^5.9.3"
   }
 }

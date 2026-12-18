@@ -1,3 +1,5 @@
+import { StructuredData } from '@/components/structured-data';
+import { pages } from '@/content/pages';
 import { weddingReviews } from '@/content/reviews';
 import { Photo } from '@/components/photo';
 import { Header } from '@/components/header';
@@ -8,10 +10,11 @@ import { assetPath } from '@/lib/paths';
 import { principles, questions, processSteps } from '@/content/site';
 import { pageMeta } from '@/lib/meta';
 
-export const metadata = pageMeta('/', 'KAZA | Организация свадеб и событий в Минске', 'Организуем свадьбы и корпоративные события в Минске. К первой встрече подготовим предварительную смету');
+export const metadata = pageMeta(pages.home);
 
 export default function Home() {
   return <>
+    <StructuredData info={pages.home}/>
     <Header/>
     <main id="main">
       <Hero/>
@@ -24,7 +27,7 @@ export default function Home() {
             <More href="/about/">Познакомиться с KAZA</More>
           </div>
           <div className="team-photo">
-            <Photo src={assetPath('/photos/yi32.webp')} alt="Координатор с белым зонтом у места церемонии" fill sizes="(max-width: 700px) 100vw, 48vw"/>
+            <Photo src={assetPath('/photos/yi32.webp')} alt="Координатор с белым зонтом у места церемонии" fill sizes="(max-width: 700px) 90vw, 44vw"/>
             <span className="motto">#напозитиве</span>
           </div>
         </div>

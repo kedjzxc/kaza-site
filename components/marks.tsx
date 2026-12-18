@@ -1,10 +1,9 @@
-import Image from 'next/image';
 import { instagram, telegram } from '@/content/site';
 import { assetPath } from '@/lib/paths';
 
 export function Logo() {
   return <span className="logo" aria-hidden="true">
-    <Image alt="" src={assetPath('/kaza.svg')} width={1000} height={1000} unoptimized loading="eager"/>
+    <img alt="" src={assetPath('/kaza.svg')} width={1000} height={1000} decoding="async"/>
   </span>;
 }
 

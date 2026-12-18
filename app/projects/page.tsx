@@ -1,11 +1,14 @@
+import { StructuredData } from '@/components/structured-data';
+import { pages } from '@/content/pages';
 import { Header } from '@/components/header';
 import { Stories, Breadcrumbs } from '@/components/shared';
 import { Brief } from '@/components/brief';
 import { pageMeta } from '@/lib/meta';
 
-export const metadata = pageMeta('/projects/', 'Портфолио KAZA | Свадьбы и корпоративные события', 'Четыре истории пар и турслет для 19 лизинговых компаний. Фотографии и детали проектов KAZA');
+export const metadata = pageMeta(pages.projects);
 export default function Portfolio() {
   return <>
+    <StructuredData info={pages.projects}/>
     <Header/>
     <main id="main">
       <section className="frame subpage portfolio">

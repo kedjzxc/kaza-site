@@ -7,7 +7,12 @@ const read = file=>fs.readFileSync(file,'utf8');
 const uri = (file,mime)=>'data:'+mime+';base64,'+fs.readFileSync(file).toString('base64');
 const dir='.next/server/app';
 const home=read(dir+'/index.html');
-const cssFiles=Array.from(home.matchAll(/<link rel="stylesheet" href="\/_next\/([^"]+\.css)"/g),m=>'.next/'+m[1]);
+const routes=['/','/weddings/','/corporate/','/reviews/','/projects/','/about/','/services/','/contacts/','/offer/','/privacy/',...fs.readdirSync(dir+'/projects').filter(f=>f.endsWith('.html')).map(f=>'/projects/'+f.slice(0,-5)+'/')];
+const getPage=route=>route==='/'?home:read(dir+route.slice(0,-1)+'.html');
+const fontClasses=home.match(/<html[^>]* class="([^"]+)"/)?.[1]||'';
+const cssFiles=[...new Set(routes.flatMap(route=>
+  Array.from(getPage(route).matchAll(/<link rel="stylesheet" href="\/_next\/([^"]+\.css)"/g),m=>'.next/'+m[1])
+))];
 if(!cssFiles.length) throw Error('Run npm run build first.');
 const css=cssFiles.map(read).join('\n').replace(
   /url\((["']?)(?:\/_next\/static\/|\.\.\/)media\/([^/"')]+\.(otf|ttf|woff2))\1\)/gi,
@@ -16,15 +21,16 @@ const css=cssFiles.map(read).join('\n').replace(
 if(!css.includes('data:font/')) throw Error('Fonts missing in offline preview.');
 const license=read('public/fonts-OFL.txt');
 const logo=uri('public/kaza.svg','image/svg+xml');
-const routes=['/','/weddings/','/corporate/','/reviews/','/projects/','/about/','/services/','/contacts/','/offer/','/privacy/',...fs.readdirSync(dir+'/projects').filter(f=>f.endsWith('.html')).map(f=>'/projects/'+f.slice(0,-5)+'/')];
+const favicon=uri('public/favicon.svg','image/svg+xml');
 const pages={};
 const photos={};
 for(const route of routes) {
-  const html=route==='/'?home:read(dir+route.slice(0,-1)+'.html');
+  const html=getPage(route);
   const body=html.match(/<body[^>]*>([\s\S]+?<\/footer>)/)[1]
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')
     .replace(/<!--[\s\S]*?-->/g,'')
     .replace(/<form [^>]+>/g,'<form method="dialog">')
+    .replace(/\s(?:srcset|sizes)="[^"]*"/gi,'')
     .replaceAll('src="/kaza.svg"','src="'+logo+'"')
     .replace(/src="(\/photos\/[^"]+)"/g,(_,p)=>{
       photos[p]??=uri('public'+p,'image/webp');
@@ -156,7 +162,7 @@ function offline(){
   show();
 }
 const pack=x=>JSON.stringify(x).replaceAll('<','\\u003c');
-const output='<!doctype html><html lang="ru" data-preview><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; font-src data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; form-action \'none\'"><link rel="icon" href="'+logo+'"><title>KAZA</title><style>/* '+license+' */\n'+css+'</style></head><body id="top"><div id="offline"></div><noscript>Для просмотра включите JavaScript.</noscript><script>'+logic+'\nconst pages='+pack(pages)+', photos='+pack(photos)+';\n('+offline.toString()+')();</script></body></html>';
+const output='<!doctype html><html lang="ru" class="'+fontClasses+'" data-preview><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; font-src data:; style-src \'unsafe-inline\'; script-src \'unsafe-inline\'; form-action \'none\'"><link rel="icon" type="image/svg+xml" sizes="any" href="'+favicon+'"><title>KAZA</title><style>/* '+license+' */\n'+css+'</style></head><body id="top"><div id="offline"></div><noscript>Для просмотра включите JavaScript.</noscript><script>'+logic+'\nconst pages='+pack(pages)+', photos='+pack(photos)+';\n('+offline.toString()+')();</script></body></html>';
 const out=path.resolve('out/KAZA.html');
 fs.mkdirSync(path.dirname(out),{recursive:true});
 fs.writeFileSync(out,output);

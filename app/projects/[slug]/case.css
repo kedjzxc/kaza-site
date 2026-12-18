@@ -1,0 +1,27 @@
+.case {display:grid;grid-template-columns:1fr .95fr;gap:7vw;align-items:start }
+.case-pic { aspect-ratio:4/5 }
+.case-copy { align-self:center }
+.case-copy h1 { font-size:clamp(66px,7vw,127px);margin:24px 0 42px }
+.case-copy h1 em { white-space:nowrap; display:block }
+.case-copy .button {margin-top:28px}
+.next-case { display:flex;align-items:center;gap:28px;margin-top:calc(var(--space)*.8);padding-top:40px;border-top:1px solid var(--line) }
+.thumb { width:clamp(85px,8vw,150px);aspect-ratio:1 }
+.next-case small { font-size:15px;color:#595951 }
+.next-case h2 { font-size:clamp(30px,3vw,64px);margin-top:9px }
+@media(max-width:1120px) {
+  .case {gap:5vw}
+}
+@media(max-width:860px) {
+  .case {grid-template-columns:.86fr 1.14fr}
+  .case-copy h1 {font-size:7vw}
+}
+@media(max-width:700px) {
+  .case {grid-template-columns:1fr;gap:28px}
+  .case-pic {aspect-ratio:1.02}
+  .case-copy h1 {font-size:12vw;margin:14px 0 28px}
+  .case-copy h1 em {display:inline}
+  .next-case {gap:16px;padding-top:25px}
+  .next-case h2 {font-size:25px}
+  .next-case small {font-size:13px}
+  .thumb {width:67px}
+}

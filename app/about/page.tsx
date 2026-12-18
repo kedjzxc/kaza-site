@@ -1,3 +1,5 @@
+import { StructuredData } from '@/components/structured-data';
+import { pages } from '@/content/pages';
 import { Photo } from '@/components/photo';
 import { Header } from '@/components/header';
 import { Breadcrumbs, More } from '@/components/shared';
@@ -6,10 +8,11 @@ import { creator } from '@/content/site';
 import { pageMeta } from '@/lib/meta';
 import { assetPath } from '@/lib/paths';
 
-export const metadata=pageMeta('/about/', 'Об ивент-агентстве KAZA в Минске', 'Команда KAZA и ее подход к организации свадеб и корпоративных событий в Минске', '/photos/yi30.webp');
+export const metadata = pageMeta(pages.about);
 
 export default function About() {
   return <>
+    <StructuredData info={pages.about}/>
     <Header/>
     <main id="main">
       <section className="frame subpage about">

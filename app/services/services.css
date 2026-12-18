@@ -1,0 +1,54 @@
+.schedule h2 {margin-bottom:26px}
+.time-field {display:flex;align-items:center;gap:22px;margin-top:30px}
+.time-field select {padding:10px 12px;border:1px solid currentColor;background:var(--paper);cursor:pointer}
+.plan ol {margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.plan li {display:flex;align-items:baseline;gap:clamp(20px,3vw,56px);padding:14px 0;font-size:clamp(19px,1.6vw,34px);border-bottom:1px solid var(--line)}
+.plan time {font-style:normal;min-width:4ch;font-variant-numeric:tabular-nums;color:#9e390f}
+.plan .note {max-width:54ch}
+
+.price .explain {margin-bottom:34px}
+.price-line {border-top:1px solid var(--line);padding:22px 0}
+@media(max-width:700px) {
+  .plan li {font-size:18px}
+  .time-field {margin-top:20px;gap:15px}
+  .price-line {padding:19px 0}
+}
+
+.services-page .crumbs {margin-bottom:clamp(28px,2.7vw,50px)}
+.services-page .page-intro {margin-bottom:clamp(28px,2.8vw,52px)}
+.services-page h1 {font-size:clamp(60px,6.6vw,120px)}
+.services-page .page-intro nav {display:flex;gap:clamp(20px,3vw,56px);margin-bottom:10px}
+.services-page .page-intro .more {gap:10px}
+.services-page .page-intro .arrow {width:20px;transform:rotate(-45deg);color:var(--fire)}
+.service-catalog {display:grid;grid-template-columns:34% 1fr;gap:6%}
+.service-index {align-self:start;border-top:1px solid var(--line)}
+.service-index > a {display:flex;align-items:center;gap:clamp(10px,1.3vw,26px);font-size:clamp(16px,1.3vw,24px);line-height:1.26;padding-block:clamp(17px,1.48vw,30px);border-bottom:1px solid var(--line)}
+.service-index .arrow {width:17px;margin-left:auto}
+.service-index .service-links {flex-direction:column;align-items:start;gap:19px}
+.service-photo {position:relative;overflow:hidden;aspect-ratio:2.55;background:#d9d4c9}
+.service + .service {margin-top:var(--space)}
+.service h2 {margin:clamp(22px,2vw,40px) 0 15px;font-size:clamp(38px,3.54vw,64px);text-wrap:balance}
+.service h2 em {margin-right:.14em}
+.service > p {max-width:65ch;color:#42423e}
+.service .folds {margin-top:24px}
+.service .folds summary {padding-block:18px;font-size:clamp(17px,1.3vw,23px)}
+.service .folds ul {padding:0 12px 0 1.15em;margin:4px 0 24px;max-width:66ch}
+.service .folds li {padding-left:.24em}
+.service .folds li + li {margin-top:13px}
+.service .folds li::marker {color:var(--fire)}
+.service .folds .more {margin:0 0 24px}
+@media(min-width:701px) and (min-height:650px) {
+  .service-index {position:sticky;top:24px}
+}
+@media(max-width:700px) {
+  .services-page h1 {font-size:clamp(44px,13vw,68px)}
+  .services-page .page-intro nav {margin:22px 0 0}
+  .service-catalog {grid-template-columns:100%;gap:35px}
+  .service-index > a {padding-block:12px;gap:14px}
+  .service-index .arrow {transform:rotate(90deg)}
+  .service-index .service-links {flex-direction:row;gap:16px 21px;margin-top:22px}
+  .service-index .more {font-size:14px}
+  .service-photo {aspect-ratio:2}
+  .service h2 {font-size:clamp(33px,8.5vw,46px)}
+  .service .folds ul {padding-right:0}
+}

@@ -9,6 +9,7 @@ export type Story = {
   intro: string;
   paragraphs: string[];
   gallery: Shot[];
+  sharePhotos?: readonly [string, string];
 };
 
 export const photoUrl = (file: string) => '/photos/' + file + '.webp';
@@ -16,6 +17,7 @@ export const photoUrl = (file: string) => '/photos/' + file + '.webp';
 export const stories: Story[] = [
   {
     slug: 'vanya-sonya',
+    sharePhotos: ['cover', 'vs53'],
     names: 'Ваня и Соня',
     theme: 'С остановкой у кафе',
     cover: ['vs23', 'Ваня и Соня дурачатся с напитками у машины'],
@@ -56,6 +58,7 @@ export const stories: Story[] = [
   },
   {
     slug: 'lida-maks',
+    sharePhotos: ['lm37', 'lm06'],
     names: 'Лида и Макс',
     theme: 'Под одним зонтом',
     cover: ['rain', 'Лида и Макс под прозрачным зонтом'],
@@ -76,6 +79,7 @@ export const stories: Story[] = [
   },
   {
     slug: 'yulya-ilya',
+    sharePhotos: ['yi04', 'yi39'],
     names: 'Юля и Илья',
     theme: 'Прогулка по японскому саду',
     cover: ['july', 'Юля и Илья смеются, стоя у деревянной галереи'],

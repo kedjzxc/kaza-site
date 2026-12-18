@@ -14,9 +14,9 @@ export function Hero() {
     </div>
     <div className="directions">
       {directions.map(({href,image,alt,title,text,link}) =>
-        <a key={href} className="direction" href={assetPath(href)} aria-label={link}>
+        <a key={href} className="direction" href={assetPath(href)}>
           <div className="direction-photo">
-            <Photo src={assetPath('/photos/'+image+'.webp')} fill alt={alt} loading="eager" fetchPriority="high" sizes="44vw"/>
+            <Photo src={assetPath('/photos/'+image+'.webp')} fill alt={alt} loading="eager" fetchPriority="high" sizes={image === 'ts09' ? '(max-width: 700px) 80vw, 44vw' : '(max-width: 700px) 42vw, 44vw'}/>
           </div>
           <div className="direction-copy">
             <h2>{title}</h2>

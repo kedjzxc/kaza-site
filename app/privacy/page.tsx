@@ -1,11 +1,15 @@
+import { StructuredData } from '@/components/structured-data';
+import { pages } from '@/content/pages';
+import { pageMeta } from '@/lib/meta';
 import { Header } from '@/components/header';
 import { More } from '@/components/shared';
 import { instagram } from '@/content/site';
 
-export const metadata = { title: 'Политика обработки персональных данных | KAZA', robots: { index: false, follow: false } };
+export const metadata = pageMeta(pages.privacy);
 
 export default function Privacy() {
-  return <><Header homeForm/><main id="main" className="frame subpage legal">
+  return <><StructuredData info={pages.privacy}/>
+    <Header homeForm/><main id="main" className="frame subpage legal">
     <p className="eyebrow">Демонстрационная версия сайта</p>
     <h1>Политика обработки персональных данных</h1>
     <p className="intro-text">В режиме предпросмотра вы составляете текст обращения в своем браузере. Агентство не получает заполненную форму</p>

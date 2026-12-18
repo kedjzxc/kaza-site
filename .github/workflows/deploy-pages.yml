@@ -39,7 +39,10 @@ jobs:
           GITHUB_PAGES: 'true'
           NEXT_PUBLIC_BASE_PATH: '/kaza-site'
           SITE_URL: 'https://kedjzxc.github.io/kaza-site'
-          ALLOW_INDEXING: 'true'
+          ALLOW_INDEXING: 'false'
+
+      - name: Verify demo metadata and links
+        run: node scripts/check-export.mjs demo
 
       - name: Disable Jekyll
         run: touch out/.nojekyll
