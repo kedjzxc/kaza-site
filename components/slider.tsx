@@ -1,18 +1,27 @@
 'use client';
-import { Children, useRef, useState, type ReactNode } from 'react';
+import { Children, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Arrow } from './marks';
 
 export function Slider({ label, children }: { label: string; children: ReactNode }) {
   const slides = Children.toArray(children);
   const [current, setCurrent] = useState(0);
   const start = useRef<{x: number; y: number} | null>(null);
+  const slider = useRef<HTMLDivElement>(null);
+  const focusNext = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    if (!focusNext.current) return;
+    slider.current?.querySelector<HTMLElement>('.slide:not([hidden]) ' + focusNext.current)?.focus({preventScroll:true});
+    focusNext.current = null;
+  }, [current]);
   const move = (step: number) => setCurrent(i => (i + step + slides.length) % slides.length);
   const pad = (n: number) => String(n).padStart(2, '0');
 
-  return <div className="slider" role="group" aria-label={label}
+  return <div ref={slider} className="slider" role="group" aria-label={label}
     onKeyDown={e => {
       if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
         e.preventDefault();
+        const target = e.target as HTMLElement;
+        if (target.closest('.slide')) focusNext.current = target.closest('a') ? 'a' : 'button';
         move(e.key === 'ArrowLeft' ? -1 : 1);
       }
     }}
@@ -20,6 +29,7 @@ export function Slider({ label, children }: { label: string; children: ReactNode
       const touch = e.touches[0];
       start.current = { x: touch.clientX, y: touch.clientY };
     }}
+    onTouchCancel={() => { start.current = null; }}
     onTouchEnd={e => {
       if (!start.current) return;
       const touch = e.changedTouches[0];

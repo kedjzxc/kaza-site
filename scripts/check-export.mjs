@@ -15,7 +15,35 @@ const origin = 'https://kazaagency.by';
 const pages = new Map();
 let count = 0;
 const links = [];
+const routes = new Map();
 const localImages = new Set();
+const titles = new Set();
+const descriptions = new Set();
+
+function checkPage(html, route) {
+  const title = [...html.matchAll(/<title>([^<]*)<\/title>/g)];
+  const description = [...html.matchAll(/<meta name="description" content="([^"]*)"/g)];
+  for (const [name, matches, seen] of [['title', title, titles], ['description', description, descriptions]]) {
+    assert.equal(matches.length, 1, route + ' should have exactly one ' + name);
+    const value = matches[0][1].trim();
+    assert.ok(value && !seen.has(value), route + ' empty or duplicate ' + name);
+    seen.add(value);
+  }
+  const headings = [...html.matchAll(/<h([1-6])\b/g)].map(m => Number(m[1]));
+  assert.equal(headings.filter(level => level === 1).length, 1, route + ' H1 count');
+  let previous = 0;
+  for (const level of headings) {
+    assert.ok(level <= previous + 1, route + ' skipped heading level before H' + level);
+    previous = level;
+  }
+  for (const [tag] of html.matchAll(/<img\b[^>]*>/g)) {
+    assert.match(tag, /\salt="/, route + ' missing alt attribute');
+  }
+  for (const [,url] of html.matchAll(/(?:src|href)="([^"]*\/_next\/static\/[^"]*)"/g)) {
+    assert.ok(url.startsWith(prefix + '/_next/static/'), route + ' wrong asset prefix');
+    assert.ok(existsSync(join('out', decodeURIComponent(url.slice(prefix.length)))), route + ' missing ' + url);
+  }
+}
 const prefix = read('index.html').match(/<link rel="stylesheet" href="([^"]*)\/_next\//)?.[1] ?? '';
 const icons = ['favicon.ico', 'favicon.svg', 'apple-touch-icon.png'];
 for (const name of icons) assert.ok(existsSync(join('out', name)), 'Missing ' + name);
@@ -26,7 +54,12 @@ for (const raw of readdirSync('out', { recursive: true })) {
   const route = '/' + file.slice(0, -'index.html'.length);
   const html = read(file);
   const base = live ? origin : process.env.SITE_URL || (prefix ? 'https://kedjzxc.github.io' + prefix : origin);
+  checkPage(html, route);
   await checkSharing(html, base, route);
+  routes.set(route, {
+    ids: new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1])),
+    hrefs: [...html.matchAll(/<a\s[^>]*?\bhref="([^"]+)"/g)].map(m => m[1]),
+  });
   for (const name of icons) assert.ok(html.includes('href="' + prefix + '/' + name + '"'), route + ' missing ' + name);
   count++;
   const include = live && !['/privacy/', '/offer/'].includes(route);
@@ -44,6 +77,22 @@ for (const raw of readdirSync('out', { recursive: true })) {
   }
 }
 assert.ok(count >= 14, 'Missing exported pages');
+// Walk the exported links from the home page, including in-page destinations.
+const reachable = new Set(['/']);
+for (const from of reachable) {
+  for (const href of routes.get(from).hrefs) {
+    if (/^(?:[a-z]+:|\/\/)/i.test(href)) continue;
+    const url = new URL(href, 'https://local.invalid' + prefix + from);
+    const context = from + ' -> ' + href;
+    assert.ok(url.pathname.startsWith(prefix + '/'), 'Wrong base path ' + context);
+    const path = url.pathname.slice(prefix.length);
+    const target = routes.get(path);
+    assert.ok(target, 'Missing page ' + context);
+    if (url.hash) assert.ok(target.ids.has(decodeURIComponent(url.hash.slice(1))), 'Missing anchor ' + context);
+    reachable.add(path);
+  }
+}
+assert.deepEqual([...routes.keys()].filter(route => !reachable.has(route)), [], 'Unreachable pages');
 assert.match(read('404.html'), /name="robots" content="noindex/);
 assert.ok(!/^Disallow:\s*\/\s*$/mi.test(robots), 'Crawlers must be able to read noindex');
 assert.match(robots, /^User-Agent: \*$/mi);

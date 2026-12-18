@@ -17,7 +17,7 @@ const tasks={
   dev:[next,'dev','--webpack','-H','127.0.0.1','-p','3478'],
   build:[next,'build','--webpack'],
   test:['--experimental-strip-types','--test','tests/brief.test.mjs','tests/schedule.test.mjs'],
-  preview:[next,'start','-H','127.0.0.1','-p','3477'],
+  preview:[join(root,'scripts','serve.mjs'),'--port','3477'],
 };
 const domain = process.argv[2] === 'domain';
 const key = domain ? 'build' : process.argv[2] || 'dev';

@@ -1,6 +1,7 @@
 import { pages, storyPage, type PageInfo } from '@/content/pages';
-import { business, details, instagram, phone, questions, sections, telegram, weddings } from '@/content/site';
+import { business, details, founder, instagram, phone, questions, sections, telegram, weddings } from '@/content/site';
 import { services } from '@/content/services';
+import { plainText } from '@/content/copy';
 import { corporateReviews, weddingReviews } from '@/content/reviews';
 import { photoUrl, stories, tour, type Shot } from '@/content/stories';
 import { absoluteUrl, shareImage } from '@/lib/meta';
@@ -11,6 +12,8 @@ const area = { '@type': 'City', name: 'Минск' };
 const organization = {
   ...agency, '@type': 'Organization', name: 'KAZA', alternateName: 'KAZA Event Agency',
   legalName: details.owner, url: absoluteUrl('/'), logo: absoluteUrl('/kaza.svg'),
+  founder: { '@type': 'Person', name: founder.name, sameAs: [founder.instagram] },
+  image: shareImage(pages.home).url,
   telephone: phone, sameAs: [instagram], areaServed: area,
   address: {
     '@type': 'PostalAddress', addressCountry: 'BY', addressLocality: area.name,
@@ -68,7 +71,7 @@ function pageDetails(info: PageInfo) {
       return {
         mainEntity: agency,
         hasPart: questions.map(([name, text]) => ({
-          '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text },
+          '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text: plainText(text) },
         })),
       };
     case '/about/': return { '@type': 'AboutPage', mainEntity: agency };
@@ -77,7 +80,7 @@ function pageDetails(info: PageInfo) {
       return {
         '@type': 'CollectionPage',
         mainEntity: serviceCatalog('Услуги KAZA', services.map(s => ({
-          ...service(s.title, s.intro, '/services/#' + s.id), image: image(s.photo),
+          ...service(s.title, plainText(s.intro), '/services/#' + s.id), image: image(s.photo),
         }))),
       };
     case '/weddings/':
@@ -89,7 +92,7 @@ function pageDetails(info: PageInfo) {
         mainEntity: {
           ...service(name, info.description, info.path),
           hasOfferCatalog: serviceCatalog(info.crumb ?? name, formats.map(([title, text, path]) =>
-            service(title, text, path || info.path))),
+            service(title, plainText(text), path || info.path))),
         },
         ...(!isWedding ? { hasPart: tourStory } : {}),
       };

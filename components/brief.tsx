@@ -6,6 +6,7 @@ import { SocialLinks } from "./marks";
 import { assetPath } from "@/lib/paths";
 
 export function Brief({contactsPage = false}:{contactsPage?:boolean}) {
+  const ResultHeading = contactsPage ? 'h2' : 'h3';
   const [mounted, setMounted] = useState(false);
   const [online,setOnline]=useState(false);
   const [mode,setMode]=useState<'edit'|'demo'|'busy'|'sent'>('edit');
@@ -16,6 +17,7 @@ export function Brief({contactsPage = false}:{contactsPage?:boolean}) {
   const id=useRef('');
   const lock=useRef(false);
   const result=useRef<HTMLHeadingElement>(null);
+  const contactField=useRef<HTMLInputElement>(null);
 
   useEffect(()=>{
     setMounted(true);
@@ -38,8 +40,8 @@ export function Brief({contactsPage = false}:{contactsPage?:boolean}) {
     if (!data) {
       setInvalid(true);
       setProblem('Введите номер телефона, email или имя в Telegram с символом @');
-      form.querySelector('input[name="contact"]')?.scrollIntoView({block:'center'});
-      form.querySelector<HTMLInputElement>('input[name="contact"]')?.focus({preventScroll:true});
+      contactField.current?.scrollIntoView({block:'center'});
+      contactField.current?.focus({preventScroll:true});
       return;
     }
     setInvalid(false);setProblem('');setCopied(false);
@@ -71,7 +73,7 @@ export function Brief({contactsPage = false}:{contactsPage?:boolean}) {
       <div className="brief-intro">
         {contactsPage ? <h1>Контакты <em>KAZA</em></h1> : <h2>События, которые хочется <em>проживать</em></h2>}
         <p>Как вам удобнее обсудить дату? Оставьте контакт или напишите нам напрямую</p>
-        {contactsPage && <p>На первой встрече бесплатно разберем смету</p>}
+        {contactsPage && <p>Обычно отвечаем в течение часа. На первой встрече бесплатно разберем смету</p>}
         <a className="brief-phone" href={'tel:'+phone}>{phone}</a>
         <SocialLinks/>
       </div>
@@ -81,7 +83,7 @@ export function Brief({contactsPage = false}:{contactsPage?:boolean}) {
           <fieldset disabled={!mounted || mode==='busy'}>
             <label>Как вас зовут?<input autoComplete="name" name="name" placeholder="Ваше имя" maxLength={limits.name}/></label>
             <label>Как с вами связаться?
-              <input autoComplete="off" autoCapitalize="none" spellCheck={false} name="contact" required aria-invalid={invalid} aria-describedby={invalid?'brief-error':undefined} placeholder="Телефон, email или @telegram" maxLength={limits.contact}/>
+              <input ref={contactField} autoComplete="off" autoCapitalize="none" spellCheck={false} name="contact" required aria-invalid={invalid} aria-describedby={invalid?'brief-error':undefined} placeholder="Телефон, email или @telegram" maxLength={limits.contact}/>
             </label>
             <div className="consent">
               <label>
@@ -103,7 +105,7 @@ export function Brief({contactsPage = false}:{contactsPage?:boolean}) {
           </fieldset>
         </form>
         {(mode==='sent'||mode==='demo') && <div className="result" role="status">
-          <h3 ref={result} tabIndex={-1}>{mode==='sent'?'Спасибо за заявку!':'Заявка подготовлена'}</h3>
+          <ResultHeading ref={result} tabIndex={-1}>{mode==='sent'?'Спасибо за заявку!':'Заявка подготовлена'}</ResultHeading>
           {mode==='sent'?<p>Письмо отправлено. Свяжемся с вами по указанному контакту, чтобы обсудить дату</p>:<>
             <p>Письмо не отправлено. Скопируйте текст и напишите нам в Telegram или Instagram</p>
             <p className="draft">{draft}</p>
@@ -114,7 +116,10 @@ export function Brief({contactsPage = false}:{contactsPage?:boolean}) {
             <SocialLinks/>
             {problem && <p role="alert">{problem}</p>}
           </>}
-          <button type="button" className="edit-back" onClick={()=>{setProblem('');setMode('edit');}}>{mode==='sent'?'Новая заявка':'Изменить заявку'}</button>
+          <button type="button" className="edit-back" onClick={()=>{
+            setProblem('');setMode('edit');
+            requestAnimationFrame(()=>contactField.current?.focus());
+          }}>{mode==='sent'?'Новая заявка':'Изменить заявку'}</button>
         </div>}
       </div>
     </div>

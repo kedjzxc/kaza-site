@@ -41,7 +41,13 @@ export async function checkSharing(html, base, route) {
   const page = graph.find(node => node.url === base + route && node['@type'] !== 'Organization' && node['@type'] !== 'WebSite');
   assert.ok(page?.name && page.description, route + ' page metadata');
   assert.ok(graph.some(node => node['@type'] === 'WebSite' && node['@id'] === page.isPartOf['@id']));
-  assert.ok(graph.some(node => node['@type'] === 'Organization' && node['@id'] === page.publisher['@id']));
+  const organization = graph.find(node => node['@type'] === 'Organization' && node['@id'] === page.publisher['@id']);
+  assert.ok(organization, route + ' missing Organization');
+  assert.equal(organization.founder?.['@type'], 'Person', route + ' Organization.founder');
+  assert.ok(organization.founder.name?.trim(), route + ' founder name');
+  if (route === '/about/') assert.ok(html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1].includes(organization.founder.name), 'Founder on About page');
+  assert.equal(organization.image, base + '/share/kaza.jpg', route + ' Organization.image');
+  assert.equal(organization.logo, base + '/kaza.svg', route + ' Organization.logo');
   assert.equal(Boolean(page.breadcrumb), html.includes('class="crumbs"'), route);
   if (page.breadcrumb) {
     const trail = page.breadcrumb.itemListElement;

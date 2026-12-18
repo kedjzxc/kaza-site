@@ -4,7 +4,7 @@ import { weddingReviews } from '@/content/reviews';
 import { Photo } from '@/components/photo';
 import { Header } from '@/components/header';
 import { Hero } from '@/components/hero';
-import { Accordion, More, Stories, ReviewPreview } from '@/components/shared';
+import { Accordion, LinkedText, More, Stories, ReviewPreview } from '@/components/shared';
 import { Brief } from '@/components/brief';
 import { assetPath } from '@/lib/paths';
 import { principles, questions, processSteps } from '@/content/site';
@@ -27,7 +27,7 @@ export default function Home() {
             <More href="/about/">Познакомиться с KAZA</More>
           </div>
           <div className="team-photo">
-            <Photo src={assetPath('/photos/yi32.webp')} alt="Координатор с белым зонтом у места церемонии" fill sizes="(max-width: 700px) 90vw, 44vw"/>
+            <Photo src={assetPath('/photos/yi32.webp')} alt="Координатор с белым зонтом у места церемонии" fill framed sizes="(max-width: 700px) 90vw, 44vw"/>
             <span className="motto">#напозитиве</span>
           </div>
         </div>
@@ -55,7 +55,12 @@ export default function Home() {
           {processSteps.map(([title,text],i) =>
             <li key={title}>
               <span className="step" aria-hidden="true">0{i+1}</span>
-              <div><h3>{title}</h3>{text.split('\n\n').map(p=><p key={p}>{p}</p>)}</div>
+              <div>
+                <h3>{title}</h3>
+                {(typeof text === 'string' ? text.split('\n\n') : [text]).map((p,j)=>
+                  <p key={j}><LinkedText copy={p}/></p>
+                )}
+              </div>
             </li>
           )}
         </ol>

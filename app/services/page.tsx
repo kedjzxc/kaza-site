@@ -2,7 +2,7 @@ import { StructuredData } from '@/components/structured-data';
 import { pages } from '@/content/pages';
 import './services.css';
 import { Header } from '@/components/header';
-import { Breadcrumbs, More } from '@/components/shared';
+import { Breadcrumbs, InlineLink, LinkedText, More } from '@/components/shared';
 import { Arrow } from '@/components/marks';
 import { Photo } from '@/components/photo';
 import { Brief } from '@/components/brief';
@@ -23,7 +23,7 @@ export default function Services() {
       <div className="frame subpage services-page">
         <Breadcrumbs current="Услуги"/>
         <div className="page-intro">
-          <h1>Услуги <em>KAZA</em></h1>
+          <h1>Организация <em>мероприятий</em></h1>
           <nav aria-label="Направления">
             <More href="/weddings/">Свадьбы <Arrow/></More>
             <More href="/corporate/">Для бизнеса <Arrow/></More>
@@ -44,15 +44,14 @@ export default function Services() {
             </div>
           </ServiceIndex>
           <div>
-            {services.map(({ id, title, photo, focus, intro, summary, tasks, action }, i) =>
+            {services.map(({ id, title, photo, intro, summary, tasks, action }, i) =>
               <section key={id} id={id} className="service" aria-labelledby={id+'-title'}>
                 <div className="service-photo">
-                  <Photo src={assetPath(photoUrl(photo[0]))} alt={photo[1]} fill
-                    loading={i===0 ? 'eager' : 'lazy'} sizes="(max-width: 700px) 90vw, 54vw"
-                    style={{ objectPosition:'50% '+focus }}/>
+                  <Photo src={assetPath(photoUrl(photo[0]))} alt={photo[1]} fill framed
+                    loading={i===0 ? 'eager' : 'lazy'} sizes="(max-width: 700px) 90vw, (max-width:1120px) 55vw, (min-width:1806px) 948px, 53vw"/>
                 </div>
                 <h2 id={id+'-title'}><em aria-hidden="true">0{i+1}</em> {title}</h2>
-                <p>{intro}</p>
+                <p><LinkedText copy={intro}/></p>
                 <div className="folds">
                   <details>
                     <summary>{summary}<i aria-hidden="true"/></summary>
@@ -66,11 +65,11 @@ export default function Services() {
         </div>
       </div>
       <section id="price" className="frame section duo price">
-        <h2>Стоимость<br/> <em>события</em></h2>
+        <h2>Стоимость<br/> <em>мероприятия</em></h2>
         <div>
-          <p className="explain">К первой встрече подготовим примерную смету. Эта встреча бесплатная</p>
-          <div className="price-line"><h3>Работа KAZA</h3><p>Сначала уточним, о чем вы уже договорились сами. Затем рассчитаем стоимость нашей работы и перечислим, что в нее входит</p></div>
-          <div className="price-line"><h3>Бюджет дня</h3><p>Отдельно посчитаем расходы на площадку и подрядчиков. Если вы выбираете между двумя залами, покажем итоговую сумму по каждому</p></div>
+          <p className="explain">Назовите примерную дату и число гостей. На первой встрече бесплатно разберем смету по вашему запросу</p>
+          <div className="price-line"><h3>Работа KAZA</h3><p>Стоимость организации мероприятия зависит от того, что вы хотите нам поручить. Рассчитаем гонорар за подготовку под ключ или только за <InlineLink href="#coordination">координацию в день праздника</InlineLink></p></div>
+          <div className="price-line"><h3>Бюджет дня</h3><p>К аренде площадки добавим расходы на банкет и подрядчиков. Если вы выбираете между двумя залами, покажем, во сколько обойдется весь праздник в каждом из них</p></div>
           <div className="service-links">
             <More href="#brief">Обсудить бюджет</More>
             <More href="/#process">Все этапы подготовки</More>

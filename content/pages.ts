@@ -26,8 +26,8 @@ const brand: ShareCard = {
 export const pages = {
   home: {
     path: '/', card: brand,
-    title: 'KAZA | Организация свадеб и событий в Минске',
-    description: 'Организуем свадьбы и корпоративные события в Минске. К первой встрече подготовим предварительную смету',
+    title: 'Ивент-агентство KAZA в Минске | Свадьбы и корпоративы',
+    description: 'Организуем свадьбы и корпоративные мероприятия в Минске и за городом. К первой встрече подготовим примерную смету. Встреча бесплатная',
   },
   about: {
     path: '/about/', crumb: 'О нас',
@@ -37,20 +37,20 @@ export const pages = {
   },
   services: {
     path: '/services/', crumb: 'Услуги',
-    title: 'Услуги KAZA | Организация мероприятий в Минске',
-    description: 'Организация свадеб, семейных праздников и корпоративов в Минске. Координация в день события, консультация для невест и помощь с предложением руки и сердца',
+    title: 'Организация и проведение мероприятий в Минске | KAZA',
+    description: 'Что входит в организацию свадьбы, семейного праздника или корпоратива. Как рассчитать бюджет и когда достаточно пригласить координатора',
     card: { slug: 'services', caption: 'Услуги агентства', photos: ['lm04','ts34'], alt: 'Невеста с букетом и вечерний праздник под гирляндами' },
   },
   weddings: {
     path: '/weddings/', crumb: 'Свадьбы', parent: 'services',
-    title: 'Организация и координация свадеб в Минске | KAZA',
-    description: 'Поможем подготовить свадьбу в Минске или возьмем на себя координацию в день торжества. Истории пар и их отзывы',
+    title: 'Свадьба под ключ в Минске | Свадебный организатор KAZA',
+    description: 'Подберем площадку и команду, составим смету и план дня. Если вы сами готовите свадьбу, координатор встретит гостей и проследит за расписанием',
     card: { slug: 'weddings', caption: 'Свадьбы', photos: ['lm37','vs58'], alt: 'Лида и Макс в лепестках цветов и свадебный торт в свете искр' },
   },
   corporate: {
     path: '/corporate/', crumb: 'Для бизнеса', parent: 'services',
     title: 'Организация корпоративных мероприятий в Минске | KAZA',
-    description: 'Организация корпоративов и деловых встреч. Как мы собрали 250 участников из 19 лизинговых компаний на турслете',
+    description: 'Поможем организовать корпоратив в Минске или выезд за город. Подберем площадку по числу гостей, составим программу и согласуем с вами смету',
     card: { slug: 'corporate', caption: 'Для бизнеса', photos: ['ts22','ts30'], alt: 'Эстафета в лесу и награждение команды на турслете' },
   },
   projects: {
@@ -85,8 +85,8 @@ export const pages = {
 export function storyPage(story: Story): PageInfo {
   return {
     path: '/projects/' + story.slug + '/', crumb: story.names, parent: 'projects', story,
-    title: story.names + ' | ' + story.theme + ' | KAZA',
-    description: story.intro,
+    title: story.meta.title,
+    description: story.meta.description,
     card: {
       slug: story.slug, caption: story.names,
       photos: story.sharePhotos ?? [story.cover[0], story.gallery[0]?.[0] ?? story.cover[0]],

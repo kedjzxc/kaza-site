@@ -10,7 +10,7 @@
     "dev": "next dev --webpack",
     "build": "node scripts/run.mjs build",
     "build:domain": "node scripts/run.mjs domain && node scripts/check-export.mjs domain",
-    "start": "next start",
+    "start": "node scripts/serve.mjs",
     "check": "tsc --noEmit",
     "test": "node --experimental-strip-types --test tests/brief.test.mjs tests/schedule.test.mjs",
     "preview:html": "node scripts/preview.mjs"

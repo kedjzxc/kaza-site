@@ -1,30 +1,37 @@
 import { Photo } from './photo';
 import type { ReactNode } from 'react';
+import type { Copy } from '@/content/copy';
 import { Arrow, Logo, SocialLinks } from './marks';
-import { photoUrl, stories, tour } from '@/content/stories';
+import { photoUrl, projects, stories, tour } from '@/content/stories';
 import type { Review } from '@/content/reviews';
 import { Slider } from './slider';
 import { details, phone, sections } from '@/content/site';
 import { assetPath } from '@/lib/paths';
 
+export function InlineLink({ href, children }: { href: string; children: ReactNode }) {
+  return <a className="text-link" href={assetPath(href)}>{children}</a>;
+}
+
+export function LinkedText({ copy }: { copy: Copy }) {
+  if (typeof copy === 'string') return copy;
+  return <>{copy.before}<InlineLink href={copy.href}>{copy.label}</InlineLink>{copy.after}</>;
+}
+
 export function More({ href, children, external = false }: { href: string; children: ReactNode; external?: boolean }) {
   return <a className="more" href={external ? href : assetPath(href)} {...(external ? {target:'_blank', rel:'noopener noreferrer'} : {})}>{children}</a>;
 }
 
-const projects = [
-  ...stories.map(s=>({ ...s, title:s.names, href:'/projects/'+s.slug+'/' })),
-  { ...tour, focus:'50%' },
-];
 export function Stories({ featured=false, weddingsOnly=false }: {featured?:boolean; weddingsOnly?:boolean}) {
+  const Title = featured || weddingsOnly ? 'h3' : 'h2';
   const links = projects.slice(0, weddingsOnly ? stories.length : projects.length).map(s =>
     <a key={s.href} className="project" href={assetPath(s.href)}>
       <div className="project-photo">
-        <Photo src={assetPath(photoUrl(s.cover[0]))} fill alt={s.cover[1]} style={{objectPosition:'50% '+s.focus}} sizes={s.href === tour.href && !featured ? '90vw' : '(max-width: 700px) 90vw, 45vw'}
+        <Photo src={assetPath(photoUrl(s.cover[0]))} fill framed={s.href !== tour.href} alt={s.cover[1]} style={{objectPosition:'50% '+s.focus}} sizes={s.href === tour.href && !featured ? '90vw' : '(max-width: 700px) 90vw, 45vw'}
             loading={!featured && !weddingsOnly && s === projects[0] ? 'eager' : 'lazy'}/>
       </div>
       <div className="photo-caption">
         <p className="eyebrow">{s.theme}</p>
-        <h3>{s.title} <Arrow/></h3>
+        <Title>{s.title} <Arrow/></Title>
         {featured && <p className="project-intro">{s.intro}</p>}
       </div>
     </a>
@@ -54,11 +61,11 @@ export function Breadcrumbs({current, parent}: {current:string;parent?:keyof typ
   </nav>;
 }
 
-export function Accordion({list,firstOpen=false}:{list: ReadonlyArray<readonly [string,string,string?]>;firstOpen?:boolean}) {
-  return <div className="folds">{list.map(([title,text,href],i) =>
+export function Accordion({list,firstOpen=false}:{list: ReadonlyArray<readonly [string,Copy] | readonly [string,Copy,string,string]>;firstOpen?:boolean}) {
+  return <div className="folds">{list.map(([title,text,href,label],i) =>
     <details key={title} open={firstOpen && i===0 ? true : undefined}>
       <summary>{firstOpen && <span className="step">0{i+1}</span>}<span>{title}</span><i aria-hidden="true"/></summary>
-      <p>{text}{href && <More href={href}>Что входит в услугу<span className="sr-only"> «{title}»</span></More>}</p>
+      <p><LinkedText copy={text}/>{href && <More href={href}>{label}<span className="sr-only"> на странице услуг</span></More>}</p>
     </details>
   )}</div>;
 }

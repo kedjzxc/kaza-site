@@ -37,6 +37,7 @@ for(const route of routes) {
       return 'data-photo="'+p+'"';
     })
     .replace(/href="(\/[^"]*|#[^"]+)"/g,(_,ref)=>{
+      if(ref==='#main')return 'href="#main"';
       const [address,anchor]=ref.split('#');
       const target=address||route;
       if(!routes.includes(target))throw Error('Missing local link '+ref);
@@ -53,13 +54,22 @@ function offline(){
   let active='';
   function attach(){
     const $=s=>root.querySelector(s);
+    $('.skip').onclick=e=>{
+      e.preventDefault();
+      const main=$('#main');
+      main.tabIndex=-1;
+      main.focus({preventScroll:true});
+      main.scrollIntoView({block:'start'});
+    };
     for(const img of root.querySelectorAll('img[data-photo]')){
       img.onload=()=>img.parentElement.querySelector('.skeleton')?.remove();
       img.src=photos[img.dataset.photo];
     }
     const startTime=$('.time-field select');
     if(startTime)startTime.onchange=()=>{
-      const plan=dayPlan(Number(startTime.value));
+      const start=Number(startTime.value);
+      const plan=dayPlan(start);
+      $('.plan .note').textContent=scheduleNote(start);
       root.querySelectorAll('.plan time').forEach((el,i)=>el.textContent=plan[i].time);
     };
     const burger=$('.burger'),mast=$('.mast');
@@ -69,6 +79,7 @@ function offline(){
       burger.setAttribute('aria-label',show?'Закрыть меню':'Открыть меню');
     }
     burger.onclick=()=>menu(!mast.classList.contains('mast--open'));
+    mast.addEventListener('focusout',e=>{if(!mast.contains(e.relatedTarget))menu(false)});
     root.onclick=e=>{if(!burger.contains(e.target))menu(false)};
     document.onkeydown=e=>{
       if(e.key==='Escape' && mast.classList.contains('mast--open')){menu(false);burger.focus()}
@@ -99,10 +110,14 @@ function offline(){
       slider.querySelector('.next').onclick=()=>shift(1);
       slider.onkeydown=e=>{
         if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
-          e.preventDefault();shift(e.key==='ArrowLeft'?-1:1);
+          e.preventDefault();
+          const inSlide=e.target.closest('.slide');
+          shift(e.key==='ArrowLeft'?-1:1);
+          if(inSlide)slides[n].querySelector(e.target.closest('a')?'a':'button')?.focus({preventScroll:true});
         }
       };
       slider.ontouchstart=e=>{start=e.touches[0]};
+      slider.ontouchcancel=()=>{start=null};
       slider.ontouchend=e=>{
         if(!start)return;
         const dx=e.changedTouches[0].clientX-start.clientX;
@@ -127,11 +142,16 @@ function offline(){
       form.hidden=true;
       const result=document.createElement('div');
       result.className='result';
-      result.innerHTML='<h3 tabindex="-1">Заявка подготовлена</h3><p>Письмо не отправлено. Скопируйте текст и напишите нам в Telegram или Instagram</p><p class="draft"></p><button class="button paper">Скопировать текст</button><button class="edit-back">Изменить заявку</button>';
+      result.setAttribute('role','status');
+      const heading=document.createElement($('.brief-intro h1')?'h2':'h3');
+      heading.tabIndex=-1;
+      heading.textContent='Заявка подготовлена';
+      result.innerHTML='<p>Письмо не отправлено. Скопируйте текст и напишите нам в Telegram или Instagram</p><p class="draft"></p><button class="button paper">Скопировать текст</button><button class="edit-back">Изменить заявку</button>';
+      result.prepend(heading);
       form.after(result);
       const text=asText(valid);
       result.querySelector('.draft').textContent=text;
-      result.querySelector('h3').focus();
+      heading.focus();
       result.querySelector('.edit-back').before($('.brief-intro .social').cloneNode(true));
       const copy=result.querySelector('.button');
       copy.onclick=async()=>{

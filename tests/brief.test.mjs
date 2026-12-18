@@ -35,6 +35,23 @@ test('Невалидные, слишком длинные и автоматич�
     assert.equal(readLead(entry),null);
   }
 });
+
+test('Проверяем адрес до подготовки заявки и до добавления Reply-To', () => {
+  for (const address of ['name@example..com','name@.example.com','a..b@example.com',
+    'name@-example.com','a@b-.by','a@b.c.','.a@example.test','one@two@three.by']) {
+    assert.equal(isEmail(address), false, address);
+    assert.equal(readLead({...sample,contact:address}), null, address);
+  }
+  for (const address of ['olga+event@test.by','name@sub.test-domain.by','user@пример.бел']) {
+    assert.equal(isEmail(address), true, address);
+    assert.equal(readLead({...sample,contact:address}).contact, address);
+  }
+});
+test('Вставка номера с неразрывными пробелами и дефисами', () => {
+  const contact='+375\u00a029\u202f123\u201145\u201167';
+  assert.equal(readLead({contact,consent:true}).contact,contact);
+  assert.equal(readLead({contact:'+375 29 123+45-67',consent:true}),null);
+});
 test('Без настроек не обращаемся к Resend', async ()=>{
   let touched=false;
   for (const field of ['key','to','from']) {

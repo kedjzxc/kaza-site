@@ -4,7 +4,7 @@ import './case.css';
 import { Photo } from '@/components/photo';
 import { notFound } from 'next/navigation';
 import { Header } from '@/components/header';
-import { Breadcrumbs } from '@/components/shared';
+import { Breadcrumbs, LinkedText } from '@/components/shared';
 import { Brief } from '@/components/brief';
 import { stories, photoUrl } from '@/content/stories';
 import { pageMeta } from '@/lib/meta';
@@ -42,7 +42,7 @@ export default async function Project({ params }: Props) {
             <p className="eyebrow">{item.theme}</p>
             <h1>{first} <em>и {second}</em></h1>
             <p className="intro-text">{item.intro}</p>
-            {item.paragraphs.map(p=><p key={p}>{p}</p>)}
+            {item.paragraphs.map((p,i)=><p key={i}><LinkedText copy={p}/></p>)}
             <a className="button primary" href="#brief">Обсудить свою свадьбу</a>
           </div>
         </article>
