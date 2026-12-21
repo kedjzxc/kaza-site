@@ -3,7 +3,7 @@ import { business, details, founder, instagram, phone, questions, sections, tele
 import { services } from '@/content/services';
 import { plainText } from '@/content/copy';
 import { corporateReviews, weddingReviews } from '@/content/reviews';
-import { photoUrl, stories, tour, type Shot } from '@/content/stories';
+import { galleryOf, photoUrl, stories, tour, type Shot } from '@/content/stories';
 import { absoluteUrl, shareImage } from '@/lib/meta';
 
 const agency = { '@id': absoluteUrl('/#agency') };
@@ -60,10 +60,10 @@ const tourStory = {
 
 function pageDetails(info: PageInfo) {
   if (info.story) {
-    const { cover, gallery, theme } = info.story;
+    const { cover, theme } = info.story;
     return {
       '@type': 'ImageGallery', headline: theme, genre: 'Свадебная фотография',
-      primaryImageOfPage: image(cover), image: [cover, ...gallery].map(image),
+      primaryImageOfPage: image(cover), image: [cover, ...galleryOf(info.story)].map(image),
     };
   }
   switch (info.path) {

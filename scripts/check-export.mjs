@@ -128,3 +128,8 @@ if (live) {
   assert.equal(locations.length + images.length, 0);
 }
 console.log(mode, count, 'pages verified,', pages.size, 'indexable URLs,', new Set(images).size, 'sitemap images,', localImages.size, 'image paths verified');
+
+if (live && process.argv.includes('--zip')) {
+  const { packDomain } = await import('./pack-domain.mjs');
+  packDomain();
+}

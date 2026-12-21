@@ -1,5 +1,6 @@
 .case {display:grid;grid-template-columns:1fr .95fr;gap:7vw;align-items:start }
-.case-pic { aspect-ratio:4/5 }
+.case-pic { aspect-ratio:4/5;align-self:center }
+.case-copy .eyebrow { color:#963609 }
 .case-copy { align-self:center }
 .case-copy h1 { font-size:clamp(66px,7vw,127px);margin:24px 0 42px }
 .case-copy h1 em { white-space:nowrap; display:block }
@@ -13,7 +14,8 @@
 }
 @media(max-width:860px) {
   .case {grid-template-columns:.86fr 1.14fr}
-  .case-copy h1 {font-size:7vw}
+  .case-copy h1 {font-size:7vw;margin:14px 0 24px}
+  .case-copy h1 em {display:inline}
 }
 @media(max-width:700px) {
   .case {grid-template-columns:1fr;gap:28px}

@@ -1,4 +1,4 @@
-import { stories, type Story } from './stories';
+import { galleryOf, stories, type Story } from './stories';
 
 export type ShareCard = {
   slug: string;
@@ -45,7 +45,7 @@ export const pages = {
     path: '/weddings/', crumb: 'Свадьбы', parent: 'services',
     title: 'Свадьба под ключ в Минске | Свадебный организатор KAZA',
     description: 'Подберем площадку и команду, составим смету и план дня. Если вы сами готовите свадьбу, координатор встретит гостей и проследит за расписанием',
-    card: { slug: 'weddings', caption: 'Свадьбы', photos: ['lm37','vs58'], alt: 'Лида и Макс в лепестках цветов и свадебный торт в свете искр' },
+    card: { slug: 'weddings', caption: 'Свадьбы', photos: ['lm37','vs58'], alt: 'Лида и Максим в лепестках цветов и свадебный торт в свете искр' },
   },
   corporate: {
     path: '/corporate/', crumb: 'Для бизнеса', parent: 'services',
@@ -89,7 +89,7 @@ export function storyPage(story: Story): PageInfo {
     description: story.meta.description,
     card: {
       slug: story.slug, caption: story.names,
-      photos: story.sharePhotos ?? [story.cover[0], story.gallery[0]?.[0] ?? story.cover[0]],
+      photos: story.sharePhotos ?? [story.cover[0], galleryOf(story)[0]?.[0] ?? story.cover[0]],
       alt: story.names + ' в день свадьбы | ' + story.theme,
     },
   };

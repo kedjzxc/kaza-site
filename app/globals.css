@@ -158,12 +158,12 @@ em {font-style:normal;color:var(--fire)}
 .photo-caption {margin-top:24px}
 .photo-caption .eyebrow {color:#963609}
 .photo-caption :is(h2,h3) {display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:clamp(40px,4.2vw,80px);margin-top:9px}
-.photo-caption .arrow {width:.6em;color:var(--fire)}
+.photo-caption .arrow {width:.6em;margin-inline-end:.1em;color:var(--fire)}
 .stories .slider {position:relative}
-.stories .project {display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
-.stories .project-photo {aspect-ratio:1.12}
-.stories .photo-caption {margin:0 0 50px}
-.stories .photo-caption :is(h2,h3) {justify-content:start;margin-bottom:20px}
+.slider .project {display:grid;grid-template-columns:1fr 1fr;gap:7vw;align-items:center}
+.slider .project-photo {aspect-ratio:1.12}
+.slider .photo-caption {margin:0 0 50px}
+.slider .photo-caption :is(h2,h3) {justify-content:start;margin-bottom:20px}
 .stories .project-intro {max-width:36ch;line-height:1.55;font-size:clamp(18px,1.35vw,25px)}
 .stories .slider .carousel {position:absolute;left:calc(50% + 3.5vw);bottom:0}
 .case-gallery,.tour-pair {display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.8vw,36px);margin-top:clamp(38px,4vw,84px)}
@@ -245,7 +245,7 @@ em {font-style:normal;color:var(--fire)}
   .hero h1 {font-size:4.85vw}
   .offering-photo {aspect-ratio:auto;align-self:stretch}
   .direction-copy {padding:19px 9px 13px}
-  .stories .photo-caption {margin:0 0 64px}
+  .slider .photo-caption {margin:0 0 64px}
   .footer-main {grid-template-columns:1fr 1fr;gap:22px}
 }
 @media(min-width:861px) and (max-width:1030px) {
@@ -317,11 +317,11 @@ em {font-style:normal;color:var(--fire)}
   .section h2 br {display:none}
   .album,.case-gallery,.tour-pair {grid-template-columns:1fr}
   .album {row-gap:36px}
-  .stories .project {display:block}
-  .stories .project-photo,.project-photo,.album .project:last-child:nth-child(odd) .project-photo {aspect-ratio:1.24}
-  .photo-caption,.stories .photo-caption {margin:18px 0 0}
+  .slider .project {display:block}
+  .slider .project-photo,.project-photo,.album .project:last-child:nth-child(odd) .project-photo {aspect-ratio:1.24}
+  .photo-caption,.slider .photo-caption {margin:18px 0 0}
   .photo-caption :is(h2,h3) {font-size:min(10.3vw,56px)}
-  .stories .photo-caption :is(h2,h3) {margin-bottom:12px}
+  .slider .photo-caption :is(h2,h3) {margin-bottom:12px}
   .stories .project-intro {font-size:16px;min-height:4.7em}
   .stories .slider .carousel {position:static}
   .case-gallery {gap:18px}
@@ -376,7 +376,7 @@ em {font-style:normal;color:var(--fire)}
   .review-shot .open-shot > span:last-child {display:none}
   .slider .slide[hidden] {display:block!important}
   .slide + .slide {margin-top:40px}
-  .stories .photo-caption {margin-bottom:0}
+  .slider .photo-caption {margin-bottom:0}
   .review-shot .open-shot {pointer-events:none}
   .brief .duo {grid-template-columns:1fr}
 }

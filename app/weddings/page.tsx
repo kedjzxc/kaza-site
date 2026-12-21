@@ -23,7 +23,7 @@ export default function Weddings() {
           <p>Начнем с плана и сметы. Если вы уже все подготовили, возьмем на себя проведение свадьбы</p>
         </div>
         <div className="duo offerings">
-          <div className="offering-photo"><Photo src={assetPath('/photos/garden.webp')} loading="eager" fill alt="Лида и Макс в саду в день свадьбы" sizes="(max-width:700px) 90vw, 42vw"/></div>
+          <div className="offering-photo"><Photo src={assetPath('/photos/garden.webp')} loading="eager" fill alt="Лида и Максим в саду в день свадьбы" sizes="(max-width:700px) 90vw, 42vw"/></div>
           <div>
             <Accordion list={weddings} firstOpen/>
             <div className="service-links">

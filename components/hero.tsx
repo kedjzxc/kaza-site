@@ -3,7 +3,7 @@ import { Arrow, Underline } from './marks';
 import { assetPath } from '@/lib/paths';
 
 const directions = [
-  { href: '/weddings/', image: 'cover', alt: 'Ваня целует Соню в щеку', title: 'Про любовь', text: 'Свадьба под ключ или помощь координатора', link: 'Свадьбы' },
+  { href: '/weddings/', image: 'cover', alt: 'Ваня целует Софу в щеку', title: 'Про любовь', text: 'Свадьба под ключ или помощь координатора', link: 'Свадьбы' },
   { href: '/corporate/', image: 'ts09', alt: 'Команда болеет за коллег на турслете', title: 'Про команду', text: 'Корпоратив в Минске или выезд с ночевкой', link: 'События для бизнеса' },
 ];
 export function Hero() {

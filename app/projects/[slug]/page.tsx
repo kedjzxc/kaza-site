@@ -4,7 +4,8 @@ import './case.css';
 import { Photo } from '@/components/photo';
 import { notFound } from 'next/navigation';
 import { Header } from '@/components/header';
-import { Breadcrumbs, LinkedText } from '@/components/shared';
+import { Breadcrumbs } from '@/components/shared';
+import { CaseBody, CaseFacts } from '@/components/case-details';
 import { Brief } from '@/components/brief';
 import { stories, photoUrl } from '@/content/stories';
 import { pageMeta } from '@/lib/meta';
@@ -33,24 +34,21 @@ export default async function Project({ params }: Props) {
     <main id="main">
       <div className="frame subpage case-page">
         <Breadcrumbs current={item.names} parent="projects"/>
-        <article className="case">
-          <div className="case-pic">
-            <Photo src={assetPath(photoUrl(item.cover[0]))} alt={item.cover[1]} loading="eager" fill
-              style={{objectPosition:'50% '+item.focus}} sizes="(max-width: 700px) 92vw, 45vw"/>
+        <article>
+          <div className="case">
+            <div className="case-pic">
+              <Photo src={assetPath(photoUrl(item.cover[0]))} alt={item.cover[1]} loading="eager" fill
+                style={{objectPosition:'50% '+item.focus}} sizes="(max-width:700px) 90vw, (min-width:1806px) 745px, 44vw"/>
+            </div>
+            <div className="case-copy">
+              <p className="eyebrow">{item.theme}</p>
+              <h1>{first} <em>и {second}</em></h1>
+              <CaseFacts facts={item.facts}/>
+              <a className="button primary" href="#brief">Обсудить свою свадьбу</a>
+            </div>
           </div>
-          <div className="case-copy">
-            <p className="eyebrow">{item.theme}</p>
-            <h1>{first} <em>и {second}</em></h1>
-            <p className="intro-text">{item.intro}</p>
-            {item.paragraphs.map((p,i)=><p key={i}><LinkedText copy={p}/></p>)}
-            <a className="button primary" href="#brief">Обсудить свою свадьбу</a>
-          </div>
+          <CaseBody item={item}/>
         </article>
-        <div className="case-gallery">
-          {item.gallery.map(([file, alt])=><div key={file} className="gallery-photo">
-            <Photo src={assetPath(photoUrl(file))} fill alt={alt} sizes="(max-width: 700px) 90vw, 44vw"/>
-          </div>)}
-        </div>
         <a className="next-case" href={assetPath('/projects/'+next.slug+'/')}>
           <div className="thumb"><Photo alt="" fill src={assetPath(photoUrl(next.cover[0]))} sizes="110px"/></div>
           <div><small>Следующая история</small><h2>{next.names}</h2></div>
