@@ -20,10 +20,14 @@ function collect(directory, files, prefix = '') {
   }
 }
 
-export function packDomain() {
+export function packDomain(localImages) {
   const files = Object.create(null);
   collect('out', files);
-  const target = resolve('release', 'KAZA-kazaagency.by.zip');
+  // Only include responsive sizes referenced by the exported pages. Keep every original URL.
+  for (const name of Object.keys(files)) {
+    if (name.startsWith('photos/responsive/') && !localImages.has('/' + name)) delete files[name];
+  }
+  const target = resolve('release', 'KAZA-kazaevent.by.zip');
   const temp = target + '.' + process.pid + '.tmp';
   const archive = zipSync(files);
   mkdirSync('release', { recursive: true });

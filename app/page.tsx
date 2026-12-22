@@ -7,10 +7,16 @@ import { Hero } from '@/components/hero';
 import { Accordion, LinkedText, More, PortfolioInstagram, Stories, ReviewPreview } from '@/components/shared';
 import { ContactCTA } from '@/components/contact-cta';
 import { assetPath } from '@/lib/paths';
-import { principles, questions, processSteps, projectMilestone } from '@/content/site';
-import { pageMeta } from '@/lib/meta';
+import { principles, questions, processSteps } from '@/content/site';
+import { pageMeta, productionSite } from '@/lib/meta';
 
-export const metadata = pageMeta(pages.home);
+export const metadata = {
+  ...pageMeta(pages.home),
+  verification: productionSite ? {
+    google: 'T0cWqQdohmz0Bs_91iodsJpG-NGAQOWY-716NXU0LMk',
+    yandex: '77fd48a4ccd2b571',
+  } : undefined,
+};
 
 export default function Home() {
   return <>
@@ -23,11 +29,11 @@ export default function Home() {
           <div className="team-copy">
             <p className="eyebrow">О нас</p>
             <h2>Замечайте <em>главное</em></h2>
-            <p className="explain">В мире, где все требует внимания, мы дарим его смыслу.</p>
+            <p className="explain">В мире, где всё требует внимания, мы дарим его смыслу.</p>
             <More href="/about/">Познакомиться с KAZA</More>
           </div>
           <div className="team-photo">
-            <Photo src={assetPath('/photos/yi32.webp')} alt="Координатор с белым зонтом у места церемонии" fill framed sizes="(max-width: 700px) 90vw, 44vw"/>
+            <Photo src={assetPath('/photos/team-kaza.webp')} alt="Молодожёны и команда KAZA под белыми драпировками" fill framed sizes="(max-width: 700px) 90vw, 44vw"/>
             <span className="motto">#напозитиве</span>
           </div>
         </div>
@@ -41,7 +47,6 @@ export default function Home() {
       <section id="stories" className="frame section stories">
         <div className="section-heading">
           <h2>Портфолио</h2>
-          <p className="portfolio-total"><em>{projectMilestone}+</em> проектов</p>
           <More href="/projects/">Избранные проекты</More>
         </div>
         <Stories featured/>

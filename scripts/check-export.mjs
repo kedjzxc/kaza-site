@@ -11,7 +11,8 @@ const read = file => readFileSync(join('out', file), 'utf8');
 const robots = read('robots.txt');
 const sitemap = read('sitemap.xml');
 const llms = read('llms.txt');
-const origin = 'https://kazaagency.by';
+const origin = 'https://kazaevent.by';
+const pixel = 'https://mc.yandex.ru/watch/115278472';
 const pages = new Map();
 let count = 0;
 const links = [];
@@ -21,6 +22,21 @@ const titles = new Set();
 const descriptions = new Set();
 
 function checkPage(html, route) {
+  const head = html.split('</head>')[0];
+  for (const name of ['google-site-verification', 'yandex-verification']) {
+    const tags = [...head.matchAll(/<meta name="([^"]+)" content="([^"]+)"[^>]*>/g)]
+      .filter(match => match[1] === name);
+    assert.equal(tags.length, live && route === '/' ? 1 : 0, route + ' ' + name);
+  }
+  const counters = head.match(/<script id="kaza-metrika">/g) ?? [];
+  assert.equal(counters.length, Number(live), route + ' Metrika script count');
+  if (live) {
+    assert.ok(head.includes('https://mc.yandex.ru/metrika/tag.js?id=115278472'), route + ' Metrika ID');
+    assert.ok(html.includes('<noscript><div><img src="' + pixel + '"'), route + ' Metrika fallback');
+    assert.ok(!head.includes(pixel), route + ' tracking image must not be preloaded');
+  } else {
+    assert.ok(!html.includes('mc.yandex.ru'), route + ' analytics in demo');
+  }
   const title = [...html.matchAll(/<title>([^<]*)<\/title>/g)];
   const description = [...html.matchAll(/<meta name="description" content="([^"]*)"/g)];
   for (const [name, matches, seen] of [['title', title, titles], ['description', description, descriptions]]) {
@@ -55,11 +71,19 @@ for (const raw of readdirSync('out', { recursive: true })) {
   const html = read(file);
   const base = live ? origin : process.env.SITE_URL || (prefix ? 'https://kedjzxc.github.io' + prefix : origin);
   checkPage(html, route);
+  if (route === '/' || route === '/projects/') {
+    const gallery = html.indexOf('class="moments"');
+    assert.ok(gallery > html.indexOf('class="project"') && gallery < html.indexOf('class="portfolio-instagram"'), route + ' photo gallery placement');
+    assert.ok(html.includes('data-path="' + prefix + '/photos/moments/"'), route + ' gallery path');
+    assert.doesNotMatch(html, /<(?:img|source|link)\b[^>]*\/moments\/[^>]+\.webp/i, route + ' gallery photos must load on approach');
+  }
+  assert.doesNotMatch(html, /ig\.me\/m\/|instagram\.com\/direct\//i, route + ' Instagram should link to the profile');
+  assert.doesNotMatch(html, /"streetAddress":|70\+|70<!-- -->\+/, route + ' removed address or project count');
   assert.doesNotMatch(html, /<form\b|\/api\/brief\b/i, route + ' unexpected contact form');
   if (!['/privacy/', '/offer/'].includes(route)) {
     const contact = html.match(/<section\b[^>]*\bid="brief"[^>]*>([\s\S]*?)<\/section>/)?.[1];
     assert.ok(contact, route + ' missing contact section');
-    for (const contactPrefix of ['https://t.me/', 'https://ig.me/m/', 'tel:+']) {
+    for (const contactPrefix of ['https://t.me/', 'https://www.instagram.com/kaza.event.agency/', 'tel:+']) {
       assert.ok(contact.includes('href="' + contactPrefix), route + ' missing contact link ' + contactPrefix);
     }
   }
@@ -79,8 +103,10 @@ for (const raw of readdirSync('out', { recursive: true })) {
   const menu = html.match(/<nav id="main-nav"[^>]*>(.*?)<\/nav>/)?.[1];
   assert.ok(menu?.includes('>Услуги</a>') && !menu.includes('>Свадьбы</a>') && !menu.includes('>Для бизнеса</a>'), route + ' navigation');
   if (include) pages.set(canonical, html);
-  for (const [,url] of html.matchAll(/<img [^>]*?\bsrc="([^"]+)"/g)) localImages.add(url);
-  for (const [,set] of html.matchAll(/<img [^>]*?\bsrcset="([^"]+)"/gi)) {
+  for (const [,url] of html.matchAll(/<img [^>]*?\bsrc="([^"]+)"/g)) {
+    if (url !== pixel) localImages.add(url);
+  }
+  for (const [,set] of html.matchAll(/<(?:img|source) [^>]*?\bsrcset="([^"]+)"/gi)) {
     for (const item of set.split(', ')) localImages.add(item.split(' ')[0]);
   }
 }
@@ -109,6 +135,17 @@ assert.ok(read('index.html').includes('srcSet=') || read('index.html').includes(
 for (const image of localImages) {
   assert.ok(image.startsWith(prefix + '/'), image + ' wrong base path');
   assert.ok(existsSync(join('out', image.slice(prefix.length))), image);
+}
+// The carousel is lazy-loaded, so its images are absent from static img tags.
+for (const folder of ['photos/moments', 'photos/moments/small']) {
+  const names = Array.from({length: 25}, (_, i) => String(i+1).padStart(2, '0') + '.webp');
+  assert.deepEqual(readdirSync(join('out', folder)).filter(f => f.endsWith('.webp')).sort(), names);
+  for (const name of names) {
+    const file = folder + '/' + name;
+    const bytes = readFileSync(join('out', file));
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', file);
+    localImages.add(prefix + '/' + file);
+  }
 }
 const locations = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 const images = [...sitemap.matchAll(/<image:loc>(.*?)<\/image:loc>/g)].map(m=>m[1]);
@@ -139,5 +176,5 @@ console.log(mode, count, 'pages verified,', pages.size, 'indexable URLs,', new S
 
 if (live && process.argv.includes('--zip')) {
   const { packDomain } = await import('./pack-domain.mjs');
-  packDomain();
+  packDomain(localImages);
 }

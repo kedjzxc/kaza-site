@@ -1,6 +1,5 @@
 import { StructuredData } from '@/components/structured-data';
 import { pages } from '@/content/pages';
-import { projectMilestone } from '@/content/site';
 import { Header } from '@/components/header';
 import { Stories, Breadcrumbs, InlineLink, PortfolioInstagram } from '@/components/shared';
 import { ContactCTA } from '@/components/contact-cta';
@@ -17,8 +16,7 @@ export default function Portfolio() {
         <div className="page-intro">
           <h1>Портфолио</h1>
           <p>
-            <span className="portfolio-total"><em>{projectMilestone}+</em> проектов KAZA</span>
-            Здесь мы показываем только часть наших работ. Посмотрите, как мы организуем <InlineLink href="/weddings/">свадьбы в Минске</InlineLink> и <InlineLink href="/corporate/">выездные корпоративы</InlineLink>.
+            Здесь мы показываем только часть наших работ. Посмотрите, как мы организуем <InlineLink href="/weddings/">свадьбы в Минске</InlineLink> и за его пределами, <InlineLink href="/corporate/">выездные корпоративы</InlineLink> и частные события.
           </p>
         </div>
         <Stories/>

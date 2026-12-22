@@ -22,7 +22,7 @@ const tasks={
 const domain = process.argv[2] === 'domain';
 const key = domain ? 'build' : process.argv[2] || 'dev';
 if (domain) Object.assign(process.env, {
-  SITE_URL: 'https://kazaagency.by', ALLOW_INDEXING: 'true',
+  SITE_URL: 'https://kazaevent.by', ALLOW_INDEXING: 'true',
   GITHUB_PAGES: 'false', NEXT_PUBLIC_BASE_PATH: '',
 });
 if(!Object.hasOwn(tasks,key)) throw new Error('Выберите dev, build, preview или test.');

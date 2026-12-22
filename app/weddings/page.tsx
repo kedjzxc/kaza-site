@@ -20,7 +20,7 @@ export default function Weddings() {
         <Breadcrumbs current="Свадьбы" parent="services"/>
         <div className="page-intro">
           <h1>Организация свадьбы <em>в&nbsp;Минске</em></h1>
-          <p>Начнем с плана и сметы. Если вы уже все подготовили, возьмем на себя проведение свадьбы.</p>
+          <p>Начнём с плана и сметы. Если вы уже всё подготовили, возьмём на себя проведение свадьбы.</p>
         </div>
         <div className="duo offerings">
           <div className="offering-photo"><Photo src={assetPath('/photos/garden.webp')} loading="eager" fill alt="Лида и Максим в саду в день свадьбы" sizes="(max-width:700px) 90vw, 42vw"/></div>

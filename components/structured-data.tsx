@@ -17,7 +17,6 @@ const organization = {
   telephone: phone, sameAs: [instagram], areaServed: area,
   address: {
     '@type': 'PostalAddress', addressCountry: 'BY', addressLocality: area.name,
-    streetAddress: details.address.replace(/^г\. Минск, /, ''),
   },
   contactPoint: { '@type': 'ContactPoint', telephone: phone, url: telegram, availableLanguage: 'ru' },
 };

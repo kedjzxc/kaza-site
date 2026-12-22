@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   return [
-    page('/', ['cover', 'ts09', 'yi32']),
+    page('/', ['hero-4151', 'hero-0377', 'cover', 'ts09', 'team-kaza']),
     page('/services/', services.map(service => service.photo[0])),
     page('/weddings/', ['garden']),
     page('/corporate/', ['ts22', ...galleryOf(tour).map(([file]) => file)]),
@@ -23,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       story.cover[0], ...galleryOf(story).map(([file]) => file),
     ])),
     page('/reviews/'),
-    page('/about/', ['yi30']),
+    page('/about/', ['ekaterina']),
     page('/contacts/'),
   ];
 }

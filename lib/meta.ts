@@ -4,13 +4,15 @@ import type { PageInfo } from '@/content/pages';
 const address = process.env.SITE_URL?.trim().replace(/\/+$/, '');
 const githubPages = process.env.GITHUB_PAGES === 'true';
 // Unconfigured local builds describe the intended site but must stay noindex.
-export const siteUrl = address || (githubPages ? 'https://kedjzxc.github.io/kaza-site' : 'https://kazaagency.by');
+const productionOrigin = 'https://kazaevent.by';
+export const siteUrl = address || (githubPages ? 'https://kedjzxc.github.io/kaza-site' : productionOrigin);
 export const indexing = !githubPages && process.env.ALLOW_INDEXING === 'true' && Boolean(address);
+export const productionSite = indexing && siteUrl === productionOrigin;
 
 if (indexing) {
   const url = new URL(siteUrl);
   if (url.protocol !== 'https:' || siteUrl !== url.origin) {
-    throw new Error('Для индексации задайте SITE_URL в формате https://kazaagency.by');
+    throw new Error('Для индексации задайте SITE_URL в формате https://kazaevent.by');
   }
 }
 
@@ -32,7 +34,7 @@ export function pageMeta(info: PageInfo): Metadata {
   const canIndex = indexing && !draft;
   const share = path === '/' ? {
     title: 'KAZA | Свадьбы и события в Минске',
-    description: 'Создаем события, где важное не обязано быть серьезным. Свадьбы, семейные праздники и корпоративы с KAZA',
+    description: 'Создаём события, где важное не обязано быть серьёзным. Свадьбы, семейные праздники и корпоративы с KAZA',
   } : { title, description };
 
   return {

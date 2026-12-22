@@ -3,6 +3,8 @@ export function formatTime(minutes: number) {
 }
 
 // Пример для одной площадки. Все значения заданы в минутах от начала дня.
+export const ceremonyTimes = Array.from({ length: 11 }, (_, i) => 14 * 60 + i * 30);
+const welcomeLead = 45;
 const earliestDinner = 17 * 60;
 const eveningCeremony = 18 * 60;
 
@@ -10,7 +12,7 @@ export function dayPlan(start: number) {
   const dinner = Math.max(earliestDinner, start + (start >= eveningCeremony ? 60 : 90));
   const dance = dinner + (dinner >= 19 * 60 ? 60 : 90);
   return [
-    { time: formatTime(start - 45), title: 'Встречаем гостей' },
+    { time: formatTime(start - welcomeLead), title: 'Встречаем гостей' },
     { time: formatTime(start), title: 'Церемония' },
     { time: formatTime(start + 30), title: 'Поздравления и общие фото' },
     { time: formatTime(dinner), title: 'Ужин' },
@@ -19,16 +21,11 @@ export function dayPlan(start: number) {
 }
 
 export function scheduleNote(start: number) {
-  const breakStart = start + 60;
-  const freeTime = earliestDinner - breakStart;
-  if (freeTime >= 150) {
-    return `В ${formatTime(breakStart)} предложим гостям обед. С ${formatTime(breakStart + 60)} до ужина оставим время на прогулку и отдых.`;
-  }
-  if (freeTime >= 60) {
-    return `В ${formatTime(breakStart)} начнется фуршет. Пока гости общаются, пара успеет прогуляться с фотографом.`;
+  if (start <= 15 * 60 + 30) {
+    return `В ${formatTime(start - welcomeLead)} начнётся фуршет. Пока гости общаются, вы можете прогуляться с фотографом или присоединиться к ним.`;
   }
   if (start >= eveningCeremony) {
-    return 'На поздравления и общие фото оставим полчаса. Съемку вдвоем лучше провести до церемонии.';
+    return 'На поздравления и общие фото оставим полчаса. Съёмку вдвоём лучше провести до церемонии.';
   }
-  return 'После церемонии останется час на поздравления и фотографии. Если банкет в другом месте, заложите время на дорогу.';
+  return 'После церемонии останется час на неспешные поздравления и фотографии.';
 }

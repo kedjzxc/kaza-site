@@ -24,15 +24,15 @@ export default function Corporate() {
         <Breadcrumbs current="Для бизнеса" parent="services"/>
         <div className="page-intro">
           <h1>Организация <em>корпоративов</em></h1>
-          <p>Где соберем коллег? Проведем корпоратив в Минске или устроим турслет за городом.</p>
+          <p>Где соберём коллег? Проведём корпоратив в Минске или устроим турслёт за городом.</p>
         </div>
         <div className="duo offerings">
-          <div className="offering-photo"><Photo src={assetPath('/photos/ts22.webp')} fill loading="eager" alt="Участник турслета проходит командную эстафету" sizes="(max-width:700px) 90vw, 42vw"/></div>
+          <div className="offering-photo"><Photo src={assetPath('/photos/ts22.webp')} fill loading="eager" alt="Участник турслёта проходит командную эстафету" sizes="(max-width:700px) 90vw, 42vw"/></div>
           <div>
             <Accordion list={business} firstOpen/>
             <div className="service-links">
               <More href="/services/#corporate">Организация корпоратива под ключ</More>
-              <More href="#turslet">Турслет для 19 компаний</More>
+              <More href="#turslet">Турслёт для 19 компаний</More>
               <More href="#brief">Обсудить событие</More>
             </div>
           </div>

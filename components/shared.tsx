@@ -4,6 +4,7 @@ import type { Copy } from '@/content/copy';
 import { Arrow, InstagramIcon, Logo, SocialLinks } from './marks';
 import { photoUrl, projects, stories, tour } from '@/content/stories';
 import type { Review } from '@/content/reviews';
+import { Moments } from './moments';
 import { Slider } from './slider';
 import { details, instagram, phone, phoneLabel, sections } from '@/content/site';
 import { assetPath } from '@/lib/paths';
@@ -26,8 +27,11 @@ export function Stories({ featured=false, weddingsOnly=false }: {featured?:boole
   const links = projects.slice(0, weddingsOnly ? stories.length : projects.length).map(s =>
     <a key={s.href} className="project" href={assetPath(s.href)}>
       <div className="project-photo">
-        <Photo src={assetPath(photoUrl(s.cover[0]))} fill framed={s.href !== tour.href} alt={s.cover[1]} style={{objectPosition:'50% '+s.focus}} sizes={s.href === tour.href && !featured ? '90vw' : '(max-width: 700px) 90vw, 45vw'}
-            loading={!featured && !weddingsOnly && s === projects[0] ? 'eager' : 'lazy'}/>
+        <Photo src={assetPath(photoUrl(s.cover[0]))} fill framed={s.href !== tour.href} alt={s.cover[1]} style={{objectPosition:'50% '+s.focus}}
+          sizes={s.href === tour.href
+            ? (featured ? '(max-width: 700px) 129vw, 67vw' : '(max-width: 700px) 129vw, 90vw')
+            : '(max-width: 700px) 90vw, 45vw'}
+          loading={!featured && !weddingsOnly && s === projects[0] ? 'eager' : 'lazy'}/>
       </div>
       <div className="photo-caption">
         <p className="eyebrow">{s.theme}</p>
@@ -40,13 +44,16 @@ export function Stories({ featured=false, weddingsOnly=false }: {featured?:boole
 }
 
 export function PortfolioInstagram({ heading: Heading = 'h2' }: { heading?: 'h2' | 'h3' }) {
-  return <div className="portfolio-instagram">
-    <Heading>Больше наших проектов <em>в Instagram</em></Heading>
-    <a className="button" href={instagram} target="_blank" rel="noopener noreferrer"
-      aria-label="Открыть профиль KAZA в Instagram">
-      <InstagramIcon/> Открыть профиль <Arrow/>
-    </a>
-  </div>;
+  return <>
+    <Moments heading={Heading}/>
+    <div className="portfolio-instagram">
+      <Heading>Больше наших проектов <em>в Instagram</em></Heading>
+      <a className="button" href={instagram} target="_blank" rel="noopener noreferrer"
+        aria-label="Открыть профиль KAZA в Instagram">
+        <InstagramIcon/> Открыть профиль <Arrow/>
+      </a>
+    </div>
+  </>;
 }
 
 export function ReviewQuote({ text }: { text: string }) {
@@ -54,7 +61,7 @@ export function ReviewQuote({ text }: { text: string }) {
 }
 
 export function ReviewPreview({ quote, section = '' }: { quote: Review; section?: 'weddings' | 'corporate' | '' }) {
-  const title = section === 'weddings' ? 'Отзывы о свадьбах' : section === 'corporate' ? 'Отзывы о турслете' : 'Все отзывы';
+  const title = section === 'weddings' ? 'Отзывы о свадьбах' : section === 'corporate' ? 'Отзывы о турслёте' : 'Все отзывы';
   return <section id="reviews" className="frame section duo reviews">
     <h2>Отзывы</h2>
     <div>
@@ -95,7 +102,6 @@ export function Footer() {
         </div>
         <address>
           <p>{details.owner}</p>
-          <p>{details.address}</p>
           <p>УНП {details.unp}</p>
         </address>
         <div className="bank">

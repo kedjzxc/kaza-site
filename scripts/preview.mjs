@@ -29,6 +29,12 @@ for(const route of routes) {
   const body=html.match(/<body[^>]*>([\s\S]+?<\/footer>)/)[1]
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')
     .replace(/<!--[\s\S]*?-->/g,'')
+    // Retain the largest source for each art-directed picture in the offline preview.
+    .replace(/(<source\b[^>]*?)\ssrcset="([^"]+)"/gi, (_, tag, set) => {
+      const file = set.split(', ').at(-1).split(' ')[0];
+      photos[file] ??= uri('public'+file,'image/webp');
+      return tag+' data-photo="'+file+'"';
+    })
     .replace(/\s(?:srcset|sizes)="[^"]*"/gi,'')
     .replaceAll('src="/kaza.svg"','src="'+logo+'"')
     .replace(/src="(\/photos\/[^"]+)"/g,(_,p)=>{
@@ -45,12 +51,18 @@ for(const route of routes) {
   if(body.includes('/_next/') || body.includes('/api/')) throw Error('Unexpected nonportable URL in '+route);
   pages[route]={title:html.match(/<title>(.*?)<\/title>/)[1],body};
 }
-const logic=ts.transpileModule(read('lib/schedule.ts').replace(/^export /gm,''),{
+for (const file of fs.readdirSync('public/photos/moments')) {
+  if (!file.endsWith('.webp')) continue;
+  const src = '/photos/moments/' + file;
+  photos[src] = uri('public'+src,'image/webp');
+}
+const logic=ts.transpileModule([read('lib/schedule.ts'),read('lib/moments.ts')].join('\n').replace(/^export /gm,''),{
   compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}
 }).outputText;
 function offline(){
   const root=document.getElementById('offline');
   let active='';
+  let stopMoments;
   function attach(){
     const $=s=>root.querySelector(s);
     $('.skip').onclick=e=>{
@@ -60,10 +72,15 @@ function offline(){
       main.focus({preventScroll:true});
       main.scrollIntoView({block:'start'});
     };
+    for(const source of root.querySelectorAll('source[data-photo]')){
+      source.srcset=photos[source.dataset.photo];
+    }
     for(const img of root.querySelectorAll('img[data-photo]')){
       img.onload=()=>img.parentElement.querySelector('.skeleton')?.remove();
       img.src=photos[img.dataset.photo];
     }
+    const moments = $('.moments');
+    if (moments) stopMoments = startMoments(moments, photos);
     const startTime=$('.time-field select');
     if(startTime)startTime.onchange=()=>{
       const start=Number(startTime.value);
@@ -130,6 +147,8 @@ function offline(){
     const url=Object.hasOwn(pages,page)?page:'/';
     const changed=url!==active;
     if(changed){
+      stopMoments?.();
+      stopMoments = undefined;
       active=url;
       const data=pages[url];
       document.title=data.title;root.innerHTML=data.body;attach();

@@ -8,6 +8,7 @@ import { Photo } from '@/components/photo';
 import { ContactCTA } from '@/components/contact-cta';
 import { ServiceIndex } from '@/components/service-index';
 import { Schedule } from '@/components/schedule';
+import { phone } from '@/content/site';
 import { services } from '@/content/services';
 import { photoUrl } from '@/content/stories';
 import { assetPath } from '@/lib/paths';
@@ -44,7 +45,7 @@ export default function Services() {
             </div>
           </ServiceIndex>
           <div>
-            {services.map(({ id, title, photo, intro, summary, tasks, action }, i) =>
+            {services.map(({ id, title, photo, intro, formats, summary, tasks, action }, i) =>
               <section key={id} id={id} className="service" aria-labelledby={id+'-title'}>
                 <div className="service-photo">
                   <Photo src={assetPath(photoUrl(photo[0]))} alt={photo[1]} fill framed
@@ -52,6 +53,14 @@ export default function Services() {
                 </div>
                 <h2 id={id+'-title'}><em aria-hidden="true">0{i+1}</em> {title}</h2>
                 <p><LinkedText copy={intro}/></p>
+                {formats && <>
+                  <dl className="coordination-formats">
+                    {formats.map(([name, description]) =>
+                      <div key={name}><dt>{name}</dt><dd>{description}</dd></div>
+                    )}
+                  </dl>
+                  <p>Подробности и подходящий формат обсудим <a className="text-link" href={'tel:' + phone}>по телефону</a>.</p>
+                </>}
                 <div className="folds">
                   <details>
                     <summary>{summary}<i aria-hidden="true"/></summary>
@@ -67,9 +76,9 @@ export default function Services() {
       <section id="price" className="frame section duo price">
         <h2>Стоимость<br/> <em>мероприятия</em></h2>
         <div>
-          <p className="explain">Назовите примерную дату и число гостей. На первой встрече бесплатно разберем смету по вашему запросу.</p>
+          <p className="explain">Назовите примерную дату и число гостей. На первой встрече бесплатно разберём смету по вашему запросу.</p>
           <div className="price-line"><h3>Работа KAZA</h3><p>Стоимость организации мероприятия зависит от того, что вы хотите нам поручить. Рассчитаем гонорар за подготовку под ключ или только за <InlineLink href="#coordination">координацию в день праздника</InlineLink>.</p></div>
-          <div className="price-line"><h3>Бюджет дня</h3><p>К аренде площадки добавим расходы на банкет и подрядчиков. Если вы выбираете между двумя залами, покажем, во сколько обойдется весь праздник в каждом из них.</p></div>
+          <div className="price-line"><h3>Бюджет дня</h3><p>Заранее учитываем все расходы, даже неочевидные и непредвиденные. Чтобы в процессе подготовки вы приятно удивлялись сэкономленным суммам, а не расстраивались из-за неожиданных доплат.</p></div>
           <div className="service-links">
             <More href="#brief">Обсудить бюджет</More>
             <More href="/#process">Все этапы подготовки</More>

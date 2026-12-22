@@ -15,7 +15,7 @@ export const metadata = pageMeta(pages.reviews);
 
 const sections = [
   { id: 'weddings', title: 'Свадьбы', project: 'Свадьбы KAZA', href: '/weddings/', screens: weddingReviews },
-  { id: 'corporate', title: 'Для бизнеса', project: 'Турслет', href: '/corporate/#turslet', screens: corporateReviews },
+  { id: 'corporate', title: 'Для бизнеса', project: 'Турслёт', href: '/corporate/#turslet', screens: corporateReviews },
 ];
 
 export default function ReviewsPage() {

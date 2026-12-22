@@ -1,16 +1,18 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { dayPlan, scheduleNote } from '../lib/schedule.ts';
+import { ceremonyTimes, dayPlan, scheduleNote } from '../lib/schedule.ts';
 
 const times = start => dayPlan(start).map(item=>item.time);
 
-test('После полуденной церемонии есть обед и прогулка до ужина', () => {
-  assert.deepEqual(times(720), ['11:15','12:00','12:30','17:00','18:30']);
-  assert.match(scheduleNote(720), /13:00.*обед.*14:00.*прогулку/);
-  assert.match(scheduleNote(810), /14:30.*обед/);
-  assert.match(scheduleNote(840), /15:00.*фуршет/);
-  assert.match(scheduleNote(900), /16:00.*фуршет/);
-  assert.doesNotMatch(scheduleNote(930), /фуршет|обед/);
+test('С 14:00 до 15:30 фуршет начинается за 45 минут до церемонии', () => {
+  assert.deepEqual(ceremonyTimes, [840,870,900,930,960,990,1020,1050,1080,1110,1140]);
+  assert.deepEqual(times(840), ['13:15','14:00','14:30','17:00','18:30']);
+  for (const start of ceremonyTimes.slice(0,4)) {
+    assert.ok(scheduleNote(start).startsWith('В ' + times(start)[0] + ' начнётся фуршет.'));
+  }
+  assert.match(scheduleNote(960), /час на неспешные/);
+  assert.match(scheduleNote(1050), /час на неспешные/);
+  assert.match(scheduleNote(1080), /полчаса/);
 });
 
 test('Для дневной церемонии сохраняется время на фото, для вечерней пауза короче', () => {
@@ -20,9 +22,9 @@ test('Для дневной церемонии сохраняется время
   assert.match(scheduleNote(1140), /до церемонии/);
 });
 
-test('Для всех 15 вариантов ужин начинается не раньше 17:00, события идут по порядку', () => {
+test('Для всех 11 вариантов ужин начинается не раньше 17:00, события идут по порядку', () => {
   let lastDinner = 0;
-  for (let start = 720; start <= 1140; start += 30) {
+  for (const start of ceremonyTimes) {
     const plan = dayPlan(start);
     const minutes = plan.map(({ time }) => {
       assert.match(time, /^([01]\d|2[0-3]):[0-5]\d$/);

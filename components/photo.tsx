@@ -9,6 +9,7 @@ type Props = Omit<ComponentPropsWithoutRef<'img'>, 'src' | 'alt'> & {
   alt: string;
   fill?: boolean;
   framed?: boolean;
+  landscape?: { src: string; sizes: string };
 };
 
 function sources(src: string, framed: boolean) {
@@ -24,7 +25,7 @@ function sources(src: string, framed: boolean) {
   }).join(', ');
 }
 
-export function Photo({ fill, src, alt, sizes, framed = false, loading = 'lazy', style, fetchPriority, ...props }: Props) {
+export function Photo({ fill, src, alt, sizes, landscape, framed = false, loading = 'lazy', style, fetchPriority, ...props }: Props) {
   const [state, setState] = useState<'pending' | 'ready' | 'fallback' | 'failed'>('pending');
   const frame = framed && positions[src.slice(src.lastIndexOf('/') + 1)];
   const srcSet = sizes && state !== 'fallback' ? sources(src, framed) : undefined;
@@ -32,9 +33,7 @@ export function Photo({ fill, src, alt, sizes, framed = false, loading = 'lazy',
 
   // A cached error may happen before hydration, with no later error event.
   const failed = () => setState(srcSet ? 'fallback' : 'failed');
-  return <>
-    {state === 'pending' && <span className="skeleton" aria-hidden="true"/>}
-    <img key={state === 'fallback' ? 'original' : 'responsive'} {...props} className={fill ? 'fill-photo' : undefined} alt={alt}
+  const image = <img key={state === 'fallback' ? 'original' : 'responsive'} {...props} className={fill ? 'fill-photo' : undefined} alt={alt}
       style={frame ? {...style, objectPosition:'50% ' + frame.focus + '%'} : style}
       fetchPriority={fetchPriority ?? (loading === 'eager' ? 'high' : undefined)}
       decoding={loading === 'eager' ? 'auto' : 'async'} loading={loading} sizes={srcSet ? sizes : undefined} srcSet={srcSet} src={src}
@@ -44,6 +43,13 @@ export function Photo({ fill, src, alt, sizes, framed = false, loading = 'lazy',
         else if (state === 'pending') setState('ready');
       }}
       onLoad={() => { if (state === 'pending') setState('ready'); }}
-      onError={failed}/>
+      onError={failed}/>;
+  return <>
+    {state === 'pending' && <span className="skeleton" aria-hidden="true"/>}
+    {landscape ? <picture>
+      {state !== 'fallback' && <source media="(min-width: 861px)"
+        srcSet={sources(landscape.src, false) ?? landscape.src} sizes={landscape.sizes}/>}
+      {image}
+    </picture> : image}
   </>;
 }
