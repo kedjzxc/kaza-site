@@ -6,8 +6,8 @@ import { nav, sections } from '@/content/site';
 import { Logo, Arrow, SocialLinks } from './marks';
 import { assetPath } from '@/lib/paths';
 
-export function Header({ homeForm = false }: { homeForm?: boolean }) {
-  const briefHref = homeForm ? assetPath('/#brief') : '#brief';
+export function Header({ homeContact = false }: { homeContact?: boolean }) {
+  const contactHref = homeContact ? assetPath('/#brief') : '#brief';
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
   const path = usePathname().replace(/\/?$/, '/');
@@ -42,7 +42,7 @@ export function Header({ homeForm = false }: { homeForm?: boolean }) {
       </nav>
       <div className="nav-actions">
         <SocialLinks compact/>
-        <a href={briefHref} className="button header-cta" onClick={()=>setOpen(false)}>Обсудить событие <Arrow/></a>
+        <a href={contactHref} className="button header-cta" onClick={()=>setOpen(false)}>Обсудить событие <Arrow/></a>
       </div>
     </div>
     {open && <button className="curtain" aria-label="Свернуть меню" onClick={()=>setOpen(false)} tabIndex={-1}/>}

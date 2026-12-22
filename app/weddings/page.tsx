@@ -2,7 +2,7 @@ import { StructuredData } from '@/components/structured-data';
 import { pages } from '@/content/pages';
 import { Header } from '@/components/header';
 import { Accordion, Breadcrumbs, More, ReviewPreview, Stories } from '@/components/shared';
-import { Brief } from '@/components/brief';
+import { ContactCTA } from '@/components/contact-cta';
 import { Photo } from '@/components/photo';
 import { weddings } from '@/content/site';
 import { weddingReviews } from '@/content/reviews';
@@ -20,7 +20,7 @@ export default function Weddings() {
         <Breadcrumbs current="Свадьбы" parent="services"/>
         <div className="page-intro">
           <h1>Организация свадьбы <em>в&nbsp;Минске</em></h1>
-          <p>Начнем с плана и сметы. Если вы уже все подготовили, возьмем на себя проведение свадьбы</p>
+          <p>Начнем с плана и сметы. Если вы уже все подготовили, возьмем на себя проведение свадьбы.</p>
         </div>
         <div className="duo offerings">
           <div className="offering-photo"><Photo src={assetPath('/photos/garden.webp')} loading="eager" fill alt="Лида и Максим в саду в день свадьбы" sizes="(max-width:700px) 90vw, 42vw"/></div>
@@ -38,7 +38,7 @@ export default function Weddings() {
         <Stories weddingsOnly/>
       </section>
       <ReviewPreview quote={weddingReviews[2].quotes[0]} section="weddings"/>
-      <Brief/>
+      <ContactCTA/>
     </main>
   </>;
 }

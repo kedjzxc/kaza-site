@@ -5,7 +5,7 @@ import { Header } from '@/components/header';
 import { Breadcrumbs, InlineLink, LinkedText, More } from '@/components/shared';
 import { Arrow } from '@/components/marks';
 import { Photo } from '@/components/photo';
-import { Brief } from '@/components/brief';
+import { ContactCTA } from '@/components/contact-cta';
 import { ServiceIndex } from '@/components/service-index';
 import { Schedule } from '@/components/schedule';
 import { services } from '@/content/services';
@@ -67,9 +67,9 @@ export default function Services() {
       <section id="price" className="frame section duo price">
         <h2>Стоимость<br/> <em>мероприятия</em></h2>
         <div>
-          <p className="explain">Назовите примерную дату и число гостей. На первой встрече бесплатно разберем смету по вашему запросу</p>
-          <div className="price-line"><h3>Работа KAZA</h3><p>Стоимость организации мероприятия зависит от того, что вы хотите нам поручить. Рассчитаем гонорар за подготовку под ключ или только за <InlineLink href="#coordination">координацию в день праздника</InlineLink></p></div>
-          <div className="price-line"><h3>Бюджет дня</h3><p>К аренде площадки добавим расходы на банкет и подрядчиков. Если вы выбираете между двумя залами, покажем, во сколько обойдется весь праздник в каждом из них</p></div>
+          <p className="explain">Назовите примерную дату и число гостей. На первой встрече бесплатно разберем смету по вашему запросу.</p>
+          <div className="price-line"><h3>Работа KAZA</h3><p>Стоимость организации мероприятия зависит от того, что вы хотите нам поручить. Рассчитаем гонорар за подготовку под ключ или только за <InlineLink href="#coordination">координацию в день праздника</InlineLink>.</p></div>
+          <div className="price-line"><h3>Бюджет дня</h3><p>К аренде площадки добавим расходы на банкет и подрядчиков. Если вы выбираете между двумя залами, покажем, во сколько обойдется весь праздник в каждом из них.</p></div>
           <div className="service-links">
             <More href="#brief">Обсудить бюджет</More>
             <More href="/#process">Все этапы подготовки</More>
@@ -77,7 +77,7 @@ export default function Services() {
         </div>
       </section>
       <Schedule/>
-      <Brief/>
+      <ContactCTA/>
     </main>
   </>;
 }

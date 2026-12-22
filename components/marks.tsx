@@ -7,20 +7,28 @@ export function Logo() {
   </span>;
 }
 
+export function InstagramIcon() {
+  return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+    <rect x="2" y="2" width="20" height="20" rx="5.6"/>
+    <circle cx="12" cy="12" r="4.65"/>
+    <circle cx="17.95" cy="6.1" r="1.25" fill="currentColor" stroke="none"/>
+  </svg>;
+}
+
+export function TelegramIcon() {
+  return <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M22.83 3.45c.3-1.42-.63-1.85-1.62-1.46L1.56 9.56c-1.35.53-1.34 1.28-.24 1.62l5.08 1.59L18.14 5.4c.55-.34.98-.15.58.2l-9.53 8.6-.37 5.17c.53 0 .76-.23 1.06-.51l2.51-2.44 5.21 3.85c.96.54 1.65.26 1.89-.89z"/>
+  </svg>;
+}
+
 export function SocialLinks({ compact = false }: { compact?: boolean }) {
   return <div className={compact ? 'social compact' : 'social'}>
     <a href={instagram} aria-label="KAZA в Instagram" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-        <rect x="2" y="2" width="20" height="20" rx="5.6"/>
-        <circle cx="12" cy="12" r="4.65"/>
-        <circle cx="17.95" cy="6.1" r="1.25" fill="currentColor" stroke="none"/>
-      </svg>
+      <InstagramIcon/>
       {!compact && 'Instagram'}
     </a>
     <a href={telegram} aria-label="Написать KAZA в Telegram" target="_blank" rel="noopener noreferrer">
-      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-        <path d="M22.83 3.45c.3-1.42-.63-1.85-1.62-1.46L1.56 9.56c-1.35.53-1.34 1.28-.24 1.62l5.08 1.59L18.14 5.4c.55-.34.98-.15.58.2l-9.53 8.6-.37 5.17c.53 0 .76-.23 1.06-.51l2.51-2.44 5.21 3.85c.96.54 1.65.26 1.89-.89z"/>
-      </svg>
+      <TelegramIcon/>
       {!compact && 'Telegram'}
     </a>
   </div>;

@@ -1,8 +1,9 @@
 import { StructuredData } from '@/components/structured-data';
 import { pages } from '@/content/pages';
+import { projectMilestone } from '@/content/site';
 import { Header } from '@/components/header';
-import { Stories, Breadcrumbs, InlineLink } from '@/components/shared';
-import { Brief } from '@/components/brief';
+import { Stories, Breadcrumbs, InlineLink, PortfolioInstagram } from '@/components/shared';
+import { ContactCTA } from '@/components/contact-cta';
 import { pageMeta } from '@/lib/meta';
 
 export const metadata = pageMeta(pages.projects);
@@ -15,11 +16,15 @@ export default function Portfolio() {
         <Breadcrumbs current="Портфолио"/>
         <div className="page-intro">
           <h1>Портфолио</h1>
-          <p>Посмотрите, как мы организуем <InlineLink href="/weddings/">свадьбы в Минске</InlineLink> и <InlineLink href="/corporate/">выездные корпоративы</InlineLink>. Здесь четыре истории пар и турслет для 19 компаний</p>
+          <p>
+            <span className="portfolio-total"><em>{projectMilestone}+</em> проектов KAZA</span>
+            Здесь мы показываем только часть наших работ. Посмотрите, как мы организуем <InlineLink href="/weddings/">свадьбы в Минске</InlineLink> и <InlineLink href="/corporate/">выездные корпоративы</InlineLink>.
+          </p>
         </div>
         <Stories/>
+        <PortfolioInstagram/>
       </section>
-      <Brief/>
+      <ContactCTA/>
     </main>
   </>;
 }

@@ -6,7 +6,7 @@ import { notFound } from 'next/navigation';
 import { Header } from '@/components/header';
 import { Breadcrumbs } from '@/components/shared';
 import { CaseBody, CaseFacts } from '@/components/case-details';
-import { Brief } from '@/components/brief';
+import { ContactCTA } from '@/components/contact-cta';
 import { stories, photoUrl } from '@/content/stories';
 import { pageMeta } from '@/lib/meta';
 import { assetPath } from '@/lib/paths';
@@ -54,7 +54,7 @@ export default async function Project({ params }: Props) {
           <div><small>Следующая история</small><h2>{next.names}</h2></div>
         </a>
       </div>
-      <Brief/>
+      <ContactCTA/>
     </main>
   </>;
 }

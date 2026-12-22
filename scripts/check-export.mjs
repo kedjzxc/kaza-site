@@ -55,6 +55,14 @@ for (const raw of readdirSync('out', { recursive: true })) {
   const html = read(file);
   const base = live ? origin : process.env.SITE_URL || (prefix ? 'https://kedjzxc.github.io' + prefix : origin);
   checkPage(html, route);
+  assert.doesNotMatch(html, /<form\b|\/api\/brief\b/i, route + ' unexpected contact form');
+  if (!['/privacy/', '/offer/'].includes(route)) {
+    const contact = html.match(/<section\b[^>]*\bid="brief"[^>]*>([\s\S]*?)<\/section>/)?.[1];
+    assert.ok(contact, route + ' missing contact section');
+    for (const contactPrefix of ['https://t.me/', 'https://ig.me/m/', 'tel:+']) {
+      assert.ok(contact.includes('href="' + contactPrefix), route + ' missing contact link ' + contactPrefix);
+    }
+  }
   await checkSharing(html, base, route);
   routes.set(route, {
     ids: new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1])),

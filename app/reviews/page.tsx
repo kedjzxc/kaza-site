@@ -2,8 +2,8 @@ import { StructuredData } from '@/components/structured-data';
 import { pages } from '@/content/pages';
 import './reviews.css';
 import { Header } from '@/components/header';
-import { Brief } from '@/components/brief';
-import { Breadcrumbs, InlineLink } from '@/components/shared';
+import { ContactCTA } from '@/components/contact-cta';
+import { Breadcrumbs, InlineLink, ReviewQuote } from '@/components/shared';
 import { Arrow } from '@/components/marks';
 import { Slider } from '@/components/slider';
 import { ReviewShot } from '@/components/review-shot';
@@ -41,7 +41,7 @@ export default function ReviewsPage() {
                     <h2><InlineLink href={href}>{project}</InlineLink></h2>
                     {screen.quotes.map(({author,text})=>
                       <figure key={text}>
-                        <blockquote>«{text}»</blockquote>
+                        <ReviewQuote text={text}/>
                         <figcaption>{author}</figcaption>
                       </figure>)}
                   </div>
@@ -50,7 +50,7 @@ export default function ReviewsPage() {
             </Slider>
           </section>)}
       </div>
-      <Brief/>
+      <ContactCTA/>
     </main>
   </>;
 }

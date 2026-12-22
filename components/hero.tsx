@@ -10,7 +10,7 @@ export function Hero() {
   return <section className="frame hero" id="services">
     <div className="hero-heading">
       <h1>Выразительные свадьбы и <span>события<Underline/></span></h1>
-      <p>Создаем события, где важное не обязано быть серьезным</p>
+      <p>Создаем события, где важное не обязано быть серьезным.</p>
     </div>
     <div className="directions">
       {directions.map(({href,image,alt,title,text,link}) =>

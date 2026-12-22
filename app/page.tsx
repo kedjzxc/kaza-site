@@ -4,10 +4,10 @@ import { weddingReviews } from '@/content/reviews';
 import { Photo } from '@/components/photo';
 import { Header } from '@/components/header';
 import { Hero } from '@/components/hero';
-import { Accordion, LinkedText, More, Stories, ReviewPreview } from '@/components/shared';
-import { Brief } from '@/components/brief';
+import { Accordion, LinkedText, More, PortfolioInstagram, Stories, ReviewPreview } from '@/components/shared';
+import { ContactCTA } from '@/components/contact-cta';
 import { assetPath } from '@/lib/paths';
-import { principles, questions, processSteps } from '@/content/site';
+import { principles, questions, processSteps, projectMilestone } from '@/content/site';
 import { pageMeta } from '@/lib/meta';
 
 export const metadata = pageMeta(pages.home);
@@ -23,7 +23,7 @@ export default function Home() {
           <div className="team-copy">
             <p className="eyebrow">О нас</p>
             <h2>Замечайте <em>главное</em></h2>
-            <p className="explain">В мире, где все требует внимания, мы дарим его смыслу</p>
+            <p className="explain">В мире, где все требует внимания, мы дарим его смыслу.</p>
             <More href="/about/">Познакомиться с KAZA</More>
           </div>
           <div className="team-photo">
@@ -41,9 +41,11 @@ export default function Home() {
       <section id="stories" className="frame section stories">
         <div className="section-heading">
           <h2>Портфолио</h2>
-          <More href="/projects/">Все проекты</More>
+          <p className="portfolio-total"><em>{projectMilestone}+</em> проектов</p>
+          <More href="/projects/">Избранные проекты</More>
         </div>
         <Stories featured/>
+        <PortfolioInstagram heading="h3"/>
       </section>
 
       <section id="process" className="frame section duo process">
@@ -71,7 +73,7 @@ export default function Home() {
         <h2>Частые<br/> <em>вопросы</em></h2>
         <Accordion list={questions}/>
       </section>
-      <Brief/>
+      <ContactCTA/>
     </main>
   </>;
 }

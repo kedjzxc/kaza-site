@@ -3,7 +3,7 @@ import { pages } from '@/content/pages';
 import './tour.css';
 import { Header } from '@/components/header';
 import { Accordion, Breadcrumbs, More, ReviewPreview } from '@/components/shared';
-import { Brief } from '@/components/brief';
+import { ContactCTA } from '@/components/contact-cta';
 import { Photo } from '@/components/photo';
 import { business } from '@/content/site';
 import { corporateReviews } from '@/content/reviews';
@@ -24,7 +24,7 @@ export default function Corporate() {
         <Breadcrumbs current="Для бизнеса" parent="services"/>
         <div className="page-intro">
           <h1>Организация <em>корпоративов</em></h1>
-          <p>Где соберем коллег? Проведем корпоратив в Минске или устроим турслет за городом</p>
+          <p>Где соберем коллег? Проведем корпоратив в Минске или устроим турслет за городом.</p>
         </div>
         <div className="duo offerings">
           <div className="offering-photo"><Photo src={assetPath('/photos/ts22.webp')} fill loading="eager" alt="Участник турслета проходит командную эстафету" sizes="(max-width:700px) 90vw, 42vw"/></div>
@@ -48,7 +48,7 @@ export default function Corporate() {
         <CaseBody item={tour} corporate/>
       </article>
       <ReviewPreview quote={corporateReviews[0].quotes[0]} section="corporate"/>
-      <Brief/>
+      <ContactCTA/>
     </main>
   </>;
 }

@@ -7,7 +7,7 @@ export function Schedule() {
   return <section id="schedule" className="frame section duo schedule" aria-labelledby="plan-title">
     <div>
       <h2 id="plan-title">Свадьба<br/> <em>по часам</em></h2>
-      <p className="explain">Выберите время церемонии и посмотрите пример расписания свадебного дня на одной площадке</p>
+      <p className="explain">Выберите время церемонии и посмотрите пример расписания свадебного дня на одной площадке.</p>
       <label className="time-field">Начало церемонии
         <select value={start} onChange={e=>setStart(Number(e.target.value))}>
           {Array.from({length:15}, (_, i) => 720 + 30*i).map(value=>

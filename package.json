@@ -12,7 +12,7 @@
     "build:domain": "node scripts/run.mjs domain && node scripts/check-export.mjs domain --zip",
     "start": "node scripts/serve.mjs",
     "check": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test tests/brief.test.mjs tests/schedule.test.mjs",
+    "test": "node --experimental-strip-types --test tests/schedule.test.mjs",
     "preview:html": "node scripts/preview.mjs"
   },
   "dependencies": {

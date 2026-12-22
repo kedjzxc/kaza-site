@@ -78,7 +78,7 @@ export const pages = {
   privacy: {
     path: '/privacy/', draft: true, card: brand,
     title: 'Политика обработки персональных данных | KAZA',
-    description: 'Как работает форма, какие данные вы вводите и что происходит с текстом заявки в режиме предпросмотра',
+    description: 'Как связаться с KAZA через Telegram и Instagram, какие данные получает агентство и куда обратиться по поводу своих данных',
   },
 } as const satisfies Record<string, PageInfo>;
 

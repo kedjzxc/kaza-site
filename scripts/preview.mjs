@@ -1,4 +1,4 @@
-// Portable, offline demo generated from the Next production HTML. No server, React runtime or mail credentials.
+// Portable, offline demo generated from the Next production HTML. No server or React runtime required.
 import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
@@ -29,7 +29,6 @@ for(const route of routes) {
   const body=html.match(/<body[^>]*>([\s\S]+?<\/footer>)/)[1]
     .replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')
     .replace(/<!--[\s\S]*?-->/g,'')
-    .replace(/<form [^>]+>/g,'<form method="dialog">')
     .replace(/\s(?:srcset|sizes)="[^"]*"/gi,'')
     .replaceAll('src="/kaza.svg"','src="'+logo+'"')
     .replace(/src="(\/photos\/[^"]+)"/g,(_,p)=>{
@@ -46,7 +45,7 @@ for(const route of routes) {
   if(body.includes('/_next/') || body.includes('/api/')) throw Error('Unexpected nonportable URL in '+route);
   pages[route]={title:html.match(/<title>(.*?)<\/title>/)[1],body};
 }
-const logic=ts.transpileModule(['lib/lead.ts','lib/schedule.ts'].map(file=>read(file).replace(/^export /gm,'')).join('\n'),{
+const logic=ts.transpileModule(read('lib/schedule.ts').replace(/^export /gm,''),{
   compilerOptions:{target:ts.ScriptTarget.ES2022,module:ts.ModuleKind.ESNext}
 }).outputText;
 function offline(){
@@ -125,41 +124,6 @@ function offline(){
         start=null;
       };
     }
-    const form=$('form');
-    if(!form)return;
-    form.querySelector('fieldset').disabled=false;
-    const consent=form.elements.consent;
-    consent.oninvalid=()=>consent.setCustomValidity(consentMessage);
-    consent.onchange=()=>consent.setCustomValidity('');
-    const contact=form.elements.contact;
-    contact.oninput=()=>contact.setCustomValidity('');
-    form.onsubmit=e=>{
-      e.preventDefault();
-      if(!form.reportValidity())return;
-      const raw=Object.fromEntries(new FormData(form));
-      const valid=readLead(raw);
-      if(!valid){contact.setCustomValidity('Введите номер телефона, email или имя в Telegram с символом @');contact.reportValidity();return;}
-      form.hidden=true;
-      const result=document.createElement('div');
-      result.className='result';
-      result.setAttribute('role','status');
-      const heading=document.createElement($('.brief-intro h1')?'h2':'h3');
-      heading.tabIndex=-1;
-      heading.textContent='Заявка подготовлена';
-      result.innerHTML='<p>Письмо не отправлено. Скопируйте текст и напишите нам в Telegram или Instagram</p><p class="draft"></p><button class="button paper">Скопировать текст</button><button class="edit-back">Изменить заявку</button>';
-      result.prepend(heading);
-      form.after(result);
-      const text=asText(valid);
-      result.querySelector('.draft').textContent=text;
-      heading.focus();
-      result.querySelector('.edit-back').before($('.brief-intro .social').cloneNode(true));
-      const copy=result.querySelector('.button');
-      copy.onclick=async()=>{
-        try{await navigator.clipboard.writeText(text);copy.textContent='Скопировано'}
-        catch{copy.textContent='Выделите текст выше вручную'}
-      };
-      result.querySelector('.edit-back').onclick=()=>{result.remove();form.hidden=false;contact.focus()};
-    };
   }
   function show(){
     const [page,section]=location.hash.slice(1).split('!');

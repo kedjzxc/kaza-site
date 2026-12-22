@@ -1,11 +1,11 @@
 import { Photo } from './photo';
 import type { ReactNode } from 'react';
 import type { Copy } from '@/content/copy';
-import { Arrow, Logo, SocialLinks } from './marks';
+import { Arrow, InstagramIcon, Logo, SocialLinks } from './marks';
 import { photoUrl, projects, stories, tour } from '@/content/stories';
 import type { Review } from '@/content/reviews';
 import { Slider } from './slider';
-import { details, phone, sections } from '@/content/site';
+import { details, instagram, phone, phoneLabel, sections } from '@/content/site';
 import { assetPath } from '@/lib/paths';
 
 export function InlineLink({ href, children }: { href: string; children: ReactNode }) {
@@ -39,13 +39,27 @@ export function Stories({ featured=false, weddingsOnly=false }: {featured?:boole
   return featured ? <Slider label="Проекты KAZA">{links}</Slider> : <div className="album">{links}</div>;
 }
 
+export function PortfolioInstagram({ heading: Heading = 'h2' }: { heading?: 'h2' | 'h3' }) {
+  return <div className="portfolio-instagram">
+    <Heading>Больше наших проектов <em>в Instagram</em></Heading>
+    <a className="button" href={instagram} target="_blank" rel="noopener noreferrer"
+      aria-label="Открыть профиль KAZA в Instagram">
+      <InstagramIcon/> Открыть профиль <Arrow/>
+    </a>
+  </div>;
+}
+
+export function ReviewQuote({ text }: { text: string }) {
+  return <blockquote>«{text}»{!/[.!?…]$/.test(text) && '.'}</blockquote>;
+}
+
 export function ReviewPreview({ quote, section = '' }: { quote: Review; section?: 'weddings' | 'corporate' | '' }) {
   const title = section === 'weddings' ? 'Отзывы о свадьбах' : section === 'corporate' ? 'Отзывы о турслете' : 'Все отзывы';
   return <section id="reviews" className="frame section duo reviews">
     <h2>Отзывы</h2>
     <div>
       <figure>
-        <blockquote>«{quote.text}»</blockquote>
+        <ReviewQuote text={quote.text}/>
         <figcaption>{quote.author}</figcaption>
       </figure>
       <More href={'/reviews/' + (section ? '#' + section : '')}>{title} <Arrow/></More>
@@ -76,7 +90,7 @@ export function Footer() {
       <div className="footer-main">
         <a href={assetPath('/')} className="footer-logo" aria-label="KAZA, на главную"><Logo/></a>
         <div className="footer-contact">
-          <a href={'tel:'+phone}>Тел. {phone}</a>
+          <a href={'tel:'+phone}>Тел. {phoneLabel}</a>
           <SocialLinks/>
         </div>
         <address>
